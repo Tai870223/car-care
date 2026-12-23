@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>愛車保養簿</title>
+<meta name="claude:search" content="手機用的汽車保養紀錄 App，附台灣車款圖鑑。可搜尋 49 個品牌、五百多個車系世代，看里程風險圖、通病、維修價格區間與保養週期，並排顯示原廠說法和車友、維修廠經驗。也能記錄保養、維修、加油與里程。深色金屬感儀表介面。也可稱為車輛保養手冊、保養提醒、車款通病查詢、car maintenance log。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="保養簿">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600&display=swap">
+<style>
+/* 石墨底、鉑金字，固定深色 */
+:root,:root[data-theme]{color-scheme:dark;--bg:#0b0c0e;--p:#131519;--p2:#1b1e24;--line:#24282f;--ink:#f1f3f6;--mut:#99a1ad;--ice:#b9d3ee;--red:#ff7466;--sand:#e9c08a;--plat:linear-gradient(#f7f9fb,#c6cdd6);--num:"Saira","PingFang TC",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:500}h1{font-size:28px;line-height:1.25;font-weight:600}h2{font-size:18px;font-weight:600;margin:30px 0 8px}h3{font-size:15px;color:var(--mut);margin:22px 0 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--p2);border-radius:13px;padding:9px 16px;cursor:pointer;transition:background .15s,transform .1s}button:active{transform:scale(.98);background:#262a32}
+button.pri{background:var(--plat);border:0;color:#101216;font-weight:600}button.bare{border:0;background:none;padding:8px 0;color:var(--ice)}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}a{color:var(--ice)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--mut)}.sm{font-size:14px}.n{font-family:var(--num);font-weight:400}.sp{display:flex;justify-content:space-between;align-items:baseline}[hidden]{display:none!important}
+.in{max-width:680px;margin:auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{padding-block:14px 128px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
+.top>button:first-child{border:0;background:none;padding:0;text-align:left;font-size:20px;font-weight:600;line-height:1.35}.top span{display:flex;align-items:center;gap:4px}.top .ic{width:18px;height:18px;color:var(--mut)}
+.top small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.rd{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center}.rd .ic{width:22px;height:22px;color:var(--ink)}.rd em{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#1b0805;font:600 13px/20px var(--num);text-align:center}
+.dial{position:relative;width:min(100%,350px);margin:8px auto 0}.dial svg{display:block;width:100%}
+.dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dial b{font:300 clamp(46px,14.5vw,62px)/1.05 var(--num);background:linear-gradient(#fff,#a9b1bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dial button{min-height:44px;margin-top:10px;padding:6px 20px;border-radius:22px;font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 18px}.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;font-size:14px;background:linear-gradient(160deg,#20242b,#15171c);border-radius:16px}.quick .ic{color:var(--ice)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0;border-block:1px solid var(--line)}
+.trio div{padding:13px 4px;text-align:center}.trio div+div{border-left:1px solid var(--line)}.trio b{display:block;font:500 18px/1.3 var(--num)}.trio span{font-size:13px;color:var(--mut)}
+.bx{width:40px;height:40px;border-radius:12px;background:var(--p2);display:grid;place-items:center;color:#cdd4dd;font-style:normal}.bx.on{background:var(--plat);color:#101216}.bx.s3{background:#35191a;color:var(--red)}.bx.s2{background:#2d261b;color:var(--sand)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 13px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;padding:12px 0;min-height:62px}
+.row.nb,.row:has(.l2){grid-template-columns:minmax(0,1fr) auto}.row:has(.l2){grid-template-columns:minmax(0,1fr) auto 20px}
+.row b{font-weight:500}.row .v{font-family:var(--num);font-size:17px;text-align:right}.row .v.sm{font-size:15px;color:#cdd4dd}.row small{display:block;color:var(--mut);font-size:14px;line-height:1.45}.row .ic.mut{width:18px;height:18px}
+.late .v{color:var(--red)!important}.soon .v{color:var(--sand)!important}.late .bx{background:#35191a;color:var(--red)}.soon .bx{background:#2d261b;color:var(--sand)}
+.row:has(>.mut:last-child){grid-template-columns:40px minmax(0,1fr) 20px}.row:has(.l2){grid-template-columns:minmax(0,1fr) auto 20px}.row.ok b{color:var(--mut)}.dial+.band,.dial+.band+.band{margin-bottom:16px}.dial+.band+.band{margin-top:0}
+.tag{font-size:13px;color:var(--red);white-space:nowrap}
+.band{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid #2d323a;border-radius:18px;background:linear-gradient(135deg,#262b33,#15171c);padding:15px 16px;margin-top:18px}.band span{flex:1}.band b{display:block;font-weight:600}.band small{display:block;font-size:14px;line-height:1.45;color:var(--mut)}.band .ic{color:var(--ice)}
+.more{width:100%;margin-top:14px}
+.none,.hello{text-align:center;padding:36px 10px}.none .ic,.hello .ic{width:40px;height:40px;stroke-width:1.2;color:var(--mut);margin-bottom:8px}.hello{padding-top:90px;display:grid;gap:12px;justify-items:center}.hello .ic{width:72px;height:72px;stroke-width:.9;color:var(--ice)}.hello button{width:min(100%,280px)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#0e0f12;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;padding-inline:6px}
+nav button{border:0;background:none;border-radius:0;min-height:62px;padding:0;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}nav [aria-current=page]{color:var(--ink);font-weight:600}nav [aria-current=page] .ic{color:var(--ice)}
+nav #add{width:54px;height:54px;min-height:54px;margin:auto;border-radius:50%;background:var(--plat);color:#101216}nav #add .ic{width:26px;height:26px;stroke-width:2}
+/* 圖鑑 */
+.sb{position:relative;display:block;margin:14px 0 4px}.sb .ic{position:absolute;left:14px;top:14px;color:var(--mut)}.sb input{padding-left:46px;min-height:50px;border-radius:16px}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.brands button{text-align:left;padding:14px 15px;border-radius:16px;background:linear-gradient(160deg,#1d2026,#14161a)}.brands b{display:block;font:500 17px/1.3 var(--num);overflow-wrap:anywhere}.brands small{color:var(--mut);font-size:13px}
+.back{display:flex;align-items:center;gap:4px;border:0;background:none;color:var(--ice);padding:0 10px 0 0;margin-left:-6px}.big{font-size:26px;margin:4px 0 0}
+.risk{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px}
+.risk>button,.ax{display:grid;grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:12px;align-items:center;width:100%;border:0;border-radius:0;background:none;padding:0;min-height:40px;text-align:left}.risk>button>span{font-size:14px;line-height:1.3}.ax{min-height:22px}
+.ax div,.risk button div{position:relative;height:22px}.ax span{position:absolute;transform:translateX(-50%);font:400 13px/22px var(--num);color:var(--mut)}.ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
+.risk button div{height:10px;border-radius:5px;background:#1d2127}.risk button i{position:absolute;inset-block:0;border-radius:5px;background:#8b95a3}.risk i.s3{background:var(--red)}.risk i.s2{background:var(--sand)}.risk i.o{-webkit-mask:linear-gradient(90deg,#000 35%,#0004);mask:linear-gradient(90deg,#000 35%,#0004)}
+.risk u{position:absolute;top:-16px;bottom:-16px;width:1.5px;background:#fff;z-index:1;opacity:.75}.risk p{margin-top:8px}
+.iss{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0}.iss b{font-weight:600}.iss em{display:block;font-style:normal;font-size:15px;line-height:1.5;color:#c3cad3;margin:2px 0 6px}.iss small{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}.iss small .n{color:var(--ink);font-weight:500;white-space:nowrap}
+.stick{position:sticky;bottom:74px;z-index:4;padding-top:16px}.stick button{width:100%;min-height:50px;box-shadow:0 8px 28px #000a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.chips button{border-radius:22px;padding:8px 15px}.chips button:has(.ic){display:flex;align-items:center;gap:6px;padding-left:12px}.chips .ic{width:18px;height:18px}.chips [aria-pressed=true],.tiles [aria-pressed=true]{background:#e4e9ef;border-color:#e4e9ef;color:#101216;font-weight:600}
+.scr{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.scr button{flex:none}
+</style>
+<main class="in"><p id="warn" class="sm" role="alert" style="color:var(--red)" hidden></p><div id="view"><p class="mut" style="padding:40px 0;text-align:center">讀取資料中…</p></div></main>
+<nav aria-label="分頁"><div class="in"><button data-a="tab:home" data-i="home">總覽</button><button data-a="tab:lib" data-i="lib">圖鑑</button><button id="add" data-a="rec" data-i="plus" aria-label="新增紀錄"></button><button data-a="tab:log" data-i="log">紀錄</button><button data-a="tab:car" data-i="car">車庫</button></div></nav>
+<style>
+dialog{width:min(600px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border:0;border-top:1px solid #3a4049;border-radius:24px 24px 0 0;background:var(--p);color:var(--ink);padding:0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:660px){dialog{margin:auto;border-radius:24px}}dialog::backdrop{background:#000b}
+#sh{padding:18px 20px calc(26px + env(safe-area-inset-bottom))}.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.hd h2{margin:6px 0 0;font-size:22px;line-height:1.3}.hd>button{flex:none;width:44px;border-radius:50%;padding:0;display:grid;place-items:center;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}.tiles button{min-height:74px;padding:8px 4px;line-height:1.3;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:16px}
+label.f{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
+input,select,textarea{width:100%;min-height:48px;font-size:16px;background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;color:var(--ink);-webkit-appearance:none;appearance:none}.f input,.f textarea{display:block;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ln{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}.ln .chips{margin:8px 0 0}.ln p{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.cmp div{background:var(--p2);border-radius:16px;padding:12px 14px}.cmp b{display:block;font-weight:600;line-height:1.4}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.foot .pri{flex:1}.err{color:var(--red);font-size:14px;min-height:1.5em;margin-top:6px}.del{color:var(--red)}
+.src{font-size:14px;margin-top:8px}.src a{display:inline-block;margin-right:12px;overflow-wrap:anywhere}.txt p{margin-bottom:8px}
+.base{display:grid;grid-template-columns:minmax(0,1fr) 104px 140px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){.base{grid-template-columns:1fr 1fr}.base span{grid-column:1/-1}}
+</style>
+<dialog id="dlg" aria-label="內容"><div id="sh"></div></dialog><input type="file" id="impfile" accept=".json,application/json" hidden>
+<script src="catalog.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const D=window.DATA,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('en-US');
+const today=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/864e5)},ymd=n=>new Date(n*864e5).toISOString().slice(0,10);
+const addMo=(s,m)=>{const[a,b,c]=s.split('-').map(Number),e=new Date(Date.UTC(a,b+m,0)).getUTCDate();return Math.round(Date.UTC(a,b-1+m,Math.min(c,e))/864e5)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),KN={service:'保養',repair:'維修',fuel:'加油',odo:'里程'};
+const SA=!window.claude,NOW=+today().slice(0,4),gh=/^([\w-]+)\.github\.io$/.exec(location.hostname),REPO=gh?gh[1]+'/'+(location.pathname.split('/')[1]||location.hostname):'';let AIOK=false,ups=[],XI=[],RC=D.RC||[],chk='';
+const IC={home:'<path d="M4.6 17.5a9 9 0 1 1 14.8 0"/><path d="M12 13.2l3.8-4.4"/><circle cx="12" cy="13.6" r="1.2"/>',lib:'<circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.8 15.8l4.7 4.7"/>',log:'<path d="M6 3.8h12v16.4l-3-1.9-3 1.9-3-1.9-3 1.9z"/><path d="M9 8.8h6M9 12.6h6"/>',car:'<path d="M3.5 10.2L12 4.5l8.5 5.7v9.3h-17z"/><path d="M7.2 19.5v-6h9.6v6M7.2 16.5h9.6"/>',
+eng:'<path d="M6.2 9.5h2.6l1.4-2.2h4.6l1.4 2.2h1.6v2.6H20v-1.6h1.6v7H20v-1.6h-2.2v2.3H9.6L6.2 15z"/><path d="M6.2 12H3.4M3.4 9.8v4.6M10.4 4.8h4.2M12.5 4.8v2.5"/>',air:'<path d="M3 9.2h10.6a2.6 2.6 0 1 0-2.5-3.3"/><path d="M3 13h15.2a2.6 2.6 0 1 1-2.5 3.3"/><path d="M3 16.8h7.4"/>',fuel:'<path d="M5 20V5.2A1.2 1.2 0 0 1 6.2 4h6.6A1.2 1.2 0 0 1 14 5.2V20M3.6 20h11.8M7.6 7.4h3.8v3.2H7.6z"/><path d="M14 11h1.6a1.2 1.2 0 0 1 1.2 1.2v3.6a1.6 1.6 0 0 0 3.2 0V9.4L17 6.4"/>',cool:'<path d="M10 13.6V5.8a2 2 0 1 1 4 0v7.8a4.2 4.2 0 1 1-4 0z"/><path d="M12 9.4v7.4"/><path d="M17.4 6h2.6M17.4 9.4h2.6"/>',drv:'<circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.9"/><path d="M12 3.2v3.2M12 17.6v3.2M3.2 12h3.2M17.6 12h3.2M5.8 5.8L8 8M16 16l2.2 2.2M5.8 18.2L8 16M16 8l2.2-2.2"/>',brk:'<circle cx="11" cy="12" r="7.6"/><circle cx="11" cy="12" r="2.6"/><path d="M17.2 4.6c2.4 1.8 3.6 4.4 3.6 7.4s-1.2 5.6-3.6 7.4"/>',chs:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><path d="M12 7.4V12l4.2 1.8M12 12l-4.2 1.8"/>',ele:'<path d="M3.4 8h17.2v11H3.4zM6.6 8V5.4h3.2V8M14.2 8V5.4h3.2V8M6.6 13.4h3.2M14.2 13.4h3.2M15.8 11.8V15"/>',ev:'<path d="M13.2 3L5.4 13.6h5.8L10.4 21l8.2-10.8h-5.9z"/>',ac:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.6 4.8L12 7l2.4-2.2M9.6 19.2L12 17l2.4 2.2"/>',bdy:'<path d="M4.8 16H3.2v-3.4l2-1.2 2.4-4.2h8l3.2 4.2 2 1v3.6h-1.6M9.2 16h5.6M7 11.4h9.6"/><circle cx="7" cy="16.2" r="2"/><circle cx="17" cy="16.2" r="2"/>',
+oil:'<path d="M12 3.4c3.8 4.6 5.8 7.6 5.8 10.6a5.8 5.8 0 0 1-11.6 0c0-3 2-6 5.8-10.6z"/><path d="M9.2 14.4a2.9 2.9 0 0 0 2.4 2.7"/>',wr:'<path d="M14.8 6.2a4.3 4.3 0 0 0-5.5 5.5l-5.4 5.4 3 3 5.4-5.4a4.3 4.3 0 0 0 5.5-5.5L15 12l-3-3z"/>',ck:'<path d="M5 12.6l4.6 4.6L19 7.4"/>',ch:'<path d="M9.4 5.6l6.2 6.4-6.2 6.4"/>',bk:'<path d="M14.6 5.6L8.4 12l6.2 6.4"/>',dn:'<path d="M6 9.4l6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',al:'<path d="M12 4.2l8.8 15.4H3.2z"/><path d="M12 10v4.4M12 16.9v.1"/>',net:'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.6 3.8 5.4 3.8 8.6s-1.2 6-3.8 8.6c-2.6-2.6-3.8-5.4-3.8-8.6s1.2-6 3.8-8.6z"/>',cal:'<path d="M4 6h16v14H4zM4 10.4h16M8.4 3.6V7M15.6 3.6V7"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.wr}</svg>`,sic=p=>p==='oil'?'oil':part(p).s;
+let db=null,cars=[],recs=[],sets=[],intel=[],got={},cur=null,tab='home',flt='all',V=null,F=null,K=null,busy=null,all=false,L={q:'',r:'all',b:null,k:null,v:0,s:null};
+try{cur=localStorage.getItem('car')}catch{}
+/* 舊版資料相容 */
+const nCar=c=>({...c,eng:c.eng||c.tpl||'gna',tr:c.tr||(c.zf?'zf8':'gen'),ov:c.ov||{},custom:c.custom||[]});
+const nRec=r=>({...r,lines:r.lines||(r.items||[]).map(p=>({p,a:D.REP.includes(p)?'rep':D.DEF[p]||'rep'})).concat(r.what?[{p:'',a:'fix',t:r.what}]:[])});
+const car=()=>cars.find(c=>c.id===cur)||cars[0],rof=c=>recs.filter(r=>r.car===c.id),cus=()=>sets.find(s=>s.id==='parts')?.list||{};
+/* 標準項目：自訂項目可以併入標準項目，之後都算同一件事 */
+const rid=p=>{const x=cus()[p];return x?.to?x.to:p},part=p=>{p=rid(p);const o=car()?.custom?.find(x=>x.id===p);return D.PARTS[p]||(cus()[p]&&{id:p,a:[],...cus()[p]})||(o&&{id:p,n:o.n,s:'eng',a:[]})||{id:p,n:p||'其他',s:'bdy',a:[]}};
+const allParts=()=>[...Object.values(D.PARTS),...Object.entries(cus()).filter(([,x])=>!x.to).map(([id,x])=>({id,a:[],own:1,...x}))];
+const norm=s=>s.toLowerCase().replace(/[\s／\/・,，。]/g,'').replace(/清洗|清潔|清理|更換|維修|檢查|除碳|換$|修理/g,m=>m==='除碳'?'積碳':'').replace(/心/g,'芯').replace(/炭/g,'碳').replace(/鍊/g,'鏈').replace(/剎/g,'煞').replace(/濾網|濾清器|濾芯/g,'濾');
+const gram=s=>{const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));if(s.length===1)o.add(s);return o};
+function find(q){const n=norm(q)||q.toLowerCase().trim();if(!n)return[];const g=gram(n);return allParts().map(p=>{let k=0;for(const t of[p.n,...p.a]){const m=norm(t);if(!m)continue;if(m===n)k=Math.max(k,3);else if(m.includes(n)||(m.length>1&&n.includes(m)))k=Math.max(k,2);else{let h=0;const mg=gram(m);for(const x of g)if(mg.has(x))h++;k=Math.max(k,2*h/(g.size+mg.size))}}return{p,k}}).filter(x=>x.k>=.34).sort((a,b)=>b.k-a.k).slice(0,7).map(x=>x.p)}
+/* 圖鑑：每個世代一個鍵值 */
+const kOf=(b,x)=>[b,x.m,x.g].join('|'),gen=k=>{const[b,m,g]=k.split('|');const x=D.CAT[b]?.find(y=>y.m===m&&y.g===g);return x&&{b,...x}};
+const nameOf=(b,m,n)=>`${b} ${m.includes(n)||n==='全車系'?m:n.startsWith(m)?n:m+' '+n}`;
+const lkey=c=>'m_'+[...[c.brand,c.model,c.gen,c.variant].join('|')].reduce((h,x)=>Math.imul(h^x.codePointAt(0),16777619)>>>0,2166136261).toString(36);
+const ghost=()=>{const g=L.k&&gen(L.k);if(!g)return null;const v=g.v[L.v]||g.v[0];return{ghost:1,id:'',brand:g.b,model:g.m,gen:g.g,variant:v.n,name:nameOf(g.b,g.m,v.n),eng:v.e,tr:v.tr,y1:Math.max(g.y1,v.y1),y2:Math.min(g.y2,v.y2),ov:{},custom:[],odo:0,odoDate:today()}};
+const cc=()=>tab==='lib'&&L.k?ghost():car();
+const isEU=c=>c.cls?c.cls==='eu':D.EU.includes(c.brand);
+const AI=c=>intel.find(x=>x.id===lkey(c))||(c.id&&intel.find(x=>x.id===c.id));
+function price(c,p){const a=AI(c)?.prices?.find(x=>x.part===p);if(a)return{lo:a.low,hi:a.high,src:a.source?[['上網查證來源',a.source]]:[],ai:1};const w=issues(c).find(i=>i.p===p&&i.pr&&i.pr[1]);if(w)return{lo:w.pr[0],hi:w.pr[1],src:w.src};
+ const P=D.PRICE[p];if(!P)return null;const e=isEU(c)?2:0,f=D.FX[c.brand]||1,r=n=>f===1?n:Math.round(n*f/500)*500;return{lo:r(P[e]),hi:r(P[e+1]),src:f===1?(P[4]||[]).map(k=>D.SRC[k]):[]}}
+const pt=x=>x?`${nf(x.lo)}–${nf(x.hi)} 元`:'',w2=n=>String(+(n/1e4).toFixed(n<1e5?2:0)),ps=x=>!x?'':x.hi===0?'符合條件免費':x.hi>=1e4?w2(x.lo)+'–'+w2(x.hi)+' 萬':nf(x.lo)+'–'+nf(x.hi),CHK=['chain','arm','mount','belt','egr','carbon','dpf','brake','tire','batt','gear'];
+function items(c){const e=D.ENG[c.eng]||D.ENG.gna,t=D.TR[c.tr]||D.TR.gen,S={...D.BASE[e.base],...(['zf8','zf6','mb'].includes(c.tr)?{diff:{km:100000,mo:96,why:'油量少、成本低，可和變速箱油一起做。',by:'車主討論',fac:'車廠多標示長效或終身',src:['diff','ecs']}}:{}),...(e.base==='ev'?{}:t.sch),...e.sch};
+ const a=Object.entries(S).map(([id,x])=>({id,...x,n:part(id).n}));for(const x of c.custom)a.push({id:x.id,n:part(x.id).n,km:x.km,mo:x.mo,by:'自訂',fac:'自訂項目',why:'',src:[]});
+ const ai=AI(c);return a.map(x=>{const o=c.ov[x.id]||{};return{...x,km:'km'in o?o.km:x.km,mo:'mo'in o?o.mo:x.mo,off:o.off,from:o.from,ed:'km'in o||'mo'in o,ai:ai?.intervals?.find(i=>i.part===x.id)}})}
+const span=s=>{let m=/(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*萬/.exec(s||'');if(m)return[+m[1],+m[2]];m=/(\d+(?:\.\d+)?)\s*萬[^–-]*後/.exec(s||'');if(m)return[+m[1],20,1];m=/^約?\s*(\d+(?:\.\d+)?)\s*萬/.exec(s||'');if(m)return[Math.max(0,m[1]-1),+m[1]+1];return/高里程/.test(s||'')?[14,20,1]:null};
+function issues(c){const e=D.ENG[c.eng]||D.ENG.gna,t=D.TR[c.tr]||D.TR.gen,ai=AI(c),a=(ai?.issues||[]).map(i=>({p:i.part,sev:i.severity,at:i.mileage,t:i.text,src:i.source?[['上網查證來源',i.source]]:[],ai:1}));
+ for(const i of XI)if(i.brand===c.brand&&(!i.m||i.m===c.model)&&(!i.g||i.g===c.gen)&&(!i.e||i.e===c.eng))a.push({p:i.part,sev:i.sev,at:i.at,t:i.text,src:i.source?[['更新來源',i.source]]:[],pr:i.high?[i.low||0,i.high]:null});
+ const mi=Object.entries(D.MI).filter(([k])=>{const[b,m,g,x]=k.split('|');return b===c.brand&&m===c.model&&(!g||g===c.gen)&&(!x||x===c.eng)}).flatMap(([,v])=>v).filter(i=>!i[6]||(c.year?c.year>=i[6]&&c.year<=i[7]:true));
+ for(const i of[...mi,...e.iss,...t.iss])if(!a.some(x=>x.p===i[0]))a.push({p:i[0],sev:i[1],at:i[2],t:i[3],src:i[4].map(k=>D.SRC[k]),pr:i[5]});return a.sort((x,y)=>y.sev-x.sev)}
+function usage(c){const p=[{d:day(c.odoDate),o:c.odo},...rof(c).map(r=>({d:day(r.date),o:r.odo}))].sort((a,b)=>a.d-b.d||a.o-b.o),l=p.at(-1),w=p.filter(x=>x.d>=l.d-365),f=w[0],n=l.d-f.d;return{now:Math.max(...p.map(x=>x.o)),last:l.d,rate:n>=14&&l.o>f.o?(l.o-f.o)/n:0}}
+const hist=(c,p)=>rof(c).flatMap(r=>r.lines.filter(l=>rid(l.p)===p).map(l=>({r,l}))).sort((a,b)=>b.r.date.localeCompare(a.r.date)||b.r.odo-a.r.odo);
+function calc(c){const u=usage(c),t=day(today());return items(c).filter(x=>!x.off).map(x=>{const h=hist(c,x.id).filter(y=>!D.REP.includes(x.id)||y.l.a==='rep').map(y=>({odo:y.r.odo,date:y.r.date}));let l=h[0];if(x.from&&(!l||(x.from.date||'')>l.date))l=x.from;
+ if(!l)return{...x,s:2,k:0,txt:x.km?'每 '+nf(x.km)+' km':x.mo?'每 '+x.mo+' 個月':''};
+ const rk=x.km&&l.odo!=null?l.odo+x.km-u.now:null,dd=x.mo&&l.date?addMo(l.date,x.mo):null,rd=dd===null?null:dd-t,pk=rk===null?-1:1-rk/x.km,pd=rd===null?-1:1-rd/Math.max(1,dd-day(l.date)),pc=Math.max(pk,pd);
+ const late=pc>=1,soon=(rk!==null&&rk<=Math.min(1500,x.km*.15))||(rd!==null&&rd<=30);let eta=dd;if(rk>0&&u.rate){const e=u.last+Math.ceil(rk/u.rate);eta=eta===null?e:Math.min(eta,e)}
+ return{...x,l,eta,pc,s:late?0:soon?1:3,k:-pc,txt:pc<0?'未設週期':pk>=pd?(rk<=0?'超過 '+nf(-rk)+' km':'剩 '+nf(rk)+' km'):rd<=0?'超過 '+(rd<-60?Math.round(-rd/30)+' 個月':-rd+' 天'):rd>60?'剩 '+Math.round(rd/30)+' 個月':'剩 '+rd+' 天'}}).sort((a,b)=>a.s-b.s||a.k-b.k)}
+const iv=x=>[x.km?nf(x.km)+' km':'',x.mo?x.mo+' 個月':''].filter(Boolean).join('／')||'未設定';
+const links=a=>a.length?`<p class="src">${a.filter(x=>/^https?:\/\//.test(x[1])).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</p>`:'';
+/* 官方召回：依車系與製造年份比對，只能說「可能相關」 */
+const rcs=c=>{const e=(D.ENG[c.eng]||{}).n||'',g=!c.year&&D.CAT[c.brand]?.find(x=>x.m===c.model&&x.g===c.gen),a=c.year||c.y1||g?.y1,b=c.year||c.y2||g?.y2;return!a?[]:RC.filter(r=>r.brand===c.brand&&r.m.includes(c.model)&&(!r.y1||(r.y1<=b&&a<=r.y2+(c.year?1:0)))&&!(/柴油/.test(r.t)&&!/柴油|TDI|TDCi|BlueHDi/.test(e))).sort((x,y)=>y.date.localeCompare(x.date))},rop=c=>rcs(c).filter(r=>!(c.rc||[]).includes(r.id));
+const rurl=r=>'https://www.car-safety.org.tw/car_safety/VehicleRecallContent?PID='+r.id,rrow=(r,c)=>{const ok=(c.rc||[]).includes(r.id);return`<button class="row${ok?' ok':''}" data-a="rcl:${r.id}"><i class="bx ${ok?'':'s3'}">${ic(ok?'ck':r.p?sic(r.p):'bdy')}</i><span><b>${esc(r.t)}</b><small>${esc(r.date.slice(0,7).replace('-','/'))} 公告${ok?'，已確認':''}</small></span>${ic('ch','mut')}</button>`};
+let RA=false;const rsec=c=>{const a=rcs(c);return a.length?`<h2 class="sp">官方召回<span class="mut sm">${a.length} 件可能相關</span></h2>${(RA?a:a.slice(0,3)).map(r=>rrow(r,c)).join('')}${a.length>3?`<button class="more" data-a="rcall">${RA?'收起':`顯示全部 ${a.length} 件`}</button>`:''}`:''};
+/* ── 畫面 ── */
+function dial(L,u){const n=Math.max(L.length,1),A=270/n,C=['#ff7466','#e9c08a','#3a4049','#cfd6df'],pol=(r,a)=>{const t=(a+135)*Math.PI/180;return[(180+r*Math.cos(t)).toFixed(1),(180+r*Math.sin(t)).toFixed(1)]};
+ let g='';L.forEach((x,i)=>{const a=i*A+1.6,b=(i+1)*A-1.6;g+=`<path d="M${pol(158,a)}A158 158 0 0 1 ${pol(158,b)}" stroke="${C[x.s]}" stroke-width="9" fill="none"/>`});
+ for(let i=0;i<=54;i++){const a=i*5,q=i%9?6:12;g+=`<path d="M${pol(144,a)}L${pol(144-q,a)}" stroke="${i%9?'#3a4049':'#8d95a1'}" stroke-width="${i%9?1:1.8}"/>`}
+ const w=L.filter(x=>x.s===0).length,m=L.filter(x=>x.s===1).length;
+ return`<div class="dial"><svg viewBox="0 0 360 322" role="img" aria-label="${w} 項該做，${m} 項快到期"><defs><radialGradient id="g"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient></defs><circle cx="180" cy="180" r="140" fill="url(#g)"/>${g}</svg><div><span class="mut sm">總里程 km</span><b>${nf(u.now)}</b><span class="sm" style="color:${w?'var(--red)':m?'var(--sand)':'var(--mut)'}">${w?w+' 項該做了':m?m+' 項快到了':L.some(x=>x.s!==2)?'目前都在週期內':'尚未設定保養基準'}</span><button data-a="odo">更新里程</button></div></div>`}
+const chip=(p,cl='')=>`<i class="bx ${cl}">${ic(sic(p))}</i>`;
+const irow=(x,c)=>`<button class="row ${['late','soon'][x.s]||''}" data-a="item:${esc(x.id)}">${chip(x.id)}<span><b>${esc(x.n)}</b><small>${x.s===2?'還沒有紀錄':x.eta&&x.s?'約 '+ymd(x.eta).slice(0,7).replace('-',' 年 ')+' 月':pt(price(c,x.id))}</small></span><span class="v">${esc(x.txt)}</span></button>`;
+const sub=c=>[c.year,c.gen,(D.ENG[c.eng]||{}).n].filter(Boolean).join('・');
+const nag=c=>{const n=rop(c).length;let o=n?`<button class="band" data-a="mine:rc">${ic('al')}<span><b>${n} 件官方召回待確認</b><small>報車身號碼給原廠就能確認</small></span>${ic('ch')}</button>`:'';
+ if(SA){let l='';try{l=localStorage.getItem('car-bk')||''}catch{}if(recs.length>=5&&(!l||day(today())-day(l)>90))o+=`<button class="band" data-a="json">${ic('dn')}<span><b>${l?'三個月沒有備份了':'還沒有備份過'}</b><small>紀錄只在這支手機，點這裡匯出一份</small></span>${ic('ch')}</button>`}return o};
+function home(c){const A0=calc(c),u=usage(c),y=today().slice(0,4),R=rof(c),FU=R.filter(r=>r.kind==='fuel'&&r.lit).sort((a,b)=>a.odo-b.odo),lit=FU.slice(1).reduce((t,r)=>t+r.lit,0),km=FU.length>1?FU.at(-1).odo-FU[0].odo:0,big=issues(c).filter(i=>i.sev===3).length;
+ const yr=A0.filter(x=>!CHK.includes(x.id)&&(x.s<2||(x.s===3&&x.eta&&x.eta<=day(today())+365))).map(x=>price(c,x.id)).filter(Boolean),un=A0.filter(x=>x.s===2),ok=A0.filter(x=>x.s===3),by=k=>A0.filter(x=>x.s===k),O=[...un,...ok];
+ return`<div class="top"><button data-a="tab:car"><span>${esc(c.name)}${ic('dn')}</span><small>${esc(sub(c))}</small></button><button class="rd" data-a="mine" aria-label="這台車的通病與維修價格">${ic('al')}${big?`<em>${big}</em>`:''}</button></div>${dial(A0,u)}${nag(c)}
+<div class="quick"><button data-a="did:oil">${ic(D.BASE[(D.ENG[c.eng]||D.ENG.gna).base].oil?'oil':'chs')}換機油</button><button data-a="rec">${ic('ck')}保養</button><button data-a="fix">${ic('wr')}維修</button><button data-a="gas">${ic('fuel')}加油</button></div>
+<div class="trio"><div><b>${nf(R.filter(r=>r.date.startsWith(y)).reduce((t,r)=>t+(r.cost||0),0))}</b><span>今年花費</span></div><div><b>${yr.length?ps({lo:yr.reduce((t,x)=>t+x.lo,0),hi:yr.reduce((t,x)=>t+x.hi,0)}):'—'}</b><span>一年內預估</span></div><div><b>${lit&&km>0?(km/lit).toFixed(1):'—'}</b><span>油耗 km/L</span></div></div>
+${by(0).length?'<h2>該做了</h2>'+by(0).map(x=>irow(x,c)).join(''):''}${by(1).length?'<h2>快到了</h2>'+by(1).map(x=>irow(x,c)).join(''):''}
+${un.length?`<button class="band" data-a="base">${ic('cal')}<span><b>設定保養基準</b><small>${un.length} 項還不知道上次何時做的，填大概就好</small></span>${ic('ch')}</button>`:''}
+<h2>${un.length===A0.length?'建議保養項目':'其他項目'}</h2>${(all?O:O.slice(0,5)).map(x=>irow(x,c)).join('')}${O.length>5?`<button class="more" data-a="all">${all?'收起':`顯示全部 ${O.length} 項`}</button>`:''}
+<div class="chips" style="margin-top:18px"><button data-a="track">追蹤其他項目</button>${items(c).some(x=>x.off)?'<button data-a="unhide">恢復隱藏項目</button>':''}</div>`}
+const lt=l=>l.p?`${part(l.p).n}${D.ACT[l.a]||''}`:l.t||'維修';
+function log(c){const R=rof(c).sort((a,b)=>b.date.localeCompare(a.date)||b.odo-a.odo),Q=R.filter(r=>flt==='all'||r.kind===flt);let y='';
+ return`<h1>紀錄</h1><div class="chips scr">${[['all','全部'],...Object.entries(KN)].map(([k,n])=>`<button data-a="flt:${k}" aria-pressed="${k===flt}">${n}</button>`).join('')}</div>${Q.map(r=>{const h=r.date.slice(0,4);let o='';if(h!==y){y=h;const s=R.filter(x=>x.date.startsWith(h)).reduce((t,x)=>t+(x.cost||0),0);o=`<h2 class="sp">${h}<span class="mut n">${s?nf(s)+' 元':''}</span></h2>`}
+ return o+`<button class="row" data-a="edit:${esc(r.id)}"><i class="bx">${ic(r.kind==='fuel'?'fuel':r.kind==='odo'?'home':r.lines[0]?.p?sic(r.lines[0].p):'wr')}</i><span><b>${esc(r.kind==='fuel'?'加油 '+r.lit+' L':r.kind==='odo'?'更新里程':r.lines.map(lt).join('、')||KN[r.kind])}</b><small>${esc(r.date.slice(5).replace('-','/'))}${r.shop?'・'+esc(r.shop):''}</small></span><span class="v">${nf(r.odo)}<small>${r.cost?nf(r.cost)+' 元':'km'}</small></span></button>`}).join('')||`<div class="none">${ic('log')}<p>還沒有紀錄</p><p class="mut sm">按下方的加號記第一筆，以前的保養也能補登。</p></div>`}`}
+/* 圖鑑 */
+const RG={all:'全部',jp:'日系',eu:'歐系',kr:'韓系',us:'美系',tw:'國產',ex:'超跑'},HOT=['Corolla Cross','RAV4','CR-V','CX-5','Lexus NX','Model Y','BMW 3 系列','C-Class','J Space','Territory'];
+const nz=s=>String(s).toLowerCase().replace(/[\s\-・／\/]/g,'').replace(/é|ë/g,'e');let IX=null;
+const index=()=>IX||=Object.entries(D.CAT).flatMap(([b,a])=>a.map(x=>({k:kOf(b,x),b,x,t:[b,D.INFO[b]?.a,x.m,x.g,...x.v.map(v=>v.n)].map(z=>nz(z||'')).join('|')})));
+function seek(q){const w=q.trim().split(/\s+/).filter(Boolean).map(nz);if(!w.length)return[];const R=[];for(const i of index()){let ok=1,sc=0;for(const t of w){const m=/^(.*?)((?:19|20)\d\d)年?$/.exec(t),hit=s=>!s||i.t.includes(s);if(hit(t)){if(nz(i.x.m)===t||i.x.m.split('／').map(nz).includes(t))sc+=3;else if(i.x.g.split('／').map(nz).includes(t))sc+=3;else if(nz(i.x.m).startsWith(t))sc+=1}else if(m&&hit(m[1])&&i.x.y1<=+m[2]&&+m[2]<=i.x.y2)sc+=1;else{ok=0;break}}if(ok)R.push({...i,sc})}return R.sort((a,b)=>b.sc-a.sc||b.x.y2-a.x.y2||b.x.y1-a.x.y1)}
+const yrs=x=>x.y1===x.y2?String(x.y1):`${x.y1}–${x.y2>=NOW?'現在':x.y2}`;
+const grow=(b,x,full)=>{const g={brand:b,model:x.m,gen:x.g},n=Math.max(0,...x.v.map(v=>issues({...g,eng:v.e,tr:v.tr,variant:v.n}).filter(i=>i.sev===3).length));return`<button class="row" data-a="${esc((V?.t==='car'?'kg:':'open:')+kOf(b,x))}"><span class="l2"><b>${esc(full?b+' '+x.m:x.g)}</b><small>${esc((full?x.g+'・':'')+yrs(x)+'・'+x.v.length+' 種動力')}</small></span>${n?`<span class="tag">${n} 項重大</span>`:'<span></span>'}${ic('ch','mut')}</button>`};
+const hits=(q,n=30)=>{const r=seek(q);return r.length?r.slice(0,n).map(i=>grow(i.b,i.x,1)).join('')+(r.length>n?`<p class="mut sm" style="padding:12px 0">還有 ${r.length-n} 筆，多打幾個字或加上年份。</p>`:''):`<div class="none">${ic('lib')}<p>找不到「${esc(q.trim())}」</p><p class="mut sm">試試品牌加車系，或底盤代號，例如 F10、W205。</p></div>`};
+const sbox=(id,v)=>`<label class="sb">${ic('lib')}<input id="${id}" type="search" enterkeyhint="search" autocomplete="off" placeholder="車款、代號或年份，例如 RAV4 2020" aria-label="搜尋車款" value="${esc(v)}"></label>`;
+function lbody(){if(L.q.trim())return hits(L.q);if(L.b)return`<button class="back" data-a="lb:">${ic('bk')}全部品牌</button><h2 class="big">${esc(L.b)}</h2>${[...new Set(D.CAT[L.b].map(x=>x.m))].map(m=>`<h3>${esc(m)}</h3>${D.CAT[L.b].filter(x=>x.m===m).sort((a,b)=>b.y1-a.y1).map(x=>grow(L.b,x)).join('')}`).join('')}`;
+ const c=car(),B=Object.keys(D.CAT).filter(b=>L.r==='all'||D.INFO[b]?.r===L.r);
+ return`${c?`<button class="band" data-a="mine">${ic('al')}<span><b>${esc(c.name)}</b><small>看我的車的通病與維修價格</small></span>${ic('ch')}</button>`:''}<h2>熱門車款</h2><div class="chips scr">${HOT.map(h=>`<button data-a="hot:${h}">${h}</button>`).join('')}</div><h2>品牌</h2><div class="chips scr">${Object.entries(RG).map(([k,n])=>`<button data-a="rg:${k}" aria-pressed="${k===L.r}">${n}</button>`).join('')}</div><div class="brands">${B.map(b=>`<button data-a="lb:${esc(b)}"><b>${esc(b)}</b><small>${esc((D.INFO[b]?.a||'').split(' ')[0])}　${D.CAT[b].length}</small></button>`).join('')}</div>`}
+function lib(){if(L.k){const g=gen(L.k);if(g)return doss(ghost(),g);L.k=null}return`<h1>車款圖鑑</h1>${sbox('lq',L.q)}<div id="lr">${lbody()}</div>`}
+/* 車況檔案：風險圖、通病、保養週期 */
+function doss(c,g){const I=issues(c),ai=AI(c),big=I.filter(i=>i.sev===3),bp=big.map(i=>i.pr&&i.pr[1]?{lo:i.pr[0],hi:i.pr[1]}:price(c,i.p)).filter(Boolean),its=items(c).filter(x=>!x.off).sort((a,b)=>CHK.includes(a.id)-CHK.includes(b.id)||(a.km||a.mo*900)-(b.km||b.mo*900)),oil=its.find(x=>x.id==='oil'),op=oil&&price(c,'oil'),T=I.map(i=>({i,s:span(i.at)})).filter(x=>x.s).sort((a,b)=>a.s[0]-b.s[0]),now=c.ghost?null:usage(c).now/1e4,S=[...new Set(I.map(i=>part(i.p).s))],Q=L.s&&S.includes(L.s)?I.filter(i=>part(i.p).s===L.s):I,X=v=>Math.min(100,v/20*100).toFixed(1);
+ return`${g?`<button class="back" data-a="lback">${ic('bk')}返回</button>`:`<button class="back" data-a="tab:home">${ic('bk')}總覽</button>`}<h1>${esc(c.name)}</h1><p class="mut sm">${esc([c.gen,g?yrs({y1:c.y1,y2:c.y2}):c.year,(D.ENG[c.eng]||{}).n,(D.TR[c.tr]||{}).n].filter(Boolean).join('・'))}</p>
+${g&&g.v.length>1?`<div class="chips scr" role="group" aria-label="動力">${g.v.map((v,i)=>`<button data-a="lv:${i}" aria-pressed="${i===L.v}">${esc(v.n)}</button>`).join('')}</div>`:''}
+<div class="trio"><div><b style="color:${big.length?'var(--red)':'inherit'}">${big.length}</b><span>項重大通病</span></div><div><b>${bp.length?ps({lo:Math.min(...bp.map(x=>x.lo)),hi:Math.max(...bp.map(x=>x.hi))}):'—'}</b><span>重大維修單項</span></div><div><b>${op?ps(op):'—'}</b><span>${op?'機油保養':'免換機油'}</span></div></div>
+${T.length?`<h2 class="sp">里程風險圖<span class="mut sm">萬公里</span></h2><div class="risk"><div class="ax"><i></i><div>${[0,5,10,15,20].map(n=>`<span style="left:${n*5}%">${n}${n===20?'+':''}</span>`).join('')}</div></div>${T.map(({i,s})=>`<button data-a="item:${esc(i.p)}"><span>${esc(part(i.p).n)}</span><div>${now!==null?`<u style="left:${X(now)}%"></u>`:''}<i class="s${i.sev}${s[2]?' o':''}" style="left:${X(s[0])}%;width:${Math.max(4,X(s[1])-X(s[0]))}%"></i></div></button>`).join('')}${now!==null?`<p class="mut sm">直線是你目前的 ${nf(now*1e4)} km。</p>`:''}</div>`:''}
+${rsec(c)}<h2>通病與維修價格</h2>${S.length>1?`<div class="chips scr">${[['','全部'],...S.map(s=>[s,D.SYS[s]])].map(([k,n])=>`<button data-a="sy:${k}" aria-pressed="${(L.s||'')===k}">${k?ic(k):''}${n}</button>`).join('')}</div>`:''}
+${Q.map(i=>`<button class="iss" data-a="item:${esc(i.p)}">${chip(i.p,'s'+i.sev)}<span><b>${esc(part(i.p).n)}</b><em>${esc(i.t)}</em><small><span>${esc(i.at)}</span><span class="n">${esc(i.pr&&i.pr[1]===0?'符合條件免費':ps(price(c,i.p)))}</span></small></span></button>`).join('')||`<div class="none">${ic('ck')}<p>資料庫沒有這款車的已知通病</p><p class="mut sm">${AIOK?'可以用下面的查證功能補上。':'不代表沒有問題，買車前仍要驗車。'}</p></div>`}
+${AIOK?`<button class="band" data-a="ai" ${busy?'disabled':''}>${ic('net')}<span><b>${busy?'查證中，約一到兩分鐘':ai?'重新上網查證':'上網查證這款車'}</b><small>${ai?`上次 ${esc(ai.date)}${ai.web?'':'（未連網）'}。`:''}找車友、維修廠經驗與台灣價格，會用到你的 Claude 用量</small></span></button><p class="sm" id="aiErr" role="status" style="color:var(--ice);min-height:1.5em"></p>`:''}
+${[0,1].map(q=>`<h2>${q?'定期檢查，有問題才換修':'定期更換'}</h2>`+its.filter(x=>CHK.includes(x.id)==q).map(x=>`<button class="row" data-a="item:${esc(x.id)}">${chip(x.id)}<span><b>${esc(x.n)}</b><small>每 ${esc(iv(x))}</small></span><span class="v sm">${esc(ps(price(c,x.id)))}${q?'<small>換修時</small>':''}</span></button>`).join('')).join('')}
+${g?`<div class="stick"><button class="pri" data-a="addthis">加入我的車庫</button></div>`:''}
+<p class="mut sm" style="margin-top:18px">通病代表有人遇到，不代表每台都會壞。點進去沒有來源連結的，是尚未逐條查證的常見說法。價格為新台幣，外廠到原廠的大概範圍。</p>`}
+const old=()=>chk&&day(today())-day(chk)>21;
+function garage(){const n=Object.values(D.CAT).reduce((t,x)=>t+x.length,0);return`<h1>車庫</h1>${cars.map(c=>`<button class="row" data-a="use:${esc(c.id)}"><i class="bx ${c.id===car().id?'on':''}">${ic('bdy')}</i><span><b>${esc(c.name)}</b><small>${esc(sub(c))}</small></span><span class="v">${nf(usage(c).now)}<small>${c.id===car().id?'使用中':'切換'}</small></span></button>`).join('')}
+<div class="chips" style="margin-top:16px"><button class="pri" data-a="newcar">新增車輛</button>${cars.length?'<button data-a="editcar">編輯目前車輛</button>':''}</div>
+${Object.keys(cus()).length?`<h2>自訂項目</h2><p class="mut sm">名稱重複時可以併入標準項目，舊紀錄會跟著歸類。</p>${Object.entries(cus()).map(([id,x])=>`<button class="row" data-a="merge:${esc(id)}"><i class="bx">${ic(x.s)}</i><span><b>${esc(x.n)}</b></span><span class="v sm">${x.to?'已併入 '+esc(part(x.to).n):'整理'}</span></button>`).join('')}`:''}
+<h2>備份與搬移</h2><p class="mut sm">${SA?'資料只存在這支手機。換手機或清除 Safari 資料前，先匯出備份。':'資料存在你的 Claude 帳號。要搬到免登入版，先匯出備份，再到那邊還原。'}</p><div class="chips"><button data-a="json">匯出備份</button><button data-a="csv">匯出 CSV</button><button data-a="imp">還原備份</button></div><p class="sm" id="io" role="status"></p>
+<h2>車款資料庫</h2><p class="sm">${Object.keys(D.CAT).length} 個品牌、${nf(n)} 個車系世代。官方召回 ${nf(RC.length)} 件。${chk?'':ups.length?`最近更新 ${esc(ups[0].date)}。`:'內建版本 2026-12-23。'}</p>${SA&&chk?`<p class="sm" style="margin-top:6px;color:${old()?'var(--red)':'var(--mut)'}">${old()?`自動更新停在 ${esc(chk)}，請到 GitHub 看原因。`:`每週自動檢查，上次 ${esc(chk)}。`}${REPO?` <a href="https://github.com/${esc(REPO)}/actions" target="_blank" rel="noopener">更新紀錄</a>`:''}</p>`:''}${ups.slice(0,3).map(u=>`<p class="mut sm" style="margin-top:6px">${esc(u.date)}　${esc(u.note)}</p>`).join('')}
+<p class="mut sm" style="margin-top:8px">以台灣市場車款為主，年份與配置為約略值。保養週期有來源的附連結，其他是經驗值，請對照車主手冊。</p>${SA?'':'<div style="margin-top:16px"><claude-share></claude-share></div>'}`}
+function draw(){document.querySelectorAll('nav [data-a^=tab]').forEach(b=>b.dataset.a==='tab:'+tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(!got.cars||!got.records)return;const c=car();$('add').disabled=!c;
+ $('view').innerHTML=tab==='lib'?lib():tab==='car'?garage():!c?`<div class="hello">${ic('bdy')}<h1>先選你的車</h1><p class="mut">選好品牌、年份和引擎，就會列出保養項目、通病與維修價格。</p><button class="pri" data-a="newcar">選擇車款</button><button data-a="tab:lib">先逛車款圖鑑</button></div>`:{home,log,mine:doss}[tab](c)}
+/* ── 底部面板 ── */
+const hd=(t,sub='')=>`<div class="hd"><div><h2>${t}</h2>${sub}</div><button data-a="close" aria-label="關閉">${ic('x')}</button></div>`;
+function show(v){V=v;$('sh').innerHTML=SH[v.t](v);if(!$('dlg').open)$('dlg').showModal()}
+const re=()=>{const y=$('dlg').scrollTop;show(V);$('dlg').scrollTop=y},close=()=>$('dlg').close();
+const SH={
+rcl({id}){const c=cc(),r=RC.find(x=>x.id===id),ok=(c.rc||[]).includes(id);return hd(esc(r.t),`<p class="mut sm">${esc(r.date)} 交通部公告</p>`)+`<div class="cmp"><div><span class="mut sm">製造或進口期間</span><b>${esc(r.span||'未標示')}</b></div><div><span class="mut sm">國內召回數</span><b>${r.n?nf(r.n)+' 輛':'未標示'}</b></div></div><div class="txt">${r.why?`<p>${esc(r.why)}</p>`:''}<p class="mut">這是用車系和年份比對的，不代表每台都要召回。打給原廠客服報車身號碼，就能確認這台有沒有列入、做過了沒。</p></div>${links([['交通部公告',rurl(r)],['車輛召回查詢','https://www.car-safety.org.tw/car_safety/SearchCarCycleRecall']])}${c.ghost?'':`<div class="foot"><button class="pri" data-a="rcok:${id}">${ok?'改回待確認':'已處理或不適用'}</button></div>`}`},
+item({id}){const c=cc(),G=c.ghost,x=(G?items(c):calc(c)).find(i=>i.id===id),is=issues(c).filter(i=>i.p===id),p=price(c,id),h=G?[]:hist(c,id);
+ return hd(esc(part(id).n),G?`<p class="mut sm">${esc(c.name)}</p>`:x?`<p class="${['late','soon'][x.s]||''}"><span class="v n" style="${x.s===0?'color:var(--red)':x.s===1?'color:var(--sand)':'color:var(--mut)'}">${x.s===2?'還沒有紀錄':esc(x.txt)}</span></p>`:'')+
+ (x?`<div class="cmp"><div><span class="mut sm">原廠</span><b>${esc(x.fac)}</b></div><div><span class="mut sm">${x.ed?'你設定的':'建議，'+esc(x.by)}</span><b>${iv(x)}</b></div></div>`:'')+
+ (p&&p.hi?`<div class="cmp" style="grid-template-columns:1fr"><div><span class="mut sm">價格區間，${isEU(c)?'歐系':'日韓國產'}${p.ai?'，上網查證':p.src.length?'':'，粗估'}</span><b class="n">${pt(p)}</b></div></div>`:'')+
+ `<div class="txt">${x?.why?`<p>${esc(x.why)}</p>`:''}${is.map(i=>`<p><b>${esc(i.at)}</b>　${esc(i.t)}</p>`).join('')}</div>`+rcs(c).filter(r=>r.p===id).slice(0,2).map(r=>rrow(r,c)).join('')+
+ (x?.ai?`<div class="ln"><p><span><span class="mut sm">上網查證的週期</span><br>${iv({km:x.ai.km,mo:x.ai.months})}</span>${G?'':`<button data-a="useai:${esc(id)}">套用</button>`}</p><p class="sm mut" style="margin-top:6px">${esc(x.ai.reason)}</p>${x.ai.source?links([['查證來源',x.ai.source]]):''}</div>`:'')+
+ links([...new Map([...(x?.ed?[]:(x?.src||[]).map(k=>D.SRC[k])),...is.flatMap(i=>i.src),...(p?.src||[])].map(s=>[s[1],s])).values()])+
+ (h.length?`<h2>做過的紀錄</h2>${h.slice(0,8).map(y=>`<button class="row" data-a="edit:${esc(y.r.id)}"><span><b>${D.ACT[y.l.a]||''}${y.l.m?'　'+esc(y.l.m):''}</b><small>${esc(y.r.date)}${y.r.shop?'・'+esc(y.r.shop):''}</small></span><span class="v">${nf(y.r.odo)} km</span></button>`).join('')}`:'')+
+ (G?'':`<div class="foot"><button class="pri" data-a="did:${esc(id)}">記一筆</button>${x?`<button data-a="iv:${esc(id)}">調整週期</button>`:`<button data-a="iv:${esc(id)}">加入追蹤</button>`}</div>`)},
+iv({id}){const c=car(),x=items(c).find(i=>i.id===id);return hd(esc(part(id).n)+'週期')+`<div class="two"><label class="f">每幾公里<input id="iKm" type="number" inputmode="numeric" min="0" value="${x?.km||''}"></label><label class="f">每幾個月<input id="iMo" type="number" inputmode="numeric" min="0" value="${x?.mo||''}"></label></div><p class="mut sm">兩個都填，先到先提醒。</p><p class="err" id="err" role="alert"></p><div class="foot">${x?`<button class="del" data-a="off:${esc(id)}">不追蹤</button>${x.ed?`<button data-a="reset:${esc(id)}">恢復建議值</button>`:''}`:''}<button class="pri" data-a="ivsave:${esc(id)}">儲存</button></div>`},
+base(){const c=car(),a=calc(c).filter(x=>x.s===2);return hd('設定保養基準','<p class="mut sm">填上次做的大概里程或月份，不知道就留空。目前 '+nf(usage(c).now)+' km。</p>')+a.map(x=>`<div class="base"><span>${esc(x.n)}</span><input aria-label="${esc(x.n)}上次里程" data-b="${esc(x.id)}" data-k="odo" type="number" inputmode="numeric" placeholder="里程"><input aria-label="${esc(x.n)}上次月份" data-b="${esc(x.id)}" data-k="mon" type="month" max="${today().slice(0,7)}"></div>`).join('')+`<p class="err" id="err" role="alert"></p><div class="foot"><button class="pri" data-a="bsave">儲存有填的項目</button></div>`},
+rec(){const c=car(),f=F,sv=f.kind==='service'||f.kind==='repair';const e=D.ENG[c.eng]||D.ENG.gna,av=new Set(items(c).map(x=>x.id));
+ const P=f.lines.map(l=>price(c,rid(l.p))).filter(Boolean),bas=D.BASIC.filter(p=>av.has(p)||['wiper'].includes(p));
+ return hd(f.id?'編輯紀錄':'新增紀錄')+`<div class="chips scr">${Object.entries(KN).map(([k,n])=>`<button data-a="kind:${k}" aria-pressed="${k===f.kind}">${n}</button>`).join('')}</div>
+<div class="two"><label class="f">里程（km）<input id="fOdo" data-f="odo" type="number" inputmode="numeric" value="${esc(f.odo)}"></label><label class="f">日期<input id="fDate" data-f="date" type="date" max="${today()}" value="${esc(f.date)}"></label></div>
+${f.kind==='service'?`<div class="tiles">${bas.map(p=>`<button data-a="tg:${p}" aria-pressed="${f.lines.some(l=>l.p===p)}">${ic(sic(p))}${esc(part(p).n.replace(/與.*/,''))}</button>`).join('')}</div>`:''}
+${sv?`<label class="f">${f.kind==='service'?'其他項目':'做了什麼'}<input id="fQ" autocomplete="off" placeholder="輸入部位或症狀，例如 EGR、漏油" value="${esc(f.q||'')}"></label><div id="fR">${res()}</div>
+${f.lines.filter(l=>f.kind==='repair'||!bas.includes(l.p)||l.a!=='rep').map(l=>{const i=f.lines.indexOf(l),h=l.p?hist(c,rid(l.p)).find(y=>y.r.id!==f.id):null;return`<div class="ln"><p><b>${esc(l.p?part(l.p).n:l.t)}</b><button class="bare del" data-a="rm:${i}">移除</button></p>${h?`<p class="sm mut">上次${D.ACT[h.l.a]}　${esc(h.r.date)}　${nf(h.r.odo)} km</p>`:''}<div class="chips">${Object.entries(D.ACT).map(([k,n])=>`<button data-a="act:${i}:${k}" aria-pressed="${l.a===k}">${n}</button>`).join('')}</div></div>`}).join('')}`:''}
+${f.kind==='fuel'?`<label class="f">公升數（加滿）<input id="fLit" data-f="lit" type="number" inputmode="decimal" step="0.01" value="${esc(f.lit)}"></label>`:''}
+${f.kind!=='odo'?`<div class="two"><label class="f">總費用（元）<input id="fCost" data-f="cost" type="number" inputmode="numeric" value="${esc(f.cost)}"></label><label class="f">${f.kind==='fuel'?'加油站':'店家'}<input id="fShop" data-f="shop" maxlength="80" value="${esc(f.shop)}"></label></div>${sv&&P.length?`<p class="mut sm" style="margin:-4px 0 12px">行情參考 <span class="n">${nf(P.reduce((t,x)=>t+x.lo,0))}–${nf(P.reduce((t,x)=>t+x.hi,0))}</span> 元</p>`:''}<label class="f">備註（油品、料號、狀況）<textarea id="fNote" data-f="note" rows="2" maxlength="1000">${esc(f.note)}</textarea></label>`:''}
+<p class="err" id="err" role="alert"></p><div class="foot">${f.id?'<button class="del" data-a="del">刪除</button>':''}<button class="pri" data-a="save">儲存</button></div>`},
+car(){const k=K,C=D.CAT[k.brand];let o='';const ch=(a,s,act)=>`<div class="chips">${a.map(x=>`<button data-a="${act}:${esc(x[0])}" aria-pressed="${String(x[0])===String(s)}">${esc(x[1])}</button>`).join('')}</div>`;
+ const step=(n,v,a)=>`<button class="row nb" data-a="kback:${a}"><span><small>${n}</small><b>${esc(v)}</b></span><span class="v sm" style="color:var(--ice)">更改</span></button>`;
+ if(!k.brand)o=sbox('kq',k.q||'')+`<div id="kr">${(k.q||'').trim()?hits(k.q,12):''}</div><p class="mut sm" style="margin-top:14px">或從品牌選</p>${ch([...Object.keys(D.CAT),'其他'].map(x=>[x,x]),'','kb')}`;
+ else{o=step('品牌',k.brand,'brand');
+ if(C&&!k.man){const ms=[...new Set(C.map(x=>x.m))];
+  if(!k.model)o+=`<p class="mut sm" style="margin-top:14px">車系</p>${ch([...ms.map(x=>[x,x]),['*','找不到我的車']],'','km')}`;
+  else{o+=step('車系',k.model,'model');const G=C.filter(x=>x.m===k.model),ys=[...new Set(G.flatMap(g=>{const a=[];for(let y=g.y1;y<=g.y2;y++)if(g.v.some(v=>v.y1<=y&&y<=v.y2))a.push(y);return a}))].filter(y=>!k.years||(y>=k.years[0]&&y<=k.years[1])).sort((a,b)=>b-a);
+   if(!k.year)o+=`<p class="mut sm" style="margin-top:14px">年份</p>${ch(ys.map(y=>[y,y]),'','ky')}`;
+   else{o+=step('年份',k.year,'year');const vs=G.flatMap(g=>g.y1<=k.year&&k.year<=g.y2?g.v.filter(v=>v.y1<=k.year&&k.year<=v.y2).map(v=>({g:g.g,...v})):[]);
+    if(!k.v)o+=`<p class="mut sm" style="margin-top:14px">引擎與世代。交界年份會同時列出新舊款。</p>${vs.map((v,i)=>`<button class="row nb" data-a="kv:${i}"><span><b>${esc(v.n)}</b><small>${esc(v.g)}・${esc(D.ENG[v.e].n)}・${esc(D.TR[v.tr].n)}</small></span></button>`).join('')}`;
+    else o+=step('引擎',`${k.v.n}（${k.v.g}）`,'v')}}}
+ else o+=`<label class="f" style="margin-top:14px">車型名稱<input id="kName" data-k="name" maxlength="60" placeholder="例如：Alfa Romeo Giulia 2.0" value="${esc(k.name||'')}"></label><label class="f">年份<input id="kYear" data-k="year" type="number" inputmode="numeric" value="${esc(k.year||'')}"></label><p class="mut sm">動力</p>${ch([['gna','汽油'],['gtb','汽油渦輪'],['gdi','柴油'],['ghv','油電'],['gev','純電']],k.eng,'ke')}<p class="mut sm">變速箱</p>${ch(['at','zf8','cvt','dsgw','dq200','dct','ecvt','mt','evg','gen'].map(t=>[t,D.TR[t].n]),k.tr,'kt')}<p class="mut sm">零件價位</p>${ch([['jp','日韓國產'],['eu','歐系']],k.cls,'kc')}`}
+ const ok=k.v||((k.man||!C)&&k.brand);
+ return hd(k.id?'編輯車輛':'選擇車款')+o+(ok?`<label class="f" style="margin-top:14px">${k.id?'起始里程':'目前里程'}（km）<input id="kOdo" data-k="odo" type="number" inputmode="numeric" value="${esc(k.odo??'')}"></label>`:'')+`<p class="err" id="err" role="alert"></p><div class="foot">${k.id?'<button class="del" data-a="delcar">刪除車輛</button>':''}${ok?'<button class="pri" data-a="carsave">儲存</button>':''}</div>`},
+track({q}){return hd('追蹤其他項目','<p class="mut sm">選一個部位，再設定多久提醒一次。</p>')+pick('iv')},
+merge({id}){return hd('併入標準項目',`<p class="mut sm">「${esc(cus()[id]?.n)}」和哪一項是同一件事？</p>`)+(cus()[id]?.to?`<button data-a="unmerge:${esc(id)}">取消併入</button>`:'')+pick('mto:'+id,1)},
+pop(){const c=car(),a=calc(c).filter(x=>x.s<2);return hd(nf(usage(c).now)+' km，該安排的保養')+a.map(x=>irow(x,c)).join('')}};
+const pick=(act,std)=>Object.entries(D.SYS).map(([k,n])=>{const a=allParts().filter(p=>p.s===k&&!(std&&p.own));return a.length?`<p class="mut sm">${n}</p><div class="chips">${a.map(p=>`<button data-a="${esc(act)}:${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`:''}).join('');
+/* 搜尋：先對到既有項目，真的沒有才讓人新增 */
+function res(){const q=(F.q||'').trim();if(F.neu)return`<p class="mut sm">「${esc(q)}」屬於哪個系統？</p><div class="chips">${Object.entries(D.SYS).map(([k,n])=>`<button data-a="mk:${k}">${n}</button>`).join('')}</div>`;
+ if(!q)return F.kind==='repair'&&!F.lines.length?`<p class="mut sm">或從系統挑選</p><div class="chips">${Object.entries(D.SYS).map(([k,n])=>`<button data-a="sys:${k}" aria-pressed="${F.sys===k}">${n}</button>`).join('')}</div>${F.sys?`<div class="chips">${allParts().filter(p=>p.s===F.sys).map(p=>`<button data-a="pk:${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`:''}`:'';
+ const a=find(q);return`${a.length?`<div class="chips">${a.map(p=>`<button data-a="pk:${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`:'<p class="mut sm">沒有相近的項目。</p>'}<button class="bare" data-a="neu">以上都不是，新增「${esc(q)}」</button>`}
+const actOf=q=>/清|洗|除碳/.test(q)?'cln':/檢查|看|測/.test(q)?'chk':/換/.test(q)?'rep':/修|焊|校/.test(q)?'fix':'';
+/* ── 資料寫入 ── */
+const warn=m=>{$('warn').hidden=!m;$('warn').textContent=m||''},er=m=>{const e=$('err');if(e)e.textContent=m;else warn(m)};
+const put=(col,o)=>{const{id,...d}=o;if(!db)throw 0;return db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(d)))};
+const guard=async f=>{try{await f();return true}catch{er('沒有存成功，請確認網路與登入狀態後再試一次。');return false}};
+async function patch(f){const c=structuredClone(car());f(c);if(await guard(()=>put('cars',c))){cars=cars.map(x=>x.id===c.id?c:x);draw();return true}}
+async function setParts(f){const l=structuredClone(cus());f(l);if(await guard(()=>put('settings',{id:'parts',list:l}))){sets=sets.filter(s=>s.id!=='parts').concat({id:'parts',list:l});return true}}
+const newF=(kind,lines=[])=>F={kind,lines,odo:kind==='odo'?'':usage(car()).now,date:today(),lit:'',cost:'',shop:'',note:''};
+const addL=p=>{if(!F.lines.some(l=>l.p===p))F.lines.push({p,a:actOf(F.q||'')||D.DEF[p]||(F.kind==='repair'&&!D.REP.includes(p)?'fix':'rep')});F.q='';F.neu=false;F.sys=null};
+let arm=null,LP=0;const twice=(k,b,t)=>{if(arm===k)return arm=null,true;arm=k;b.textContent=t;return false};
+const A={
+tab(t){if(t==='lib'&&tab==='lib')L={...L,q:'',b:null,k:null,s:null};tab=t;all=false;draw();scrollTo(0,0)},mine(w){L.s=null;tab='mine';draw();const h=w==='rc'&&[...document.querySelectorAll('#view h2')].find(x=>x.textContent.startsWith('官方召回'));scrollTo(0,h?h.getBoundingClientRect().top+scrollY-14:0)},rcall(){RA=!RA;const y=scrollY;draw();scrollTo(0,y)},rcl(id){show({t:'rcl',id:+id})},async rcok(id){id=+id;if(await patch(c=>{const a=c.rc||[];c.rc=a.includes(id)?a.filter(x=>x!==id):[...a,id]}))close()},all(){all=!all;draw()},fix(){newF('repair');show({t:'rec'})},gas(){newF('fuel');show({t:'rec'})},
+open(...k){k.pop();LP=scrollY;L.k=k.join(':');L.v=0;L.s=null;draw();scrollTo(0,0)},lback(){L.k=null;L.s=null;draw();scrollTo(0,LP)},lb(b){L.b=b||null;L.q='';draw();scrollTo(0,0)},rg(r){L.r=r;$('lr').innerHTML=lbody()},hot(q){L.q=q;draw();scrollTo(0,0)},lv(i){L.v=+i;L.s=null;draw()},sy(s){L.s=s||null;const y=scrollY;draw();scrollTo(0,y)},
+addthis(){const g=gen(L.k),v=g.v[L.v]||g.v[0];K={cls:'jp',eng:'gna',tr:'gen',brand:g.b,model:g.m,want:[g.g,v.n],years:[Math.max(g.y1,v.y1),Math.min(g.y2,v.y2)]};show({t:'car'})},kg(...k){k.pop();const g=gen(k.join(':'));K={...K,q:'',brand:g.b,cls:D.EU.includes(g.b)?'eu':'jp',model:g.m,years:[g.y1,g.y2]};re()},close,flt(k){flt=k;draw()},item(id){show({t:'item',id})},iv(id){show({t:'iv',id})},base(){show({t:'base'})},track(){show({t:'track'})},merge(id){show({t:'merge',id})},
+rec(){newF('service');show({t:'rec'})},odo(){newF('odo');show({t:'rec'});$('fOdo').focus()},did(id){newF(D.BASIC.includes(id)?'service':'repair',[{p:id,a:D.DEF[id]||'rep'}]);show({t:'rec'})},
+edit(id){const r=recs.find(x=>x.id===id);F={lit:'',cost:'',shop:'',note:'',...structuredClone(r),touched:1};show({t:'rec'})},
+kind(k){F.kind=k;re()},tg(p){const i=F.lines.findIndex(l=>l.p===p);i<0?F.lines.push({p,a:'rep'}):F.lines.splice(i,1);re()},pk(p){addL(p);re()},rm(i){F.lines.splice(+i,1);re()},act(i,k){F.lines[+i].a=k;re()},sys(k){F.sys=F.sys===k?null:k;re()},neu(){F.neu=true;$('fR').innerHTML=res()},
+async mk(k){const n=(F.q||'').trim().slice(0,40),id='u'+uid();if(n&&await setParts(l=>l[id]={n,s:k})){addL(id);re()}},
+async save(){const c=car(),f=F,k=f.kind,odo=+f.odo,date=f.touched?f.date:today(),u=usage(c),sv=k==='service'||k==='repair';
+ const bad=!(odo>0)?'請填里程。':!date||date>today()?'日期不能空白或晚於今天。':!f.id&&date===today()&&odo<u.now?`比目前的 ${nf(u.now)} km 低。補登舊紀錄請改日期。`:sv&&!f.lines.length?'請選至少一個項目。':k==='fuel'&&!(+f.lit>0)?'請填公升數。':'';if(bad)return er(bad);
+ const r={id:f.id||uid(),car:c.id,kind:k,odo,date,lines:sv?f.lines:[],lit:k==='fuel'?+f.lit:0,cost:k==='odo'?0:+f.cost||0,shop:k==='odo'?'':f.shop.trim(),note:k==='odo'?'':f.note.trim()};
+ if(await guard(()=>put('records',r))){recs=recs.filter(x=>x.id!==r.id).concat(r);F=null;close();draw();if(date===today())pop()}},
+async del(_,b){if(!twice('r'+F.id,b,'再按一次刪除'))return;const id=F.id;if(await guard(()=>db.doc('records/'+id).delete())){recs=recs.filter(x=>x.id!==id);F=null;close();draw()}},
+async ivsave(id){const km=+$('iKm').value||null,mo=+$('iMo').value||null;if(!km&&!mo)return er('公里和月份至少填一個。');if(await patch(c=>{if(items(c).some(x=>x.id===id))c.ov[id]={...c.ov[id],km,mo,off:false};else c.custom.push({id,km,mo})}))close()},
+async off(id){if(await patch(c=>{const i=c.custom.findIndex(x=>x.id===id);i<0?c.ov[id]={...c.ov[id],off:true}:c.custom.splice(i,1)}))close()},async reset(id){if(await patch(c=>{const o={...c.ov[id]};delete o.km;delete o.mo;c.ov[id]=o}))close()},unhide(){patch(c=>Object.values(c.ov).forEach(o=>delete o.off))},
+async useai(id){const i=AI(car()).intervals.find(x=>x.part===id);if(await patch(c=>c.ov[id]={...c.ov[id],km:i.km,mo:i.months}))re()},
+async bsave(){const m={},u=usage(car());let bad='';document.querySelectorAll('[data-b]').forEach(e=>{if(!e.value)return;const o=m[e.dataset.b]||={odo:null,date:null};if(e.dataset.k==='odo'){o.odo=+e.value;if(o.odo>u.now)bad='有項目的里程比目前里程還高，請檢查。'}else{if(!/^\d{4}-\d\d$/.test(e.value)||e.value>today().slice(0,7))bad='月份請用 2026-05 這種格式，且不能晚於本月。';o.date=e.value+'-01'}});if(bad)return er(bad);if(!Object.keys(m).length)return er('還沒有填任何項目。');if(await patch(c=>{for(const id in m)c.ov[id]={...c.ov[id],from:m[id]}}))close()},
+async mto(id,to){if(await setParts(l=>l[id].to=to)){close();draw()}},async unmerge(id){if(await setParts(l=>delete l[id].to)){close();draw()}},
+use(id){cur=id;try{localStorage.setItem('car',id)}catch{}tab='home';draw();scrollTo(0,0);pop()},
+newcar(){K={cls:'jp',eng:'gna',tr:'gen'};show({t:'car'})},editcar(){const c=car(),C=D.CAT[c.brand],g=C?.find(x=>x.m===c.model&&x.g===c.gen),v=g?.v.find(x=>x.n===c.variant);K={id:c.id,brand:c.brand,model:c.model,year:c.year,v:v?{g:g.g,...v}:null,man:!v,name:c.name,eng:c.eng,tr:c.tr,cls:isEU(c)?'eu':'jp',odo:c.odo};show({t:'car'})},
+kb(b){K.brand=b;K.cls=D.EU.includes(b)?'eu':'jp';re()},km(m){m==='*'?K.man=true:K.model=m;re()},ky(y){K.year=+y;if(K.want){const g=D.CAT[K.brand].find(x=>x.m===K.model&&x.g===K.want[0]),v=g?.v.find(x=>x.n===K.want[1]);if(v)K.v={g:g.g,...v}}re()},kv(i){const vs=D.CAT[K.brand].filter(x=>x.m===K.model&&x.y1<=K.year&&K.year<=x.y2).flatMap(g=>g.v.filter(v=>v.y1<=K.year&&K.year<=v.y2).map(v=>({g:g.g,...v})));K.v=vs[+i];re()},ke(e){K.eng=e;re()},kt(t){K.tr=t;re()},kc(x){K.cls=x;re()},
+kback(s){const o=['brand','model','year','v'];if(s==='brand')K.man=false;for(const x of o.slice(o.indexOf(s)))K[x]=null;K.want=null;if(s!=='v')K.years=null;re()},
+async carsave(){const k=K,old=cars.find(x=>x.id===k.id),man=!k.v,chg=old&&(old.model!==k.model||old.brand!==k.brand),name=man?(k.name||'').trim():old&&old.variant===k.v.n&&old.gen===k.v.g?old.name:nameOf(k.brand,k.model,k.v.n),odo=+k.odo;if(!name)return er('請填車型名稱。');if(!(odo>=0)||k.odo===''||k.odo==null)return er('請填里程。');
+ const c={custom:[],ov:{},...old,id:old?.id||uid(),brand:k.brand,model:k.model||'',gen:man?'':k.v.g,variant:man?'':k.v.n,name,year:+k.year||null,eng:man?k.eng:k.v.e,tr:man?k.tr:k.v.tr,cls:man?k.cls:D.EU.includes(k.brand)?'eu':'jp',odo,odoDate:old?.odoDate||today()};if(chg)delete c.rc;
+ if(await guard(()=>put('cars',c))){cars=cars.filter(x=>x.id!==c.id).concat(c);cur=c.id;tab='home';K=null;close();draw();scrollTo(0,0)}},
+async delcar(_,b){if(!twice('c'+K.id,b,'連同紀錄一起刪除？'))return;const id=K.id;if(await guard(async()=>{for(const r of recs.filter(r=>r.car===id))await db.doc('records/'+r.id).delete();await db.doc('cars/'+id).delete()})){recs=recs.filter(r=>r.car!==id);cars=cars.filter(c=>c.id!==id);cur=null;K=null;close();draw()}},
+json(){save('car-backup-'+today()+'.json',JSON.stringify({v:2,cars,records:recs,parts:cus()},null,1))},imp(){$('impfile').click()},
+csv(){const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};save('car-records-'+today()+'.csv','\ufeff'+[['車輛','日期','里程','類型','系統','項目','動作','公升','整筆費用','店家','備註'],...recs.slice().sort((a,b)=>a.date.localeCompare(b.date)).flatMap(r=>(r.lines.length?r.lines:[null]).map((l,i)=>[cars.find(c=>c.id===r.car)?.name,r.date,r.odo,KN[r.kind],l?D.SYS[part(l.p).s]:'',l?(l.p?part(l.p).n:l.t):'',l?D.ACT[l.a]:'',r.lit||'',i?'':r.cost||'',r.shop,r.note]))].map(l=>l.map(q).join(',')).join('\r\n'))},
+/* 上網查證：只送車型、年份與里程 */
+async ai(){if(busy)return;const c=cc(),id=lkey(c),say=m=>{const e=$('aiErr');if(e)e.textContent=m};let sm=null;try{sm=await claude.use('sample')}catch{}if(!sm)return say('這裡無法使用查證功能，請在 Claude 裡開啟這個 App。');
+ busy=id;draw();let web=false,msg='';try{web=!!(await sm.limits().catch(()=>null))?.webSearch;const its=items(c);
+ const o=await sm.json(`你是台灣的汽車維修顧問。請針對這台車查證保養與通病：${c.name}，${c.year?c.year+' 年式':c.y1?c.y1+'–'+c.y2+' 年':'年份不明'}，世代 ${c.gen||'不明'}，引擎 ${D.ENG[c.eng].n}，變速箱 ${D.TR[c.tr].n}${c.ghost?'':'，目前約 '+Math.round(usage(c).now/1e4)+' 萬公里'}。
+同時參考原廠手冊、技術通報或召回，以及車友論壇（Mobile01、PTT、海外車主論壇）與維修廠經驗。價格用新台幣，抓台灣外廠到原廠的範圍。查不到就不要列，不要編造來源網址。
+part 只能用這些代號：${Object.values(D.PARTS).map(p=>p.id+'='+p.n).join('、')}
+只回覆 JSON：{"issues":[{"part":"代號","severity":1到3,"mileage":"大約發生里程，12 字內","text":"症狀與處理，繁體中文 70 字內","source":"網址或空字串"}],"intervals":[{"part":"代號","km":數字或null,"months":數字或null,"reason":"原廠說法與建議差異，60 字內","source":"網址或空字串"}],"prices":[{"part":"代號","low":數字,"high":數字,"source":"網址或空字串"}]}
+issues 最多 8 筆；intervals 只從這些挑最值得調整的，最多 8 筆：${its.map(x=>x.id).join('、')}；prices 最多 10 筆。`,{cache:false,...(web?{webSearch:true}:{})});
+ const T=(s,n)=>String(s??'').slice(0,n),U=s=>/^https?:\/\//.test(s||'')?T(s,500):'',N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?Math.round(v):null,arr=a=>Array.isArray(a)?a.filter(x=>x&&D.PARTS[x.part]):[];
+ const r={id,car:c.name,date:today(),web,issues:arr(o.issues).slice(0,10).map(x=>({part:x.part,severity:N(x.severity,1,3)||1,mileage:T(x.mileage,24),text:T(x.text,160),source:U(x.source)})),intervals:arr(o.intervals).slice(0,10).map(x=>({part:x.part,km:N(x.km,1000,300000),months:N(x.months,1,180),reason:T(x.reason,140),source:U(x.source)})).filter(x=>x.km||x.months),prices:arr(o.prices).slice(0,12).map(x=>({part:x.part,low:N(x.low,0,2e6),high:N(x.high,1,2e6),source:U(x.source)})).filter(x=>x.low!==null&&x.high>=x.low)};
+ if(!r.issues.length&&!r.intervals.length&&!r.prices.length)msg='這次沒有查到可用的資料，稍後再試一次。';else{await put('intel',r);intel=intel.filter(x=>x.id!==id).concat(r);msg='已更新。'}}
+ catch(e){msg=e?.code==='rate_limited'?'目前用量已滿，請晚點再試。':e?.code==='not_granted'?'需要你允許使用 Claude 才能查證。':'查證沒有完成，請再試一次。'}
+ busy=null;draw();say(msg)}};
+const save=async(filename,data)=>{const io=m=>{const e=$('io');if(e)e.textContent=m;if(m==='已匯出。'&&filename.endsWith('json')){try{localStorage.setItem('car-bk',today())}catch{}if(tab==='home')draw()}};if(SA){const type=filename.endsWith('json')?'application/json':'text/csv',f=new File([data],filename,{type});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return io('已匯出。')}}catch(e){if(e.name==='AbortError')return io('')}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);return io('已匯出。')}try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data});io('已匯出。')}catch{io('這裡無法下載，請改用 Safari 開啟後再試。')}};
+$('impfile').onchange=async e=>{const f=e.target.files[0],io=m=>{const x=$('io');if(x)x.textContent=m};e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text()),ok=x=>/^[\w-]{1,60}$/.test(x.id),dt=s=>/^\d{4}-\d\d-\d\d$/.test(s);if(!Array.isArray(j.cars)||!Array.isArray(j.records)||!j.cars.every(c=>ok(c)&&c.name&&c.odo>=0&&dt(c.odoDate))||!j.records.every(r=>ok(r)&&r.odo>=0&&dt(r.date)))throw 0;io('還原中…');if(j.parts&&Object.keys(j.parts).length)await put('settings',{id:'parts',list:{...cus(),...j.parts}});for(const c of j.cars)await put('cars',c);for(const r of j.records)await put('records',r);io(`已還原 ${j.cars.length} 台車、${j.records.length} 筆紀錄。`)}catch{io('還原沒有完成。請確認是這個 App 匯出的備份檔。')}};
+document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[k,...r]=b.dataset.a.split(':');if(!['del','delcar'].includes(k))arm=null;A[k]?.(...(r.length?r:[null]),b)});
+document.addEventListener('input',e=>{if(e.target.id==='lq'){L.q=e.target.value;L.b=null;$('lr').innerHTML=lbody()}});
+$('dlg').addEventListener('input',e=>{const t=e.target;if(t.id==='kq'){K.q=t.value;$('kr').innerHTML=K.q.trim()?hits(K.q,12):''}if(t.dataset.f){F[t.dataset.f]=t.value;if(t.dataset.f==='date')F.touched=1}if(t.dataset.k&&K&&V.t==='car')K[t.dataset.k]=t.value;if(t.id==='fQ'){F.q=t.value;F.neu=false;$('fR').innerHTML=res()}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});$('dlg').addEventListener('close',()=>{V=null});
+function pop(){const c=car();if(c&&!$('dlg').open&&calc(c).some(x=>x.s<2))show({t:'pop'})}
+document.querySelectorAll('nav [data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.i)));
+/* ── 啟動 ── */
+const hot=window.claude?.hot;hot?.snapshot(()=>JSON.parse(JSON.stringify({tab,cur,V,F,K,L})));
+/* 免登入版：資料存在這支手機 */
+function local(){const LS='car-care-v1',f={};let m={};try{m=JSON.parse(localStorage.getItem(LS)||'{}')}catch{}navigator.storage?.persist?.().catch(()=>{});const emit=c=>queueMicrotask(()=>f[c]?.({docs:Object.entries(m[c]||{}).map(([id,d])=>({id,data:()=>structuredClone(d)}))})),keep=()=>localStorage.setItem(LS,JSON.stringify(m));
+ return{collection:c=>({onSnapshot(cb){f[c]=cb;emit(c)}}),doc:p=>{const[c,i]=p.split('/');return{async set(d){(m[c]||={})[i]=d;keep();emit(c)},async delete(){if(m[c])delete m[c][i];keep();emit(c)}}}}}
+/* 定期更新：把更新檔疊在內建資料庫上 */
+for(const a of Object.values(D.CAT))for(const x of a)if(x.y2>=2026){for(const v of x.v)if(v.y2>=2026)v.y2=Math.max(v.y2,NOW);x.y2=Math.max(x.y2,NOW)}
+const CAT0=structuredClone(D.CAT),INFO0=structuredClone(D.INFO);
+function recall(a){const T=(s,n)=>String(s??'').slice(0,n),m=new Map((D.RC||[]).map(r=>[r.id,r]));for(const r of Array.isArray(a)?a:[])if(r&&Number.isInteger(r.id)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&D.CAT[r.brand]&&Array.isArray(r.m)&&r.t)m.set(r.id,{id:r.id,date:r.date,brand:r.brand,m:r.m.map(String),t:T(r.t,60),p:D.PARTS[r.p]?r.p:'',y1:+r.y1||0,y2:+r.y2||0,span:T(r.span,40),n:+r.n||0,why:T(r.why,240),...(D.RC||[]).filter(x=>x.id===r.id).map(x=>({t:x.t,why:x.why}))[0]});RC=[...m.values()]}
+function apply(a){const T=(s,n)=>String(s??'').slice(0,n),Y=v=>Number.isInteger(v)&&v>1980&&v<2100?v:null;D.CAT=structuredClone(CAT0);D.INFO=structuredClone(INFO0);XI=[];ups=[];IX=null;
+ for(const u of a.filter(u=>u&&/^\d{4}-\d\d-\d\d$/.test(u.date)).sort((x,y)=>x.date.localeCompare(y.date))){ups.unshift({date:u.date,note:T(u.note,200)});
+  for(const g of Array.isArray(u.gens)?u.gens:[]){const b=T(g.brand,30),m=T(g.m,40),n=T(g.g,30),y1=Y(g.y1),y2=Y(g.y2)>=2026?Math.max(Y(g.y2),NOW):Y(g.y2);if(!b||!m||!n||!y1||!y2||y2<y1||/[|:]/.test(b+m+n))continue;const v=(Array.isArray(g.v)?g.v:[]).filter(x=>x&&x.n&&D.ENG[x.e]&&D.TR[x.tr]).map(x=>({n:T(x.n,40),e:x.e,tr:x.tr,y1:Y(x.y1)||y1,y2:Y(x.y2)||y2}));if(!D.CAT[b]){D.CAT[b]=[];D.INFO[b]={r:RG[g.region]?g.region:'jp',a:T(g.alias,40)}}const o=D.CAT[b].find(x=>x.m===m&&x.g===n);if(o){for(const x of o.v)if(x.y2===o.y2)x.y2=Math.max(x.y2,y2);o.y2=Math.max(o.y2,y2);for(const x of v)if(!o.v.some(z=>z.n===x.n&&z.e===x.e))o.v.push(x)}else if(v.length)D.CAT[b].push({m,g:n,y1,y2,v})}
+  for(const i of Array.isArray(u.issues)?u.issues:[])if(i&&D.PARTS[i.part]&&D.CAT[i.brand])XI.push({brand:i.brand,m:i.m||'',g:i.g||'',e:i.e||'',part:i.part,sev:[1,2,3].includes(i.sev)?i.sev:1,at:T(i.at,24),text:T(i.text,200),source:/^https?:\/\//.test(i.source||'')?i.source:'',low:+i.low||0,high:+i.high||0})}}
+const boot=async s=>{let first=true;if(s?.tab){tab=s.tab==='intel'?'mine':s.tab;cur=s.cur||cur;if(s.L)L=s.L}draw();const slow=setTimeout(()=>{if(!got.cars||!got.records)warn('資料讀取比較久。請確認網路，並且已登入 Claude。')},10000);
+ if(SA)db=local();else try{db=await claude.use('db')}catch{}if(!SA)claude.use('sample').then(x=>{if(x){AIOK=true;if(!$('dlg').open)draw()}}).catch(()=>{});if(!db){clearTimeout(slow);$('view').innerHTML='';return warn('目前無法連到資料庫。請登入 Claude 後重新開啟這一頁。')}
+ const on=(col,f,need)=>db.collection(col).onSnapshot(x=>{f(x.docs.map(d=>({...d.data(),id:d.id})));got[col]=true;if(!(tab==='lib'&&document.activeElement?.id==='lq'))draw();if(got.cars&&got.records&&got.settings){clearTimeout(slow);warn('');if(first){first=false;if(s?.V&&s.V.t!=='pop'&&(car()||s.V.t==='car')){F=s.F;K=s.K;try{show(s.V)}catch{close()}}else pop()}}},()=>{got[col]=!need;if(need){clearTimeout(slow);warn('讀取資料失敗，請重新開啟這一頁。')}});
+ on('settings',a=>sets=a);on('intel',a=>intel=a);on('cars',a=>cars=a.map(nCar),1);on('records',a=>recs=a.map(nRec),1);
+ if(SA){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),use=j=>{if(!j||!(j.checked>=chk))return;chk=/^\d{4}-\d\d-\d\d$/.test(j.checked)?j.checked:'';apply(j.updates||[]);recall(j.recalls);if(!$('dlg').open&&!(tab==='lib'&&document.activeElement?.id==='lq'))draw()};get('updates.json').then(use).catch(()=>{}).then(()=>REPO&&get('https://raw.githubusercontent.com/'+REPO+'/main/updates.json').then(use)).catch(()=>{})}else on('catalog',apply)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
