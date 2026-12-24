@@ -1,7 +1,8 @@
 // 交叉核對：能源署官方核發清單、維基百科與維基共享資源、大陸市場監管總局召回
+import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {infobox, pick, near, unzip, energy, energyBrand, cnList, cnRecall, s2t, t2s} from './lib.mjs';
-const E = process.env, ENERGY = E.CAR_ENERGY || 'https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=7', WIKI = E.CAR_WIKI || 'https://en.wikipedia.org/w/api.php', COMMONS = E.CAR_COMMONS || 'https://commons.wikimedia.org/w/api.php', SAMR = E.CAR_SAMR || 'https://www.samr.gov.cn/zlfzj/qxcpzh/index.html';
+const E = process.env, ENERGY = E.CAR_ENERGY || 'https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=7', WIKI = E.CAR_WIKI || 'https://en.wikipedia.org/w/api.php', SAMR = E.CAR_SAMR || 'https://www.samr.gov.cn/zlfzj/qxcpzh/index.html';
 const sleep = ms => new Promise(r => setTimeout(r, ms)), key = (b, x) => [b, x.m, x.g].join('|'), low = s => String(s).toLowerCase();
 const nz = s => t2s(low(s)).replace(/[\s·・\-—–.]/g, ''), Y = new Date().getFullYear();
 
@@ -45,6 +46,13 @@ export function titles(b, x) {
   }
   return [...new Set(R)];
 }
+/* 大陸車款的英文條目：先查對照表，沒有的用品牌英文名加車系 */
+const NAMES = JSON.parse(fs.readFileSync(new URL('./names.json', import.meta.url), 'utf8'));
+const MQ = {'一汽豐田': 'Toyota', '廣汽豐田': 'Toyota', '廣汽本田': 'Honda', '東風本田': 'Honda', '東風日產': 'Nissan', '鄭州日產': 'Nissan', '馬自達國產': 'Mazda', '三菱國產': 'Mitsubishi', '鈴木國產': 'Suzuki', '北京現代': 'Hyundai', '起亞': 'Kia', '長安福特': 'Ford', '林肯': 'Lincoln', '別克': 'Buick', '雪佛蘭': 'Chevrolet', '凱迪拉克': 'Cadillac', '東風標致': 'Peugeot', '東風雪鐵龍': 'Citroën', '沃爾沃亞太': 'Volvo', '特斯拉': 'Tesla', '英菲尼迪國產': 'Infiniti', '名爵': 'MG', '北京': 'Beijing', '蔚來': 'Nio', '東風奕派／納米': 'Dongfeng', '福田': 'Foton', '高合': 'HiPhi'};
+export function cnTitles(D, b, x) {
+  const t = NAMES[b]?.[x.m]; if (t) return t; const B = MQ[b] || /^[A-Za-z&][A-Za-z0-9&\-. ]*/.exec(D.INFO[b].a)?.[0].trim() || (/^[A-Za-z0-9]+$/.test(b) ? b : ''); if (!B) return [];
+  return x.m.split('／').slice(0, 2).map(m => m.replace(/（.*）/, '').replace(/\s*長軸$/, '').trim()).filter(m => /^[A-Za-z0-9][\w .+\-:]*$/.test(m)).map(m => (B + ' ' + m).replace(/^MG MG/, 'MG'));
+}
 const q = o => new URLSearchParams({format: 'json', formatversion: '2', ...o});
 async function api(get, base, o) { const J = JSON.parse(await get(base + '?' + q(o), {headers: {accept: 'application/json'}}, 4)); if (J.error) throw new Error(J.error.info || J.error.code); await sleep(+(E.CAR_WAIT2 || 250)); return J; }
 async function pages(get, T, lead) {
@@ -81,30 +89,33 @@ export async function check(D, J, get, log) {
     const U = o.miss.filter(m => m.y2 >= Y - 1 && !m.tr); for (const m of U) { const nm = m.n.replace(/\s+/g, ' ').trim(), v = [...m.v.values()].slice(0, 4), seen = new Set();
       N.push({brand: m.b, m: m.m || nm.split(' ').slice(0, 2).join(' ').replace(/\b([A-Z])([A-Z]+)\b/g, (_, a, z) => a + z.toLowerCase()), g: m.y1 + ' 起', y1: m.y1, y2: Math.max(Y, m.y2), v: v.map(r => { const hy = /HYBRID|HEV|E-POWER/i.test(r.n), ph = /PHEV|PLUG/i.test(r.n), n = r.ev ? '純電' : (Math.round(r.cc / 100) / 10).toFixed(1) + (ph ? ' 插電油電' : hy ? ' 油電' : ''); return {n, e: r.ev ? 'gev' : ph ? 'cph' : hy ? 'ghv' : 'gna', tr: r.ev ? 'evg' : /CVT/i.test(r.t) ? (hy ? 'ecvt' : 'cvt') : /^M|手/.test(r.t) ? 'mt' : 'at'}; }).filter(z => !seen.has(z.n + z.tr) && seen.add(z.n + z.tr)), src: '能源署車型核發清單'}); }
     log(`能源署：${rows.length} 筆核發紀錄（${C.gy.join('–')}），對到 ${Object.keys(C.g).length} 個世代，官方有、目錄沒有的近兩年車款 ${U.length} 個。`); } catch (e) { log('能源署資料讀取失敗：' + e.message); }
-  /* 2. 維基百科：尺寸、代表照片 */
+  /* 2. 維基百科：尺寸 */
   try { const W = {}, T = new Map(); for (const a of ALL) if (!D.INFO[a.b].cn) for (const t of titles(a.b, a.x)) { if (!T.has(t)) T.set(t, []); T.get(t).push(a); }
     const P = await pages(get, [...T.keys()], false), box = p => p.b ||= infobox(p.w).map(r => ({...r, page: p.t}));
-    const put = (a, r) => { W[a.k] = {t: r.page || r.t, L: near(r.Ls, a.x.d?.L || r.L), H: near(r.Hs, a.x.d?.H || r.H), WB: near(r.Ws, a.x.d?.WB || r.WB), i: r.img}; };
+    const put = (a, r) => { W[a.k] = {t: r.page || r.t, L: near(r.Ls, a.x.d?.L || r.L), H: near(r.Hs, a.x.d?.H || r.H), WB: near(r.Ws, a.x.d?.WB || r.WB), i: r.img, y: r.y1, b: r.b}; };
     /* 很多世代另外開子條目，主條目用 {{Main|…}} 指過去，第二輪再讀 */
-    const sub = p => p.m ||= [...new Set([...p.w.matchAll(/\{\{\s*(?:main|see also|further)\s*\|([^}]*)\}\}/gi)].flatMap(m => m[1].split('|')).concat([...p.w.matchAll(/\[\[([^\]|#]+)/g)].map(m => m[1])).map(t => t.replace(/#.*/, '').trim()).filter(t => t !== p.t && (t.startsWith(p.t + ' (') || t.startsWith(p.t + ' Mk')) && !/concept|racing|rally|disambig/i.test(t)))].slice(0, 24);
+    const sub = p => p.m ||= [...new Set([...p.w.matchAll(/\{\{\s*(?:main|see also|further)\s*\|([^}]*)\}\}/gi)].flatMap(m => m[1].split('|')).concat([...p.w.matchAll(/\[\[([^\]|#]+)/g)].map(m => m[1])).map(t => t.replace(/#.*/, '').trim()).filter(t => t !== p.t && (t.startsWith(p.t + ' (') || t.startsWith(p.t + ' Mk')) && !/concept|racing|rally|disambig/i.test(t)))].slice(0, 60);
     const TWX = ALL.filter(a => !D.INFO[a.b].cn), left = [], S = new Set();
     for (const a of TWX) { const p = titles(a.b, a.x).map(t => P.get(t)).filter(Boolean), r = p.map(q2 => pick(box(q2), a.x)).find(r2 => r2 && (r2.img || r2.L)); if (r) put(a, r); else if (p.length) { left.push([a, p]); p.forEach(q2 => sub(q2).forEach(t => S.add(t))); } }
     const P2 = await pages(get, [...S].filter(t => !P.has(t)), false);
-    for (const [a, p] of left) { const B = p.flatMap(sub).map(t => P2.get(t) || P.get(t)).filter(Boolean).flatMap(box), r = B.length && pick(B, a.x, 1); if (r && (r.img || r.L)) put(a, r); }
+    for (const [a, p] of left) { const B = p.flatMap(p0 => sub(p0).map(t => P2.get(t) || P.get(t)).filter(z => z && z.t.startsWith(p0.t.replace(/ \(.*/, '')))).flatMap(box), r = B.length && pick(B, a.x, 1); if (r && (r.img || r.L)) put(a, r); }
     const tw = Object.keys(W).length;
     /* 大陸：用「某年上市的汽車」分類建立中文名索引 */
     const idx = [], from = +(E.CAR_WFROM || 2006); for (let y = Y + 1; y >= from; y--) { let c = {}; const L = []; do { const J2 = await api(get, WIKI, {action: 'query', list: 'categorymembers', cmtitle: `Category:Cars introduced in ${y}`, cmlimit: '500', cmnamespace: '0', cmprop: 'title', ...c}); L.push(...(J2.query?.categorymembers || []).map(z => z.title)); c = J2.continue || null; } while (c); for (const [, p] of await pages(get, L, true)) for (const r of infobox(p.w).slice(0, 1)) idx.push({...r, t: p.t, y}); }
     const used = new Set(Object.values(W).map(w => w.t)), find = zhIndex(idx);
     for (const a of ALL) if (D.INFO[a.b].cn) { const r = find(D, a.b, a.x); if (r) { put(a, r); used.add(r.t); } }
-    /* 照片的作者與授權 */
-    const F = [...new Set(Object.values(W).map(w => w.i).filter(f => /\.(jpe?g|png|webp)$/i.test(f)))], I = new Map(); for (let i = 0; i < F.length; i += 50) { const J3 = await api(get, COMMONS, {action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '960', iiextmetadatafilter: 'Artist|LicenseShortName', titles: F.slice(i, i + 50).map(f => 'File:' + f).join('|')}); const nm = new Map((J3.query?.normalized || []).map(z => [z.to, z.from])); for (const p of J3.query?.pages || []) { const u = p.imageinfo?.[0]; if (u?.thumburl) I.set((nm.get(p.title) || p.title).replace(/^File:/, ''), {u: u.thumburl.replace('https://upload.wikimedia.org/wikipedia/commons/thumb/', ''), a: String(u.extmetadata?.Artist?.value || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 60), l: u.extmetadata?.LicenseShortName?.value || ''}); } }
-    for (const w of Object.values(W)) { const z = I.get(w.i); delete w.i; if (z) Object.assign(w, {u: z.u, a: z.a, l: z.l}); for (const k of ['L', 'H', 'WB']) if (!w[k]) delete w[k]; }
+    /* 中文名對不到的，改用對照表的英文條目 */
+    const CX = ALL.filter(a => D.INFO[a.b].cn && !W[a.k]).map(a => [a, cnTitles(D, a.b, a.x)]).filter(([, t]) => t.length), P3 = await pages(get, [...new Set(CX.flatMap(([, t]) => t))].filter(t => !P.has(t) && !P2.has(t)), false), at = t => P.get(t) || P2.get(t) || P3.get(t), left2 = [], S2 = new Set();
+    for (const [a, t] of CX) { const p = t.map(at).filter(Boolean), r = p.map(z => pick(box(z), a.x)).find(z => z && (z.img || z.L)); if (r) { put(a, r); used.add(r.page); } else if (p.length) { left2.push([a, p]); p.forEach(z => sub(z).forEach(n => S2.add(n))); } }
+    const P4 = await pages(get, [...S2].filter(t => !at(t)), false);
+    for (const [a, p] of left2) { const B = p.flatMap(p0 => sub(p0).map(t => at(t) || P4.get(t)).filter(z => z && z.t.startsWith(p0.t.replace(/ \(.*/, '')))).flatMap(box), r = B.length && pick(B, a.x, 1); if (r && (r.img || r.L)) { put(a, r); used.add(r.page); } }
+    for (const [k, w] of Object.entries(W)) { for (const n of ['i', 'y', 'b']) delete w[n]; for (const n of ['L', 'H', 'WB']) if (!w[n]) delete w[n]; if (!w.L && !w.t) delete W[k]; }
     C.w = W; C.wd = new Date().toISOString().slice(0, 10); ok++;
     /* 維基有、目錄沒有的新車：大陸生產的歸大陸，台灣生產的歸台灣 */
     const nb = Object.keys(D.CAT).filter(b => D.INFO[b].cn).flatMap(b => [b, ...D.INFO[b].a.split(' ')].filter(a => a.length > 1).map(a => ({b, n: nz(a)}))).sort((a, c) => c.n.length - a.n.length);
     for (const r of idx) { if (used.has(r.t) || !r.cn || !r.zh || r.y < Y - 1 || !r.L || !r.WB) continue; const z = nz(r.zh), h = nb.find(n => z.startsWith(n.n)); if (!h) continue; const m = s2t(t2s(r.zh)).replace(/\s+/g, ' ').slice(0, 24); let nm = m; for (const a of [h.b, ...D.INFO[h.b].a.split(' ')]) { const p = s2t(a); if (nm.startsWith(p) && nm.length > p.length) nm = nm.slice(p.length).trim(); } if (D.CAT[h.b].some(x => x.m.split('／').some(q2 => nz(q2) === nz(nm)))) continue;
       N.push({brand: h.b, m: nm, g: (r.y1 || r.y) + ' 起', y1: r.y1 || r.y, y2: Y, v: KV[r.kind].map(([n, e, tr]) => ({n, e, tr})), d: {L: r.L, H: r.H, WB: r.WB, b: r.b || 'suv'}, src: '維基百科 ' + r.t}); }
-    log(`維基百科：台灣車款對到 ${tw} 個世代、大陸 ${Object.keys(W).length - tw} 個，照片 ${I.size} 張。`); } catch (e) { log('維基百科核對失敗：' + e.message); }
+    log(`維基百科：台灣車款對到 ${tw} 個世代、大陸 ${ALL.filter(a => D.INFO[a.b].cn && W[a.k]).length} 個，用來核對尺寸。`); } catch (e) { log('維基百科核對失敗：' + e.message); }
   if (!ok) throw new Error('交叉核對的來源都讀不到'); C.checked = new Date(Date.now() + 288e5).toISOString().slice(0, 10);
   C.new = N.filter((n, i) => N.findIndex(x => x.brand === n.brand && x.m === n.m) === i); log(`新車款：自動補上 ${N.length} 個${N.length ? '：' + N.slice(0, 12).map(n => n.brand + ' ' + n.m).join('、') : ''}。`); return C;
 }

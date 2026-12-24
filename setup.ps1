@@ -53,6 +53,9 @@ if ($exists) {
   git checkout --quiet origin/main -- updates.json
   git cat-file -e 'origin/main:verify.json' 2>$null
   if ($LASTEXITCODE -eq 0) { git checkout --quiet origin/main -- verify.json }
+  # 看車資料：線上和這包是同一批，就留線上自動補過的；這包比較新才換
+  $on = (git show 'origin/main:look/seed.txt' 2>$null | Out-String).Trim()
+  if ($on -and $on -eq (Get-Content -LiteralPath 'look/seed.txt' -Raw).Trim()) { git checkout --quiet origin/main -- look }
 } elseif (-not $made) {
   gh repo create $repo --public --description '愛車保養簿' | Out-Null
   if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立專案。' }
@@ -75,7 +78,7 @@ if ($exists) {
   Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。'
   $ok = $false
   for ($i = 0; $i -lt 4 -and -not $ok; $i++) { if ($i) { Start-Sleep -Seconds 4 }; $null = gh workflow run update.yml -R $repo 2>&1; $ok = ($LASTEXITCODE -eq 0) }
-  if ($ok) { Write-Host "`n已經開始核對車款資料與抓取實車照片，約 15 到 30 分鐘，GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
+  if ($ok) { Write-Host "`n已經開始核對車款資料、補照片與 3D，約 15 到 30 分鐘，GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
   else { Write-Host "`n資料核對還沒啟動，請到 https://github.com/$repo/actions 選「每週更新車款資料庫」，再按 Run workflow。" -ForegroundColor Yellow }
   if ((gh secret list -R $repo | Out-String) -notmatch 'GEMINI_API_KEY') { Write-Host "`n想加上 Gemini 金鑰，另外執行：gh secret set GEMINI_API_KEY -R $repo" }
   exit 0

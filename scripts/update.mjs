@@ -1,13 +1,15 @@
 // 每週更新 updates.json。不需要安裝任何套件，也不會用到 Claude。
 //   1. 台灣官方召回：交通部車輛安全資訊網
 //   2. 大陸官方召回：國家市場監督管理總局
-//   3. 交叉核對車款、尺寸、照片：能源署開放資料、維基百科，結果寫進 verify.json
-//   4. 台灣通病：從車訊整理（有設定 GEMINI_API_KEY 才做，1–3 都不需要金鑰）
+//   3. 交叉核對車款、尺寸：能源署開放資料、維基百科，結果寫進 verify.json
+//   4. 看車資料：各角度照片、3D 模型，寫進 look/。有 GEMINI_API_KEY 時，新收的圖會先由 AI 看過
+//   5. 台灣通病：從車訊整理（有設定 GEMINI_API_KEY 才做）
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {check, samr} from './sources.mjs';
+import {gallery} from './gallery.mjs';
 
 const ROOT = process.env.CAR_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SAFE = process.env.CAR_SAFE || 'https://www.car-safety.org.tw/car_safety/';
@@ -183,12 +185,13 @@ ${C.map((c, i) => `[${i}] ${c.d} ${c.t}｜${c.s}`).join('\n')}`, log);
 }
 const ver = v => { const [a, b = 0] = v.split('.'); return a * 1000 + +b; };
 async function gemini(prompt, log) {
+  const parts = Array.isArray(prompt) ? prompt : [{text: prompt}];
   const H = {'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json'}; let L = [];
   // 模型會汰換，所以每次都問 Google 目前有哪些，挑最新的 flash
   try { const j = JSON.parse(await get(GEM + 'models?pageSize=1000', {headers: H}, 2)); L = (j.models || []).filter(m => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent')).map(m => /^models\/(gemini-(\d+(?:\.\d+)?)-flash(-lite)?)$/.exec(m.name)).filter(Boolean).sort((a, b) => ver(b[2]) - ver(a[2]) || !!a[3] - !!b[3]).map(m => m[1]); } catch (e) { if ([400, 401, 403].includes(e.status)) throw new Error('Gemini 金鑰無效或沒有權限'); }
   let last; for (const m of [...L.slice(0, 4), 'gemini-flash-latest']) try {
-    const j = JSON.parse(await get(GEM + 'models/' + m + ':generateContent', {method: 'POST', headers: H, body: JSON.stringify({contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {temperature: 0, responseMimeType: 'application/json'}})}, 2));
-    const s = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''), o = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); log(`車訊：使用 ${m}。`); return o; } catch (e) { last = e; }
+    const j = JSON.parse(await get(GEM + 'models/' + m + ':generateContent', {method: 'POST', headers: H, body: JSON.stringify({contents: [{role: 'user', parts}], generationConfig: {temperature: 0, responseMimeType: 'application/json'}})}, 2));
+    const s = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''), o = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); if (!Array.isArray(prompt)) log(`車訊：使用 ${m}。`); return o; } catch (e) { last = e; }
   throw new Error('Gemini 沒有回覆可用的內容：' + last.message);
 }
 
@@ -206,6 +209,7 @@ export async function main() {
   if (!V?.checked || J.state.vfail || process.env.CAR_FORCE || (Date.parse(today()) - Date.parse(V.checked)) / 864e5 > 5) {
     try { const C = await check(D, V, get, log), {new: N, ...rest} = C; if (N.length || !J.auto) J.auto = N; fs.writeFileSync(VER, JSON.stringify(rest) + '\n'); soft('vfail', !(C.gy && C.wd === new Date().toISOString().slice(0, 10))); } catch (e) { soft('vfail', 1); log('交叉核對失敗，下次再試：' + e.message); }
   } else log(`交叉核對：${V.checked} 做過，這次略過。`);
+  try { let W = V; try { W = JSON.parse(fs.readFileSync(VER, 'utf8')); } catch {} await gallery(D, W, ROOT, J.state, get, process.env.GEMINI_API_KEY ? p => gemini(p, log) : null, log); } catch (e) { log('看車資料更新失敗，下次再試：' + e.message); }
   const miss = J.miss || []; delete J.miss;
   if (process.env.GEMINI_API_KEY) try { await news(D, J, log); J.state.news = today(); } catch (e) { fail = 1; log('車訊整理失敗：' + e.message); } else log('車訊：沒有設定 GEMINI_API_KEY，略過。');
   J.ran = today();
