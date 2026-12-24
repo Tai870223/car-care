@@ -392,7 +392,7 @@ EQE／EQS|V295／V297|2021-2026|純電:gev:evg
 EQC|N293|2020-2023|純電:gev:evg
 #smart|eu|斯麥特
 Fortwo／Forfour|W451／W453|2007-2020|1.0:gna:amt;0.9T:gtb:dct@2015-
-#1／#3|HX11|2024-2026|純電:gev:evg
+smart #1／#3|HX11|2024-2026|純電:gev:evg
 #Audi|eu|奧迪
 A1|8X／GB|2010-2024|1.0／1.2／1.4 TFSI:e111:dq200@2010-2014;1.0／1.4／1.5 TFSI:e211:dq200@2014-
 A3|8P|2004-2013|1.4 TFSI:e111:dq200;1.8／2.0 TFSI:e888:dq250;2.0 TDI:tdi:dq250

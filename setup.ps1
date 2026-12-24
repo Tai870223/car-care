@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $env:GH_PROMPT_DISABLED = ''
 Set-Location -LiteralPath $PSScriptRoot
+# 資料夾若是用系統管理員身分解壓縮的，git 會拒絕讀取；只在這次執行中信任這個資料夾
+$env:GIT_CONFIG_COUNT = '1'; $env:GIT_CONFIG_KEY_0 = 'safe.directory'; $env:GIT_CONFIG_VALUE_0 = ($PSScriptRoot -replace '\\', '/')
 
 function Say($m) { Write-Host "`n$m" -ForegroundColor Cyan }
 function Stop-Setup($m) { Write-Host "`n沒有完成：$m" -ForegroundColor Red; exit 1 }
@@ -66,13 +68,24 @@ if ($LASTEXITCODE -ne 0) {
 }
 $site = (gh api "repos/$repo/pages" --jq '.html_url' | Out-String).Trim()
 
+if ($exists) {
+  Write-Host "`n新版已經上傳：$site" -ForegroundColor Green
+  Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。'
+  if ((gh secret list -R $repo | Out-String) -notmatch 'GEMINI_API_KEY') { Write-Host "`n想加上 Gemini 金鑰，另外執行：gh secret set GEMINI_API_KEY -R $repo" }
+  exit 0
+}
+
 Say '4/5 新車款與通病整理（可略過）'
 $sec = (gh secret list -R $repo | Out-String)
 if ($sec -match 'GEMINI_API_KEY') { Write-Host '已經設定過 Gemini 金鑰。' }
 else {
   Write-Host '官方召回不需要金鑰就會自動更新。有免費的 Gemini 金鑰，才會另外從車訊整理新車款與通病。'
   Write-Host '金鑰在 https://aistudio.google.com/apikey 取得，只會存進你的 GitHub 專案密鑰。'
-  if ((Read-Host '要現在貼上金鑰嗎？輸入 y，不要就直接按 Enter') -match '^[yY]') { gh secret set GEMINI_API_KEY -R $repo; if ($LASTEXITCODE -ne 0) { Write-Host '金鑰沒有存成功，之後重跑這個指令可以再設。' -ForegroundColor Yellow } }
+  # 畫面不顯示輸入內容；直接貼上金鑰或按 Enter 略過
+  $key = [Net.NetworkCredential]::new('', (Read-Host '貼上金鑰後按 Enter（畫面不會顯示），不要就直接按 Enter' -AsSecureString)).Password.Trim()
+  if ($key.Length -ge 20) { $key | gh secret set GEMINI_API_KEY -R $repo; if ($LASTEXITCODE -ne 0) { Write-Host '金鑰沒有存成功，之後重跑這個指令可以再設。' -ForegroundColor Yellow } }
+  elseif ($key) { Write-Host '這看起來不是金鑰，先略過。' -ForegroundColor Yellow }
+  $key = $null
 }
 
 Say '5/5 第一次更新'

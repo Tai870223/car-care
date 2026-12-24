@@ -16,6 +16,8 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，把結果寫進 `up
 
 ## 檔案
 
+- `index.html`：畫面、樣式與車輛圖示
 - `catalog.js`：車款目錄，每行一個世代
 - `data.js`：通病、保養週期、價格、來源
 - `updates.json`：自動更新的內容，不用手動改
+- `barlow-*.woff2`：數字字體 Barlow Semi Condensed（SIL Open Font License 1.1）
