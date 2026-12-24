@@ -51,6 +51,8 @@ if ($exists) {
   git fetch --quiet origin main; if ($LASTEXITCODE -ne 0) { Stop-Setup '讀不到線上的專案。' }
   git reset --quiet --soft origin/main
   git checkout --quiet origin/main -- updates.json
+  git cat-file -e 'origin/main:verify.json' 2>$null
+  if ($LASTEXITCODE -eq 0) { git checkout --quiet origin/main -- verify.json }
 } elseif (-not $made) {
   gh repo create $repo --public --description '愛車保養簿' | Out-Null
   if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立專案。' }
@@ -71,15 +73,19 @@ $site = (gh api "repos/$repo/pages" --jq '.html_url' | Out-String).Trim()
 if ($exists) {
   Write-Host "`n新版已經上傳：$site" -ForegroundColor Green
   Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。'
+  $ok = $false
+  for ($i = 0; $i -lt 4 -and -not $ok; $i++) { if ($i) { Start-Sleep -Seconds 4 }; $null = gh workflow run update.yml -R $repo 2>&1; $ok = ($LASTEXITCODE -eq 0) }
+  if ($ok) { Write-Host "`n已經開始核對車款資料與抓取實車照片，約 15 到 30 分鐘，GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
+  else { Write-Host "`n資料核對還沒啟動，請到 https://github.com/$repo/actions 選「每週更新車款資料庫」，再按 Run workflow。" -ForegroundColor Yellow }
   if ((gh secret list -R $repo | Out-String) -notmatch 'GEMINI_API_KEY') { Write-Host "`n想加上 Gemini 金鑰，另外執行：gh secret set GEMINI_API_KEY -R $repo" }
   exit 0
 }
 
-Say '4/5 新車款與通病整理（可略過）'
+Say '4/5 通病整理（可略過）'
 $sec = (gh secret list -R $repo | Out-String)
 if ($sec -match 'GEMINI_API_KEY') { Write-Host '已經設定過 Gemini 金鑰。' }
 else {
-  Write-Host '官方召回不需要金鑰就會自動更新。有免費的 Gemini 金鑰，才會另外從車訊整理新車款與通病。'
+  Write-Host '官方召回、新車款與資料核對都不需要金鑰。有免費的 Gemini 金鑰，才會另外從車訊整理通病。'
   Write-Host '金鑰在 https://aistudio.google.com/apikey 取得，只會存進你的 GitHub 專案密鑰。'
   # 畫面不顯示輸入內容；直接貼上金鑰或按 Enter 略過
   $key = [Net.NetworkCredential]::new('', (Read-Host '貼上金鑰後按 Enter（畫面不會顯示），不要就直接按 Enter' -AsSecureString)).Password.Trim()
@@ -98,7 +104,7 @@ Write-Host "`n你的 App：$site" -ForegroundColor Green
 Write-Host '用 iPhone 的 Safari 打開，按分享，再按「加入主畫面」。網站第一次上線約要一到三分鐘。'
 if ($NoWait -or -not $ok) { exit 0 }
 
-Write-Host "`n正在抓歷年召回資料，第一次約 10 到 15 分鐘。可以直接關掉這個視窗，GitHub 會自己做完。"
+Write-Host "`n正在抓歷年召回與核對車款資料，第一次約 25 到 45 分鐘。可以直接關掉這個視窗，GitHub 會自己做完。"
 $id = ''
 for ($i = 0; $i -lt 12; $i++) { Start-Sleep -Seconds 5; $id = (gh run list -R $repo --workflow update.yml --limit 1 --json databaseId --jq '.[0].databaseId' 2>$null | Out-String).Trim(); if ($id -and $id -ne $old) { break } }
 if (-not $id -or $id -eq $old) { Write-Host "進度請看 https://github.com/$repo/actions"; exit 0 }

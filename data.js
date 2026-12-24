@@ -7,6 +7,16 @@
    CATALOG 每行：車系|世代|年份起-迄|車型:引擎:變速箱[@年份起-迄];… */
 window.DATA=(()=>{
 const SRC={
+tyt:['TOYOTA 車主指南','https://www.toyota.com.tw/Guidebook/'],tyt2:['TOYOTA 愛車養護與保證','https://www.toyota.com.tw/owner_maintenance.aspx'],hdt:['Honda Taiwan 常見問題','https://www.honda-taiwan.com.tw/Auto/faq'],
+mzt:['Mazda Taiwan 車輛保養服務','https://www.mazda.com.tw/buying-and-owning/overview/'],nst:['NISSAN 定期保養','https://new.nissan.com.tw/nissan/owners/services/maintenance'],
+vwo:['福斯台灣 機油與油品','https://www.volkswagen.com.tw/zh/owner-service/accessories-and-spare-parts/engine-oil-and-fluids.html'],vwp:['PTT 福斯保養改兩年或三萬公里','https://www.ptt.cc/bbs/car/M.1777899631.A.D6B.html'],skp:['PTT Skoda 車主保養工單','https://www.pttweb.cc/bbs/car/M.1587811402.A.DBC'],
+ucl:['U-CAR 豪華中型 SUV 養車成本','https://roadtest.u-car.com.tw/roadtest/article/41231'],bzp:['PTT 賓士保養手冊分享','https://www.ptt.cc/bbs/car/M.1483245671.A.211.html'],bzl:['聯承汽車 賓士 A 保 B 保','https://lc-car.tw/news2_detail.php?id=11'],
+ksp:['KS POWER 5,000 與 10,000 公里差別','https://www.kspower.com.tw/oil-classroom-oil-change.html'],kuo:['國明汽車 保養里程建議表','https://www.kuoming0009.com/h/datadetail?key=15nrv&cont=499100'],
+byd1:['新浪汽車 海豹 08 DM-i 保養週期','https://auto.sina.cn/2026-07-08/detail-inifzfsq8382383.d.html'],byd2:['汽車之家 漢 DM-i 保養項目','https://www.autohome.com.cn/ask/24130925.html'],bydq:['新浪汽車 秦 PLUS DM-i 投訴整理','https://auto.sina.cn/2026-07-17/detail-iniickay1482540.d.html?vt=4'],bydr:['車家號 比亞迪車身鏽蝕','https://chejiahao.autohome.com.cn/info/26427973'],bydt:['新浪汽車 秦 PLUS 四年實測','https://auto.sina.cn/2026-07-25/detail-iniixwvs9198150.d.html'],
+erv:['新浪汽車 增程車保養週期','https://auto.sina.cn/2026-07-14/detail-inihtvtz7302479.d.html'],erv2:['新浪汽車 增程器換油與冷卻液','https://auto.sina.cn/2026-07-26/detail-inikcync0914767.d.html'],lia:['車家號 理想下擺臂異響','https://chejiahao.m.autohome.com.cn/info/21254947'],lis:['新浪汽車 理想投訴數據','https://auto.sina.cn/2026-07-22/detail-iniiqzkr2319890.d.html'],
+hv6:['汽車之家 哈弗 H6 2.0T 車主回報','https://www.autohome.com.cn/ask/22388200.html'],hvl:['易車 哈弗 H6 與 CS75 十萬公里長測','https://news.mydrivers.com/1/811/811432.htm'],cas:['汽車之家 CS75 PLUS 保養週期','https://www.autohome.com.cn/ask/24341656.html'],caf:['新浪汽車 CS75 PLUS 故障率','https://auto.sina.cn/2026-07-14/detail-inihuhka8496131.d.html'],
+chy:['汽車之家 瑞虎 8 保養要點','https://www.autohome.com.cn/ask/10468727.html'],chy2:['搜狐 2026 瑞虎 8 養護','https://www.sohu.com/a/1106022286_121296186'],lsy:['別克 GL8 論壇 LSY 通病','https://auto.sina.cn/2026-07-29/detail-inikmytp5903951.d.html'],vrn:['新浪汽車 威朗 1.5T 雙離合','https://auto.sina.cn/2026-07-09/detail-inihefvc1397880.d.html'],
+crvc:['汽車之家 CR-V 保養手冊','https://www.autohome.com.cn/314/0/42/Section.html'],wlm:['汽車之家 宏光 MINI 保養','https://www.autohome.com.cn/ask/25694567.html'],
 hay:['Haynes 保養表（5 系列 2009–2017）','https://uk.haynes.com/de/pages/maintenance-plans-car-bmw-5-series-2009-2017'],
 abc:['auto-abc 520d 維修資料','https://www.auto-abc.eu/bmw-5-serija/v3269-2010/service'],
 cc:['CompleteCar F10 購車指南','https://completecar.ie/used-car-reviews/review/10098/BMW-5-Series-F10-2010-2017-used-car-buying-guide/servicing-timing-belt-interval.html'],
@@ -213,9 +223,27 @@ hcvt:{n:'Honda CVT',sch:{atf:s(40000,36,'有車主建議約 5.6 萬公里換一�
 jat:{n:'Jatco CVT',sch:{atf:s(40000,36,'維修廠建議小型房車 4–5 萬、休旅 3–4 萬公里換一次，連油底殼濾網一起清。','維修廠經驗','多標示長效油，免更換',['cvn'])},iss:[['cvt',3,'7–12 萬公里','打滑、抖動、轉速亂跳。總成更換原廠約 10–18 萬元，外廠翻修約 4–7 萬元。',['cvg','cvn'],[40000,180000]]]},
 ecvt:{n:'油電 E-CVT',sch:{atf:s(80000,72,'行星齒輪構造，油量少、成本低。')},iss:[]},
 mt:{n:'手排',sch:{atf:s(60000,60,'齒輪油。')},iss:[['clutch',2,'視駕駛習慣','離合器打滑、踏板變高時更換。',[]]]},
-evg:{n:'單速減速機',sch:{},iss:[]},gen:{n:'不確定',sch:{atf:s(60000,48,'油品與週期差很多，先查變速箱型號。')},iss:[]}};
+evg:{n:'單速減速機',sch:{},iss:[]},dht:{n:'混動專用變速箱（EHS／DHT）',sch:{atf:s(60000,48,'大陸車主整理的比亞迪週期為 60,000 km；也有「免更換」的說法，請以該車手冊為準。','車主討論','各車不同',['byd2'])},iss:[]},
+gen:{n:'不確定',sch:{atf:s(60000,48,'油品與週期差很多，先查變速箱型號。')},iss:[]}};
 const E=(n,base,iss=[],sch={})=>({n,base,iss,sch});
 const ENG={
+/* 大陸車與通用、其他動力。沒有列出通病的，代表還沒查到可靠來源 */
+...(()=>{const T=(n,o=[],h={})=>E(n,'tb',o,h),N=(n,o=[],h={})=>E(n,'na',o,h),H=(n,o=[],h={})=>E(n,'hv',o,h),ERO={oil:s(10000,12,'只算增程器的里程。就算幾乎都用純電，滿一年也要換。','車主討論','10,000 km／12 個月；新款有到 30,000 km',['erv','erv2']),cool:s(50000,36,'增程器冷卻液，來源寫 4–6 萬公里或 2–4 年。','維修資料','各車不同',['erv2']),air:s(20000,24,'多塵地區每年換。','維修資料','各車不同',['erv2'])},R=(n,o=[])=>E(n,'hv',o,ERO),
+BYO={oil:s(7500,12,'只算引擎有發動的 HEV 里程。以純電為主也要每年換。','維修資料','7,500–10,000 km（HEV）／12 個月，依車款',['byd1','byd2']),gear:s(40000,24,'減速器油。','維修資料','40,000 km／2 年',['byd1']),invc:s(40000,24,'驅動電機冷卻液。','維修資料','40,000 km／2 年',['byd1']),plug:s(40000,48,'','車主討論','40,000 km',['byd2']),air:s(20000,12,'','維修資料','20,000 km／12 個月',['byd1']),cabin:s(20000,12,'','維修資料','20,000 km／12 個月',['byd1'])},
+CHO={oil:s(5000,6,'短程多的車再縮短。2026 款改寫 7,500 km 或 12 個月。','維修資料','5,000–7,500 km',['chy','chy2'])},CAO={oil:s(10000,12,'半合成機油是 7,500 km 或 6 個月。','維修資料','10,000 km／12 個月（全合成）',['cas'])};
+return{
+bdm:H('比亞迪 DM-i／DM-p 插混',[['hvbat',3,'2021–2023 年車','電池包一致性問題，秦 PLUS DM-i 約 8.9 萬輛召回；亮故障燈或純電受限，回廠免費檢測更換。',['bydq']],['paint',2,'3–5 年','車主反映翼子板、車門焊點與副車架鏽蝕，買中古車要頂高檢查。',['bydr']],['align',1,'2–5 萬公里','前輪內側偏磨，定期四輪定位與換位。',['bydt']]],BYO),
+bdt:T('比亞迪 1.5T／2.0T 汽油'),bdn:N('比亞迪 自然進氣'),bde:E('比亞迪 刀片電池純電','ev',[['paint',2,'3–5 年','車身鏽蝕的回報較多，提車與過保前都要檢查。',['bydr']]],{gear:s(40000,24,'減速器油。','維修資料','40,000 km／2 年',['byd1']),invc:s(40000,24,'','維修資料','40,000 km／2 年',['byd1'])}),
+glt:T('吉利 1.4T／1.5T／2.0T'),gln:N('吉利 自然進氣'),glh:H('吉利 雷神／EM-i 混動'),
+cyt:T('奇瑞 1.5T／1.6T／2.0T',[],CHO),cyn:N('奇瑞 自然進氣',[],CHO),cyh:H('奇瑞 鯤鵬 C-DM 插混'),
+cat:T('長安 藍鯨 1.4T／1.5T／2.0T',[['mech',1,'冷車','冷車 2 升 3 檔頓挫，更新程式後改善。',['caf']]],CAO),can:N('長安 自然進氣',[],CAO),cah:H('長安 藍鯨 iDD 插混'),car:R('長安 深藍／阿維塔 增程'),
+gwt:T('長城 1.5T／2.0T',[['ring',2,'5 萬公里後','舊款 H6 2.0T 有車主反映吃機油，兩次保養間要看油位。',['hv6']],['mech',2,'不定','7 速雙離合 1–3 檔頓挫與低速異音。',['hv6']],['steer',1,'不定','轉向機異音的回報。',[]]]),gwn:N('長城 自然進氣'),gwh:H('長城 Hi4／DHT 混動'),
+wln:N('五菱 1.0–1.8 自然進氣'),wlt:T('五菱 1.5T'),wlh:H('五菱 靈犀混動'),
+gct:T('廣汽 1.3T／1.5T／2.0T'),gcn:N('廣汽 自然進氣'),gch:H('廣汽 混動／插混'),gcr:R('廣汽 增程'),sat:T('上汽 1.3T／1.5T／2.0T'),san:N('上汽 自然進氣'),sah:H('上汽 插混／DMH'),sar:R('上汽 智己 增程'),
+hqt:T('紅旗 1.5T／1.8T／2.0T／3.0T'),hqh:H('紅旗 插混'),yqt:T('奔騰 渦輪'),yqn:N('奔騰 自然進氣'),dft:T('東風 渦輪'),dfn:N('東風 自然進氣'),dfh:H('東風 插混'),dfr:R('東風 增程'),bqt:T('北汽 渦輪'),bqn:N('北汽 自然進氣'),bqr:R('北汽 增程'),
+jht:T('江淮 渦輪'),jhn:N('江淮 自然進氣'),hmt:T('海馬 渦輪'),hmn:N('海馬 自然進氣'),ere:R('增程（1.5T／1.5L 發電）'),cph:H('插電式油電'),
+lix:R('理想 增程',[['arm',2,'1,500–2,000 km 起','2025 焕新款前下擺臂球頭異音，廠商說不影響安全，可回廠更換。',['lia']],['shock',2,'不定','空氣懸吊漏氣或報警，2023 年車較多。買中古車要查懸吊維修紀錄。',['lis']],['rad',1,'2023 年車','早期 L8、L9 有冷卻液滲漏的回報。',['lis']]]),xpr:R('小鵬 增程'),lpr:R('零跑 增程',[]),nio:E('蔚來 純電（可換電）','ev'),
+gmt:T('通用 1.0T–2.0T',[['ring',3,'3–6 萬公里','2.0T（LSY）吃機油，多半是活塞環積碳卡滯，要常看油尺。',['lsy']],['hpfp',2,'不定','冷車或怠速答答聲，高壓油泵柱塞磨耗。',['lsy']],['mount',1,'2015–2020 年車','1.0T／1.3T 三缸怠速抖動明顯。',['vrn']],['wp',1,'不定','1.5T 冷卻液下降，查水泵油封與節溫器。',['vrn']]]),gmn:N('通用 自然進氣'),gmh:H('通用 插混／增程'),vwn:N('福斯 EA211／EA111 自然進氣')}})(),
 n47:E('BMW N47 柴油','di',[['chain',3,'10 萬公里後','鏈條在引擎後方，斷裂會毀引擎。台灣論壇有 F10 520d 斷鏈大修的案例，單做鏈條的行情約 3.5–5 萬元以上。',['n47tw','pttf11','wiki'],[35000,80000]],['egr',3,'不定','冷卻器內漏，冷卻水莫名減少、有焦塑膠味要馬上查。',['egr','pttf11']],['dpf',2,'常跑短程','差壓升高會限制動力。原廠多半換總成，外廠可清洗。',['n47tw','udi']],['carbon',2,'6–12 萬公里','進氣阻塞、抖動、吃油。有車主前後清完約 1.5 萬元。',['pttf11','tv'],[10000,20000]],['mount',1,'10 萬公里後','柴油震動大，液壓引擎腳老化後怠速抖動。',[]]],N47S),
 b47:E('BMW B47 柴油','di',[['egr',3,'不定','同屬 BMW 柴油 EGR 冷卻器要注意的世代，請用車身號碼查召回。',[]],['carbon',2,'6–12 萬公里','進氣歧管積碳，視用車狀況。',['tv']],['chain',1,'高里程','比 N47 改善，仍要聽冷車異音。',[]]],{cool:eu5,diff:N47S.diff}),
 n57:E('BMW N57 六缸柴油','di',[['egr',3,'不定','北美 N57 同樣有 EGR 冷卻器延保與召回。',['egr']],['carbon',2,'8 萬公里後','進氣歧管與渦流閥積碳。',[]],['chain',2,'15 萬公里後','鏈條同在引擎後方，換一次工時高。',['n20tw']]],{diff:N47S.diff,cool:eu5}),
@@ -297,7 +325,7 @@ gna:E('汽油 自然進氣','na',[]),gtb:E('汽油 渦輪','tb',[]),gdi:E('柴�
 /* 相容第一版的範本代號 */
 Object.assign(ENG,{na:ENG.gna,tb:ENG.gtb,di:ENG.gdi,hv:ENG.ghv,ev:ENG.gev});
 /* 價格倍率：用歐系行情乘上去，屬粗估 */
-const FX={Porsche:1.5,Maserati:1.6,'Land Rover':1.2,Jaguar:1.2,Ferrari:4,Lamborghini:4,Bentley:3,'Rolls-Royce':4,'Aston Martin':3.5,McLaren:4};
+const FX={Porsche:1.5,Maserati:1.6,'Land Rover':1.2,Jaguar:1.2,Alpina:1.5,Lotus:1.5,Maybach:3,Bugatti:12,Pagani:12,Koenigsegg:12,Ferrari:4,Lamborghini:4,Bentley:3,'Rolls-Royce':4,'Aston Martin':3.5,McLaren:4};
 /* 車款專屬通病：品牌|車系|世代（可空）|引擎（可空）:[項目,嚴重度,里程,說明,[來源],[低,高],年份起,年份迄] */
 const MI={
 'Toyota|RAV4|XA50|':[['leak',2,'不定','2019/1–2020/10 生產的部分車輛車頂架會滲水，台灣原廠提供特別保證，10 年不限里程免費維修。',['r4r'],[0,0],2019,2020]],
@@ -310,17 +338,35 @@ const MI={
 'Tesla|Model Y|前期型|':[['hvbat',3,'不定','2026 年台灣有上百位車主反映電池故障，多為快充後發生。保固內免費，過保約 60 萬元。',['tsy'],[600000,650000]]],
 'BMW|5 系列|F10|':[['arm',2,'8–12 萬公里','前懸吊拉桿與襯套老化，方向盤抖動、過坑異音。',[]],['steer',1,'10 萬公里後','電子轉向機異音或警示，先查 12V 電壓。',[]]],
 'BMW|5 系列|E60|':[['arm',2,'8–12 萬公里','前懸吊鋁合金拉桿襯套老化。',[]],['steer',2,'10 萬公里後','方向機漏油。',[]]]};
-const EU=['BMW','MINI','Mercedes-Benz','smart','Audi','Volkswagen','Skoda','Volvo','Porsche','Peugeot','Citroën','DS','Opel','Renault','Land Rover','Jaguar','Alfa Romeo','Fiat','Maserati','Polestar','Tesla','Jeep','Ferrari','Lamborghini','Bentley','Rolls-Royce','Aston Martin','McLaren'];
-const RAW=window.RAWCAT,INFO={};
-const CAT={};let b;for(const l of RAW.split('\n')){if(l[0]==='#'){const[n,r,a='']=l.slice(1).split('|');CAT[b=n]=[];INFO[n]={r,a};continue}const[m,g,y,v]=l.split('|'),[y1,y2]=y.split('-').map(Number);CAT[b].push({m,g,y1,y2,v:v.split(';').map(x=>{const[a,r='']=x.split('@'),p=a.split(':'),tr=p.pop(),e=p.pop(),[f,t]=r.split('-');return{n:p.join(':'),e,tr,y1:+f||y1,y2:+t||y2}})})}
+const EU=['BMW','MINI','Mercedes-Benz','smart','Audi','Volkswagen','Skoda','Volvo','Porsche','Peugeot','Citroën','DS','Opel','Renault','Land Rover','Jaguar','Alfa Romeo','Fiat','Maserati','Polestar','Tesla','Jeep','Ferrari','Lamborghini','Bentley','Rolls-Royce','Aston Martin','McLaren','Alpina','Maybach','Abarth','SEAT','Cupra','Saab','Rover','INEOS','Morgan','Alpine','Lotus','Chevrolet','GMC','Buick','Cadillac','Chrysler','Dodge','Ram','Hummer','Lincoln','Rivian','Lucid','IVECO','Caterham','Bugatti','Pagani','Koenigsegg','KTM','華晨寶馬','北京奔馳','沃爾沃亞太','奧迪國產','凱迪拉克','林肯','捷豹路虎國產','英菲尼迪國產'];
+/* 品牌層級的原廠說法：[週期, 補充, [來源]] */
+const OEM={Toyota:['每半年或 10,000 公里，先到為準','每 4 萬公里做一次大保養。Sienna 每 16,000、GR Supra 每 24,000 公里。',['tyt','tyt2']],Lexus:['每 10,000 公里','同屬和泰體系，零件價格比同級歐系低。',['ucl']],Honda:['每半年；半年超過 10,000 公里就每 10,000 公里','作業內容以車主手冊為準。',['hdt']],Nissan:['每半年或 10,000 公里','每 4 萬公里加換空氣濾芯與煞車油；變速箱油是建議更換項目。',['nst']],Mazda:['最長 10,000 公里或 6 個月','灰塵多、長時間怠速或低速行駛時要縮短。',['mzt']],
+Volkswagen:['一年或 15,000 公里；符合規配的車可到兩年或 30,000 公里','由行車電腦判斷，常跑短程會提早。煞車油首次三年，之後每兩年。',['vwp','vwo']],Skoda:['一年或 15,000 公里','車主工單顯示以 60,000 公里為一輪。',['skp']],BMW:['由車上 CBS 系統判斷，沒有固定里程','CBS 的間隔常偏長，多數外廠建議提早換機油。',['ucl']],MINI:['由車上 CBS 系統判斷，沒有固定里程','',['ucl']],'Mercedes-Benz':['A 保約每年，B 保約每兩年','車主貼的手冊：國外 25,000 公里或一年，台灣建議 8,000 公里。',['bzp','bzl']],Volvo:['每 10,000 公里','',['ucl']],
+...Object.fromEntries(['比亞迪','騰勢','仰望','方程豹'].map(b=>[b,['HEV 里程 7,500–10,000 公里或 12 個月','純電行駛的里程不算在內。首保約 HEV 3,500–5,000 公里或 6 個月。',['byd1','byd2']]])),...Object.fromEntries(['奇瑞','星途','捷途'].map(b=>[b,['首保 5,000 公里或 6 個月，之後每 5,000–7,500 公里','7 速濕式雙離合約 60,000 公里換油，火星塞約 30,000 公里。',['chy','chy2']]])),長安:['首保 5,000 公里或 6 個月，之後 10,000 公里或 12 個月','半合成機油則是 7,500 公里或 6 個月。',['cas']],
+...Object.fromEntries(['理想','問界','深藍','嵐圖','零跑'].map(b=>[b,['增程器每 10,000 公里或 12 個月','滿一年就要換機油，跟里程無關。新款增程器有到 30,000 公里的。',['erv','erv2']]])),...Object.fromEntries(['廣汽本田','東風本田'].map(b=>[b,['每 5,000 公里或 6 個月','2012–2013 年式 CR-V 手冊：變速箱油首次 60,000 公里，之後每 40,000 公里。',['crvc']]])),五菱:['宏光 MINIEV 每 10,000 公里或 12 個月','燃油車款請看隨車手冊。',['wlm']]};
+/* 長,高,軸距 車身。車身代碼對應圖示引擎的外形 */
+const BL={s:'sedan',f:'fast',w:'wagon',h:'hatch',m:'micro',c:'coupe',v:'conv',p:'sport',u:'suv',x:'suvc',b:'box',M:'mpv',V:'van',P:'pickup',T:'truck'};
+const RAW=window.RAWCAT+(window.RAWCN?'\n'+window.RAWCN:''),INFO={};
+const CAT={};let b;for(const l of RAW.split('\n')){if(l[0]==='#'){const[n,r,a='']=l.slice(1).split('|');CAT[b=n]=[];INFO[n]={r,a,cn:/^(own|new|jv)$/.test(r)};continue}const[m,g,y,v,z='']=l.split('|'),d=/^(\d+),(\d+),(\d+)(.)$/.exec(z),[y1,y2]=y.split('-').map(Number);CAT[b].push({m,g,y1,y2,d:d&&{L:+d[1],H:+d[2],WB:+d[3],b:BL[d[4]]},v:v.split(';').map(x=>{const[a,r='']=x.split('@'),p=a.split(':'),tr=p.pop(),e=p.pop(),[f,t]=r.split('-');return{n:p.join(':'),e,tr,y1:+f||y1,y2:+t||y2}})})}
 const BASIC=['oil','air','cabin','bf','cool','atf','plug','fuel','brake','tire','batt','wiper','hvf','invc'];
 const ACT={chk:'檢查',cln:'清潔',rep:'更換',fix:'維修'};
 /* 只有「更換」才重算週期的項目；其餘任何處理都重算 */
 const REP=['oil','air','cabin','bf','cool','atf','plug','fuel','diff','tfer','invc','gear'];
 const DEF={egr:'cln',carbon:'cln',dpf:'cln',throttle:'cln',hvf:'cln',leak:'fix',cam:'rep',chain:'chk',tire:'rep',arm:'chk',mount:'chk',belt:'chk',brake:'rep',batt:'rep',align:'fix'};
-return{FX,MI,INFO,SRC,SYS,PARTS,PRICE,BASE,TR,ENG,EU,CAT,BASIC,ACT,REP,DEF}})();
+return{OEM,FX,MI,INFO,SRC,SYS,PARTS,PRICE,BASE,TR,ENG,EU,CAT,BASIC,ACT,REP,DEF}})();
 /* 內建的官方召回，之後由 updates.json 補齊 */
 window.DATA.RC=[{"id": 5380, "date": "2026-08-07", "brand": "BMW", "m": ["1 系列", "2 系列 Coupe", "2 系列 Gran Coupe", "2 系列 Active Tourer", "3 系列", "4 系列", "5 系列", "6 系列", "6 系列 GT", "X1", "X3", "X4", "X5", "X6"], "t": "駕駛側空氣囊", "p": "", "y1": 2004, "y2": 2017, "span": "2004/02 – 2017/11", "n": 35142, "why": "裝有 Sport 運動型方向盤的車，可能用到高田氣囊。長期高溫潮濕會讓充氣裝置異常，觸發時金屬碎片可能傷人。原廠會檢查方向盤與氣囊料號，需要就免費更換，約 1 小時。"},
  {"id": 5281, "date": "2026-03-05", "brand": "BMW", "m": ["3 系列", "4 系列", "5 系列", "6 系列", "6 系列 GT", "7 系列", "X3", "X4", "X5", "Z4"], "t": "起動馬達", "p": "alt", "y1": 2016, "y2": 2020, "span": "2016/11 – 2020/11", "n": 12499, "why": "起動馬達防水不足，涉水後繼電器可能腐蝕短路，嚴重時會起火，熄火停放時也可能發生。原廠免費更換改良品，約 3 小時。"},
  {"id": 4632, "date": "2023-10-26", "brand": "BMW", "m": ["1 系列", "2 系列 Coupe", "2 系列 Gran Coupe", "2 系列 Active Tourer", "3 系列", "4 系列", "5 系列", "6 系列", "6 系列 GT", "7 系列", "X1", "X3", "X4", "X5", "X6"], "t": "柴油引擎 EGR 冷卻器", "p": "egr", "y1": 2011, "y2": 2020, "span": "2011 – 2020", "n": 23277, "why": "EGR 冷卻器可能滲漏冷卻液，和碳煙、機油沉積物結合後，極端情況會起火。原廠會檢查水密性與進氣歧管，異常就更換，約 4 小時。"},
- {"id": 3350, "date": "2018-12-13", "brand": "BMW", "m": ["1 系列", "2 系列 Coupe", "2 系列 Gran Coupe", "2 系列 Active Tourer", "3 系列", "4 系列", "5 系列", "6 系列", "6 系列 GT", "7 系列", "X1", "X3", "X4", "X5", "X6"], "t": "柴油引擎 EGR 冷卻器（2018 年）", "p": "egr", "y1": 2011, "y2": 2017, "span": "2011/03 – 2017/05", "n": 18591, "why": "N47、N57、B47 柴油引擎的 EGR 冷卻器可能滲漏冷卻液而起火。原廠免費更換冷卻器，約 4 小時。"}];
+ {"id": 3350, "date": "2018-12-13", "brand": "BMW", "m": ["1 系列", "2 系列 Coupe", "2 系列 Gran Coupe", "2 系列 Active Tourer", "3 系列", "4 系列", "5 系列", "6 系列", "6 系列 GT", "7 系列", "X1", "X3", "X4", "X5", "X6"], "t": "柴油引擎 EGR 冷卻器（2018 年）", "p": "egr", "y1": 2011, "y2": 2017, "span": "2011/03 – 2017/05", "n": 18591, "why": "N47、N57、B47 柴油引擎的 EGR 冷卻器可能滲漏冷卻液而起火。原廠免費更換冷卻器，約 4 小時。"},
+/* 大陸：市場監管總局公告。之後由每週更新補上 */
+ {"id":"S2026M0153I","cn":1,"date":"2026-12-19","brand":"尊界","m":["S800"],"t":"安全性召回","p":"","y1":2025,"y2":2026,"span":"2025/04 – 2026/09","n":21161,"why":""},
+ {"id":"S2026M0156V","cn":1,"date":"2026-12-18","brand":"廣汽豐田","m":["鉑智 3X"],"t":"安全性召回","p":"","y1":2026,"y2":2026,"span":"2026/04 – 2026/11","n":50191,"why":""},
+ {"id":"S2026M0146V","cn":1,"date":"2026-11-06","brand":"奇瑞","m":["瑞虎 5x","歐萌達"],"t":"安全性召回","p":"","y1":2022,"y2":2023,"span":"2022/06 – 2023/12","n":53882,"why":""},
+ {"id":"S2026M0116V","cn":1,"date":"2026-09-19","brand":"比亞迪","m":["唐"],"t":"限位墊","p":"","y1":2015,"y2":2022,"span":"2015/03 – 2022/01","n":135872,"why":"原廠免費更換改善後的限位墊；已經換過的不用再換。"},
+ {"id":"S2026M0096V","cn":1,"date":"2026-08-21","brand":"小米","m":["SU7"],"t":"車內應急機械拉手","p":"door","y1":2023,"y2":2026,"span":"2023/12 – 2026/03","n":390435,"why":"拉手和內裝顏色接近，不好辨認。嚴重碰撞使低壓系統失效時，可能影響快速開門逃生。"},
+ {"id":"S2026M0101V","cn":1,"date":"2026-08-21","brand":"小鵬","m":["G6","P7+","X9"],"t":"車內應急機械拉手","p":"door","y1":2023,"y2":2025,"span":"2023/04 – 2025/12","n":264842,"why":"拉手和內裝顏色接近，不好辨認，原廠免費加貼警示標識。"},
+ {"id":"S2026M0102V","cn":1,"date":"2026-08-21","brand":"極氪","m":["007","X"],"t":"車內應急機械拉手","p":"door","y1":2023,"y2":2026,"span":"2023/03 – 2026/05","n":92658,"why":"拉手和內裝顏色接近，不好辨認。"},
+ {"id":"S2026M0032V","cn":1,"date":"2026-03-25","brand":"華晨寶馬","m":["5 系長軸"],"t":"空調線束","p":"blow","y1":2023,"y2":2025,"span":"2023/12 – 2025/04","n":133849,"why":"前方空調線束走向不當，換冷氣濾網時可能弄傷，極端情況會短路起火。原廠免費檢查並重新固定。"},
+ {"id":"CN2025-11QIN","cn":1,"date":"2025-11-28","brand":"比亞迪","m":["秦PLUS"],"t":"動力電池包","p":"hvbat","y1":2021,"y2":2023,"span":"2021/01 – 2023/09","n":88981,"why":"電池包一致性問題會限制輸出，極端情況無法用純電行駛。遠端升級檢測，異常就免費換電池包。"},
+ {"id":"S2025M0149I","cn":1,"date":"2025-09-19","brand":"小米","m":["SU7"],"t":"L2 高速領航輔助","p":"sens","y1":2024,"y2":2025,"span":"2024/02 – 2025/08","n":116887,"why":"極端場景的辨識、預警或處置可能不足，遠端升級改善。"}];
