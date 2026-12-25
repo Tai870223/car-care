@@ -48,8 +48,9 @@ git remote remove origin 2>$null
 git remote add origin $url
 if ($exists) {
   # 已經建立過：接在線上版本後面，並保留線上自動更新過的資料
-  git fetch --quiet origin main; if ($LASTEXITCODE -ne 0) { Stop-Setup '讀不到線上的專案。' }
-  git reset --quiet --soft origin/main
+  # 只下載需要的檔案；線上的去背車圖很多，不必每次都抓回電腦
+  git fetch --quiet --filter=blob:none origin main; if ($LASTEXITCODE -ne 0) { Stop-Setup '讀不到線上的專案。' }
+  git reset --quiet origin/main 2>&1 | Out-Null
   git checkout --quiet origin/main -- updates.json
   git cat-file -e 'origin/main:verify.json' 2>$null
   if ($LASTEXITCODE -eq 0) { git checkout --quiet origin/main -- verify.json }
@@ -60,7 +61,7 @@ if ($exists) {
   gh repo create $repo --public --description '愛車庫' | Out-Null
   if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立專案。' }
 }
-git add -A
+git add -A -- . ':(exclude)cut'   # 去背車圖由 GitHub 產生，這裡不動它
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit --quiet -m '愛車庫'; if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立 commit。' } }
 git push --quiet -u origin HEAD:main; if ($LASTEXITCODE -ne 0) { Stop-Setup '上傳失敗。' }
@@ -78,7 +79,10 @@ if ($exists) {
   Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。'
   $ok = $false
   for ($i = 0; $i -lt 4 -and -not $ok; $i++) { if ($i) { Start-Sleep -Seconds 4 }; $null = gh workflow run update.yml -R $repo 2>&1; $ok = ($LASTEXITCODE -eq 0) }
-  if ($ok) { Write-Host "`n已經開始核對車款資料、補照片與 3D，約 15 到 30 分鐘，GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
+  if ($ok) { Write-Host "`n已經開始核對車款資料、補照片與 3D，約 15 到 30 分鐘。GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
+  $cut = $false
+  for ($i = 0; $i -lt 6 -and -not $cut; $i++) { if ($i) { Start-Sleep -Seconds 5 }; $null = gh workflow run cut.yml -R $repo 2>&1; $cut = ($LASTEXITCODE -eq 0) }
+  if ($cut) { Write-Host '也開始替車款照片去背了。第一次有五千多張，會分批上線，約四、五個小時做完。' }
   else { Write-Host "`n資料核對還沒啟動，請到 https://github.com/$repo/actions 選「每週更新車款資料庫」，再按 Run workflow。" -ForegroundColor Yellow }
   if ((gh secret list -R $repo | Out-String) -notmatch 'GEMINI_API_KEY') { Write-Host "`n想加上 Gemini 金鑰，另外執行：gh secret set GEMINI_API_KEY -R $repo" }
   exit 0

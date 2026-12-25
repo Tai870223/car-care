@@ -1,0 +1,36 @@
+name: 車圖去背
+on:
+  workflow_run:
+    workflows: ['每週更新車款資料庫']   # 資料更新完，接著處理新照片
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cut
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 去背並分批存回
+        run: |
+          pip install --quiet onnxruntime numpy opencv-python-headless
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          B="${{ github.event.repository.default_branch }}"
+          for i in $(seq 1 15); do
+            python scripts/cut.py 20 | tee /tmp/cut.log
+            git add cut
+            if ! git diff --cached --quiet; then
+              git commit --quiet -m "車圖去背 $(TZ=Asia/Taipei date '+%F %H:%M')"
+              for n in 1 2 3 4; do git pull --quiet --rebase origin "$B" && git push --quiet origin "HEAD:$B" && break; sleep 15; done
+            fi
+            grep -q '還剩 0 張' /tmp/cut.log && break
+          done
