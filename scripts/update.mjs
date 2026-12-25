@@ -200,9 +200,10 @@ export async function main() {
   const notes = [], log = s => { console.log(s); notes.push(s); }, D = await database(); let J = {};
   try { J = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
   J.state ||= {}; J.updates ||= []; let fail = 0;
-  try { await recalls(D, J, log); J.checked = today(); } catch (e) { fail = 1; log('召回更新失敗：' + e.message); }
-  // 這兩項偶爾連不到很正常，連續好幾次才當成失敗（失敗時 GitHub 會寄信）
-  const soft = (k, bad) => { J.state[k] = bad ? (J.state[k] || 0) + 1 : 0; if (J.state[k] && J.state[k] % 6 === 0) fail = 1; };
+  // 偶爾連不到很正常，連續好幾次才當成失敗（失敗時 GitHub 會寄信）
+  const soft = (k, bad, n = 6) => { J.state[k] = bad ? (J.state[k] || 0) + 1 : 0; if (J.state[k] && J.state[k] % n === 0) fail = 1; };
+  // 召回網站有時會連不到，先試一次，最後再試一次；J.checked 只在成功時更新，App 會照實顯示日期
+  const rec = async () => { try { await recalls(D, J, log); J.checked = today(); soft('rfail', 0); return 1; } catch (e) { log('召回網站這次讀不到：' + e.message); return 0; } }, got = await rec();
   try { await samr(D, J, get, text, log); soft('samrFail', 0); } catch (e) { soft('samrFail', 1); log('大陸召回更新失敗，下次再試：' + e.message); }
   // 交叉核對一次要讀很多頁，每週做一次就好；還沒做過、上次失敗或手動執行時一定會做
   let V = null; try { V = JSON.parse(fs.readFileSync(VER, 'utf8')); } catch {}
@@ -212,6 +213,7 @@ export async function main() {
   if (process.env.GEMINI_API_KEY) try { await news(D, J, log); J.state.news = today(); soft('nfail', 0); } catch (e) { soft('nfail', 1); log('車訊整理失敗，下次再試：' + e.message); } else log('車訊：沒有設定 GEMINI_API_KEY，略過。');
   // 看圖最花 AI 額度，排在車訊後面
   try { let W = V; try { W = JSON.parse(fs.readFileSync(VER, 'utf8')); } catch {} await gallery(D, W, ROOT, J.state, get, process.env.GEMINI_API_KEY ? p => gemini(p, log) : null, log); } catch (e) { log('看車資料更新失敗，下次再試：' + e.message); }
+  if (!got && !await rec()) { soft('rfail', 1, 4); log(`召回沿用 ${J.checked || '先前'} 的資料，下次再讀。`); }
   const miss = J.miss || []; delete J.miss;
   J.ran = today(); J.log = notes.slice(-40).map(n => n.slice(0, 200));
   const {recalls: R = [], ...rest} = J;
