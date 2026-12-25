@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<meta name="ver" content="d040073400">
+<meta name="ver" content="430518b15a">
 <style>
 @font-face{font-family:Gauge;font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
 @font-face{font-family:Gauge;font-weight:600 700;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
@@ -599,9 +599,11 @@ const nset=(k,u)=>({k,u,f:Array(TN).fill(null),b:Array(TN).fill(null),n:0,st:''}
 /* 畫面的簡單指紋：瀏覽器更新 3D 有時會慢好幾拍，跟上一張一樣就表示還沒動 */
 const tsig=(d,W,H)=>{const s=[];for(let a=.5;a<22;a++)for(let b=.5;b<40;b++){const n=(Math.floor(a*H/22)*W+Math.floor(b*W/40))*4,v=d[n+3]/255;s.push(d[n]*v,d[n+1]*v,d[n+2]*v,d[n+3])}return s},tsame=(p,q)=>{if(!p||!q)return false;let d=0,s=1;for(let i=0;i<p.length;i++){d+=Math.abs(p[i]-q[i]);s+=p[i]+q[i]}return d/s<.04};
 /* 一個角度＝去背後的車（JPEG）＋輪廓（PNG）＋車子在畫面上的範圍，用來畫地面陰影 */
-const tpack=async(u,last)=>{const i=await im0(u),W=i.width,H=i.height,k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
+/* 小圖量車子的範圍，用來確認大圖沒有截壞 */
+const tbox=async u=>{const i=await im0(u),k=document.createElement('canvas'),W=k.width=i.width,H=k.height=i.height,x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,W,H).data;let l=W,g=0,p=H,q=0;for(let y=0;y<H;y++)for(let z=0;z<W;z++)if(d[(y*W+z)*4+3]>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}return g>l?[l/W,g/W,p/H,q/H]:null};
+const tpack=async(u,last,chk)=>{const i=await im0(u),W=i.width,H=i.height,k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
  const sg=tsig(d,W,H);if(tsame(sg,last))return 0;if(last===0)return{sg};
- for(let y=0;y<H;y+=3)for(let z=0;z<W;z+=3){const a=d[(y*W+z)*4+3];if(a>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}else if(a>25)soft++}if(g<=l)return null;
+ for(let y=0;y<H;y+=3)for(let z=0;z<W;z+=3){const a=d[(y*W+z)*4+3];if(a>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}else if(a>25)soft++}if(g<=l)return null;if(chk){const c=await chk();if(!c||[l/W,g/W,p/H,q/H].some((v,i)=>Math.abs(v-c[i])>.035))return 0}
  /* 模型自帶的影子調淡，碰到畫面邊緣時淡出，不留切痕 */
  if(soft*9>W*H*.01){const M=Math.round(W*.15),N=Math.round(H*.12);for(let y=0;y<H;y++){const v=Math.min(1,(H-1-y)/N,y/N);for(let z=0;z<W;z++){const n=(y*W+z)*4+3,a=d[n];if(!a||a>250)continue;const e=Math.min(1,z/M,(W-1-z)/M)*v,q=d[n-3]+d[n-2]+d[n-1]<60?.62:1;if(e<1||q<1)d[n]=a*q*e*e*(3-2*e)}}x.putImageData(D,0,0)}
  const blob=(c,t,v)=>new Promise(r=>c.toBlob(r,t,v)),m=document.createElement('canvas');m.width=W;m.height=H;const y=m.getContext('2d');y.drawImage(k,0,0);const s=document.createElement('canvas');s.width=W;s.height=H;s.getContext('2d').drawImage(k,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#000';y.fillRect(0,0,W,H);const a=await blob(m,'image/png');x.globalCompositeOperation='destination-over';for(let n=0;n<7;n++)x.drawImage(s,0,0);x.fillStyle='#3a3d40';x.fillRect(0,0,W,H);const j=await blob(k,'image/jpeg',.87);m.width=k.width=0;return{sg,f:[j,a,[l/W,g/W,p/H,q/H,soft*9/(W*H)]],b:await tbmp(s)}};
@@ -650,7 +652,7 @@ async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=
  let bad=0,last=null,wt=50;
  /* 先轉到背面拍一張當對照，之後每一張都要跟前一張不同才算數 */
  {const big=()=>snap(TW,Math.round(TW*TR)),a=await tpack(await big(),0).catch(()=>null);await go(b.P.z+(Math.round(V.x)+20.5)*2*Math.PI/TN);for(let n=0;n<24&&ok();n++){await zz(wt);const r=await tpack(await big(),0).catch(()=>null);if(r&&!tsame(r.sg,a?.sg)){last=r.sg;break}wt=Math.min(400,wt*1.3)}}
- for(const i of torder(Math.round(V.x))){if(S.f[i])continue;if(!ok())return bail();const G=b.P.z+i*2*Math.PI/TN;await go(G);let r=0;for(let n=0;n<16&&r===0&&ok();n++){await zz(wt);if(n===1)wt=Math.min(400,wt*1.35);const u=await snap(TW,Math.round(TW*TR));try{r=u?await tpack(u,last):null}catch{r=null}}if(r)last=r.sg;if(!ok()){r?.b?.close?.();return bail()}if(!r){if(++bad>3)break;continue}S.f[i]=r.f;S.b[i]=r.b;S.n++;if(V.next===S){V.next=null;const p=V.S;V.S=S;if(p)tfree(p)}tsay('正在準備 3D',S.n/TN);tpaint();await zz(0)}
+ for(const i of torder(Math.round(V.x))){if(S.f[i])continue;if(!ok())return bail();const G=b.P.z+i*2*Math.PI/TN;await go(G);let r=0;for(let n=0;n<16&&r===0&&ok();n++){await zz(wt);if(n===1)wt=Math.min(400,wt*1.35);const u=await snap(TW,Math.round(TW*TR));try{r=u?await tpack(u,last,async()=>{const s=await snap(200,Math.round(200*TR));return s&&tbox(s)}):null}catch{r=null}}if(r)last=r.sg;if(!ok()){r?.b?.close?.();return bail()}if(!r){if(++bad>3)break;continue}S.f[i]=r.f;S.b[i]=r.b;S.n++;if(V.next===S){V.next=null;const p=V.S;V.S=S;if(p)tfree(p)}tsay('正在準備 3D',S.n/TN);tpaint();await zz(0)}
  S.busy=0;if(S.f.some(f=>!f)){tstop();if(S.n<8){TS.delete(S.k);tfail()}else tsay('');return}
  S.st='done';tsay('');tkeep(S);try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}');u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u))}catch{}tcue();clearTimeout(b.t);b.t=setTimeout(()=>TB===b&&tstop(),c.ghost?45000:6000);await tsave(S)}
 const tsum=async u=>{const i=await im0(u),k=document.createElement('canvas');k.width=40;k.height=22;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,40,22);return Array.from(x.getImageData(0,0,40,22).data)};
@@ -709,7 +711,8 @@ async function fit3(a,live,f,round){const cb=(n,...x)=>new Promise(r=>{const t=s
  const pose=()=>({T,d,z,el});
  const move=(g,m,up)=>{const H=2*d*Math.tan(fv/2),x=m.u*H/rt,y=up?m.v*H:0;T=[T[0]-Math.sin(g)*x-Math.sin(el)*Math.cos(g)*y,T[1]+Math.cos(g)*x-Math.sin(el)*Math.sin(g)*y,T[2]+Math.cos(el)*y]};
  /* 規則：每動一次鏡頭都要看到畫面真的變了才動下一次，而且每次都動得夠多，才不會把上一個角度當成這一個 */
- const moved=async()=>{let m=await see();for(let j=0;j<30&&live()&&m&&tsame(m.s,pv);j++){if(j===1)lg=Math.min(450,lg*1.5);await wait(Math.max(45,lg/2));m=await see()}pv=m?.s||null;return m};
+ /* 換尺寸的瞬間偶爾會截到壞畫面（車子跑到角落），所以要連續兩張一樣才算數；貼到邊的更可疑，要四張 */
+ const moved=async()=>{let o=null,m=await see(),k=0,c=0;for(let j=0;j<50&&live();j++){const same=m&&tsame(m.s,pv);c=!same&&m&&o&&tsame(o.s,m.s)?c+1:0;if(c>=(m?.e?3:1)||!m&&k++>1)break;if(same){if(j===1)lg=Math.min(450,lg*1.5);await wait(Math.max(45,lg/2))}else if(m?.e)await wait(30);o=same?null:m;m=await see()}pv=m?.s||null;return m};
  const look=async g=>{let m;for(let i=0;i<4;i++){await put(g,round?0:.01);if(!live())return;m=round?await moved():await see();
   while(live()&&n<12&&(!m||m.w>.97&&m.h>.75)){n++;await wait(250);m=await see();if(round)pv=m?.s||null}if(!m||!m.e)return m;d*=1.7}return m};   // 整個畫面都有東西，多半是背景還沒退掉，等一下再量
  /* 剛載入時作者的背景可能還在：先退遠，免得車子自己擋住角落，等四角真的透明才開始量；一直退不掉就回 0 */
