@@ -1,6 +1,6 @@
 {
- "name": "愛車保養簿",
- "short_name": "保養簿",
+ "name": "愛車庫",
+ "short_name": "愛車庫",
  "lang": "zh-Hant",
  "start_url": "./",
  "scope": "./",

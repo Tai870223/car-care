@@ -1,5 +1,5 @@
 /* 程式先用手機裡存好的，馬上開；有新版時在背景整套下載好才換。資料檔先給舊的，同時抓新的 */
-const V="70f1db3a95",C="care-"+V,DC="care-data",F=["index.html", "data.js", "catalog.js", "catalog-cn.js", "cars.js", "barlow-500.woff2", "barlow-600.woff2", "manifest.webmanifest", "icon-192.png"];
+const V="a3f3dd4203",C="care-"+V,DC="care-data",F=["index.html", "data.js", "catalog.js", "catalog-cn.js", "cars.js", "barlow-500.woff2", "barlow-600.woff2", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const f of F){const r=await fetch(f+"?v="+V,{cache:"reload"});if(!r.ok)throw new Error(f);if(f==="index.html"){const t=await r.clone().text();if(!t.includes(V))throw new Error("網站還在換版本");await c.put("./",new Response(t,{headers:{"content-type":"text/html; charset=utf-8"}}))}await c.put(f,r)}await self.skipWaiting()})()));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==DC).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const net=async(q,k)=>{const r=await fetch(q);if(r.ok)await(await caches.open(DC)).put(k,r.clone());return r};

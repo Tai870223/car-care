@@ -209,10 +209,11 @@ export async function main() {
   if (!V?.checked || J.state.vfail || process.env.CAR_FORCE || (Date.parse(today()) - Date.parse(V.checked)) / 864e5 > 5) {
     try { const C = await check(D, V, get, log), {new: N, ...rest} = C; if (N.length || !J.auto) J.auto = N; fs.writeFileSync(VER, JSON.stringify(rest) + '\n'); soft('vfail', !(C.gy && C.wd === new Date().toISOString().slice(0, 10))); } catch (e) { soft('vfail', 1); log('交叉核對失敗，下次再試：' + e.message); }
   } else log(`交叉核對：${V.checked} 做過，這次略過。`);
+  if (process.env.GEMINI_API_KEY) try { await news(D, J, log); J.state.news = today(); soft('nfail', 0); } catch (e) { soft('nfail', 1); log('車訊整理失敗，下次再試：' + e.message); } else log('車訊：沒有設定 GEMINI_API_KEY，略過。');
+  // 看圖最花 AI 額度，排在車訊後面
   try { let W = V; try { W = JSON.parse(fs.readFileSync(VER, 'utf8')); } catch {} await gallery(D, W, ROOT, J.state, get, process.env.GEMINI_API_KEY ? p => gemini(p, log) : null, log); } catch (e) { log('看車資料更新失敗，下次再試：' + e.message); }
   const miss = J.miss || []; delete J.miss;
-  if (process.env.GEMINI_API_KEY) try { await news(D, J, log); J.state.news = today(); } catch (e) { fail = 1; log('車訊整理失敗：' + e.message); } else log('車訊：沒有設定 GEMINI_API_KEY，略過。');
-  J.ran = today();
+  J.ran = today(); J.log = notes.slice(-40).map(n => n.slice(0, 200));
   const {recalls: R = [], ...rest} = J;
   fs.writeFileSync(OUT, JSON.stringify(rest).slice(0, -1) + ',"recalls":[\n' + R.map(r => JSON.stringify(r)).join(',\n') + '\n]}\n');
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## 更新結果\n\n' + notes.map(n => '- ' + n).join('\n') + (miss.length ? `\n\n<details><summary>沒有對到目錄的召回 ${miss.length} 筆（多半是機車、卡車）</summary>\n\n${miss.slice(0, 300).map(m => '- ' + m).join('\n')}\n\n</details>` : '') + '\n');

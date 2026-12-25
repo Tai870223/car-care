@@ -1,4 +1,4 @@
-﻿# 愛車保養簿：一次建立 GitHub 專案、開網站、啟動每週自動更新。可以重複執行。
+﻿# 愛車庫：一次建立 GitHub 專案、開網站、啟動每週自動更新。可以重複執行。
 param([string]$Name = 'car-care', [switch]$NoWait)
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
@@ -57,12 +57,12 @@ if ($exists) {
   $on = (git show 'origin/main:look/seed.txt' 2>$null | Out-String).Trim()
   if ($on -and $on -eq (Get-Content -LiteralPath 'look/seed.txt' -Raw).Trim()) { git checkout --quiet origin/main -- look }
 } elseif (-not $made) {
-  gh repo create $repo --public --description '愛車保養簿' | Out-Null
+  gh repo create $repo --public --description '愛車庫' | Out-Null
   if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立專案。' }
 }
 git add -A
 git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { git commit --quiet -m '愛車保養簿'; if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立 commit。' } }
+if ($LASTEXITCODE -ne 0) { git commit --quiet -m '愛車庫'; if ($LASTEXITCODE -ne 0) { Stop-Setup '無法建立 commit。' } }
 git push --quiet -u origin HEAD:main; if ($LASTEXITCODE -ne 0) { Stop-Setup '上傳失敗。' }
 
 Say '3/5 開啟網站'

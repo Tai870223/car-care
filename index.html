@@ -2,20 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>愛車保養簿</title>
-<meta name="claude:search" content="手機用的汽車保養紀錄 App，附台灣車款圖鑑。可搜尋 49 個品牌、五百多個車系世代，看里程風險圖、通病、維修價格區間與保養週期，並排顯示原廠說法和車友、維修廠經驗。也能記錄保養、維修、加油與里程。深色金屬感儀表介面。也可稱為車輛保養手冊、保養提醒、車款通病查詢、car maintenance log。">
+<title>愛車庫</title>
+<meta name="claude:search" content="手機用的汽車保養紀錄 App，附台灣與大陸車款圖鑑，兩千八百多個車系世代，有實車照片與可轉動的 3D，看里程風險圖、通病、維修價格區間與保養週期，並排顯示原廠說法和車友、維修廠經驗。也能記錄保養、維修、加油與里程。也可稱為車輛保養手冊、保養提醒、車款通病查詢、car maintenance log。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123a35">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="保養簿">
+<meta name="apple-mobile-web-app-title" content="愛車庫">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<meta name="ver" content="70f1db3a95">
+<meta name="ver" content="a3f3dd4203">
 <style>
 @font-face{font-family:Gauge;font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
 @font-face{font-family:Gauge;font-weight:600 700;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
@@ -620,7 +620,7 @@ async function fit3(a,live){const cb=(n,...x)=>new Promise(r=>{const t=setTimeou
 /* 還沒收錄 3D 的車，或收錄的不像：直接在 App 裡找，看縮圖挑一個 */
 const nf3=t=>' '+String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_\-–—/,;:()[\]"'’]+/g,' ').replace(/\s+/g,' ').trim()+' ',hs3=(n,w)=>new RegExp('(?<![a-z0-9])'+nf3(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])').test(n);
 const cd3=x=>x.g.split(/[／/～~\s]+/).filter(z=>/^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{2,5}$/.test(z)&&!/^mk/i.test(z)),NO3=/\b(police|taxi|drift|race|racing|rally|gt3|cup|tuning|tuned|custom|modified|widebody|wide body|low poly|lowpoly|wheels?|rims?|engine|interior|seat|bumper|kit|headlights?|spoiler|scan|wreck(ed)?|crash(ed)?|damaged|abandoned|rusty?|burn(ed|t)|toy|lego|livery|nfs|ambulance|army|military|concept|parts?|cop|sheriff|limo|lifted|monster|chassis|logo|badge|key|diorama|garage|print|stl|dashboard|cockpit|steering|mirror|trunk|liberty|mansory|brabus)\b/;
-function rk3(x,b,q,r){const n=nf3(r.name),own=cd3(x),oth=D.CAT[b].flatMap(cd3).filter(z=>!own.includes(z));if(NO3.test(n)||r.isAgeRestricted||/^(merc_tv|szymonpasterczyk|niev)$/i.test(r.user?.displayName||'')||!(r.faceCount>12000&&r.faceCount<2e6))return 0;const k=own.some(z=>hs3(n,z));if(!k&&oth.some(z=>hs3(n,z)))return 0;const w=nf3(q.replace(/^\S+ /,'')).trim().split(' '),h=w.filter(z=>hs3(n,z)||/^\d$/.test(z)&&new RegExp('(?<!\\d)m?'+z+'\\d\\d').test(n)).length/w.length;if(!k&&h<.5)return 0;const y=[...n.matchAll(/(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)/g)].map(z=>+z[1]),ok=y.length?y.some(z=>z>=x.y1-1&&z<=x.y2)?1:-1:0;if(ok<0&&!k)return 0;return(k?40:0)+h*20+ok*25+(r.faceCount>9e4&&r.faceCount<12e5?8:0)+Math.min(12,3*Math.log10(1+(r.viewCount||0)))+(/^(CC|Free)/i.test(r.license?.label||'')?8:0)}
+function rk3(x,b,q,r){const n=nf3(r.name),own=cd3(x),oth=D.CAT[b].flatMap(cd3).filter(z=>!own.includes(z));if(NO3.test(n)||r.isAgeRestricted||/^(merc_tv|szymonpasterczyk|niev)$/i.test(r.user?.username||'')||/^nieve5677$/i.test(r.user?.displayName||'')||!(r.faceCount>12000&&r.faceCount<2e6))return 0;const k=own.some(z=>hs3(n,z));if(!k&&oth.some(z=>hs3(n,z)))return 0;const w=nf3(q.replace(/^\S+ /,'')).trim().split(' '),h=w.filter(z=>hs3(n,z)||/^\d$/.test(z)&&new RegExp('(?<!\\d)m?'+z+'\\d\\d').test(n)).length/w.length;if(!k&&h<.5)return 0;const y=[...n.matchAll(/(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)/g)].map(z=>+z[1]),ok=y.length?y.some(z=>z>=x.y1-1&&z<=x.y2)?1:-1:0;if(ok<0&&!k)return 0;return(k?40:0)+h*20+ok*25+(r.faceCount>9e4&&r.faceCount<12e5?8:0)+Math.min(12,3*Math.log10(1+(r.viewCount||0)))+(/^(CC|Free)/i.test(r.license?.label||'')?8:0)}
 async function find3(){const c=wc(),x=genOf(c),n=W3.n3=(W3.n3||0)+1,live=()=>W3&&W3.mode==='3d'&&W3.n3===n,q=W3.E.q||[c.brand+' '+c.model],say=t=>{if(live()){W3.msg=t;vre()}};W3.ok=0;W3.msg='正在找這款車的 3D 模型';$('vst').innerHTML='<div class="v3l"><i class="ld"></i></div>';vre();let L=null,busy=0;
  try{const P=new Map();for(const t of[q[0]+' '+(cd3(x)[0]||x.y1+1),q[0]]){const r=await fetch('https://api.sketchfab.com/v3/search?type=models&count=24&categories=cars-vehicles&q='+encodeURIComponent(t));if(r.status===429){busy=1;break}if(!r.ok)throw 0;for(const m of(await r.json()).results||[])P.set(m.uid,m)}L=[...P.values()].map(m=>[rk3(x,c.brand,q[0],m),m]).filter(z=>z[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,8).map(([,m])=>({uid:m.uid,name:m.name,au:m.user?.displayName||m.user?.username||'',lic:m.license?.label||'',mb:Math.round((m.archives?.glb?.size||0)/1e6),t:(m.thumbnails?.images||[]).filter(z=>z.width>=200).sort((a,b)=>a.width-b.width)[0]?.url||''}))}catch{}
  if(!live())return;W3.L=L;if(!L?.length){$('vst').innerHTML=`<div class="vbad"><p>${busy?'對方網站的搜尋次數暫時用完了，晚點再試。':L?'目前找不到這款車的 3D 模型。':'現在連不上，請確認網路。'}</p>${W3.E.p?.length?'<button class="pri" data-a="vm:photo">看實車照片</button>':'<button data-a="vm:3d">再找一次</button>'}</div>`;return say('')}
