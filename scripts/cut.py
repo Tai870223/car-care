@@ -4,6 +4,9 @@
 import json,os,sys,time,urllib.request,urllib.error
 import numpy as np,cv2
 MODEL='https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx'   # ISNet（DIS），Apache-2.0
+REL='https://github.com/danielgatis/rembg/releases/download/v0.0.0/'
+YOLO='https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx'                    # YOLOX，Apache-2.0
+SAM=(REL+'vit_b-encoder-quant.onnx',REL+'vit_b-decoder-quant.onnx')                                             # Segment Anything，Apache-2.0
 VER=1;UA='car-care/1.0 (personal maintenance app; https://github.com/%s)'%os.environ.get('GITHUB_REPOSITORY','car-care')
 
 def lh(s):   # 和 App 裡的 lh() 一樣，用照片路徑算檔名
@@ -19,14 +22,44 @@ def session(path,threads=0):
     o=ort.SessionOptions();o.intra_op_num_threads=threads;o.enable_cpu_mem_arena=False
     return ort.InferenceSession(path,o,providers=['CPUExecutionProvider'])
 
+class Fix:
+    """去背後還黏著後面的車或旁邊的人時，把那一塊描出來扣掉。車裡的駕駛被車身包住，不會動到"""
+    def __init__(s,get):
+        s.get=get;s.y=session(get(YOLO));s.e=None;G,T=[],[]
+        for st in(8,16,32):
+            n=640//st;x,y=np.meshgrid(np.arange(n),np.arange(n));G.append(np.stack([x,y],2).reshape(-1,2));T.append(np.full((n*n,1),st))
+        s.G=np.concatenate(G);s.T=np.concatenate(T)
+    def find(s,im):
+        h,w=im.shape[:2];r=min(640/w,640/h);p=np.full((640,640,3),114,np.uint8);q=cv2.resize(im,(int(w*r),int(h*r)),interpolation=cv2.INTER_AREA);p[:q.shape[0],:q.shape[1]]=q
+        o=s.y.run(None,{s.y.get_inputs()[0].name:p.transpose(2,0,1)[None].astype(np.float32)})[0][0];xy=(o[:,:2]+s.G)*s.T;wh=np.exp(o[:,2:4])*s.T;S=o[:,4:5]*o[:,5:];B=np.concatenate([xy-wh/2,xy+wh/2],1)/r;out=[]
+        for cls,th in(((2,5,7),.35),((0,1,3),.3)):
+            c=S[:,cls].max(1);k=c>th;b,v=B[k],c[k];i=cv2.dnn.NMSBoxes([[float(z[0]),float(z[1]),float(z[2]-z[0]),float(z[3]-z[1])] for z in b],v.tolist(),th,.5) if len(b) else [];out.append([b[j] for j in np.array(i).flatten().astype(int)])
+        cars=sorted(out[0],key=lambda b:-(b[2]-b[0])*(b[3]-b[1]));A=(cars[0][2]-cars[0][0])*(cars[0][3]-cars[0][1]) if cars else w*h
+        return [b for b in cars[1:] if (b[2]-b[0])*(b[3]-b[1])<A*.5]+out[1]
+    def __call__(s,im,b):
+        comp=(im*b[...,None]+150*(1-b[...,None])).astype(np.uint8);solid=b>.3;A=(b>.5).sum()
+        X=[x for x in s.find(comp) if solid[max(0,int(x[1])):int(x[3]),max(0,int(x[0])):int(x[2])].sum()>A*.0008]
+        if not X:return b,0
+        if s.e is None:s.e=session(s.get(SAM[0]));s.d=session(s.get(SAM[1]))
+        h,w=im.shape[:2];k=1024/max(h,w);q=cv2.resize(comp,(round(w*k),round(h*k)),interpolation=cv2.INTER_AREA)[:,:,::-1].astype(np.float32);q=(q-np.array([123.675,116.28,103.53],np.float32))/np.array([58.395,57.12,57.375],np.float32);p=np.zeros((1024,1024,3),np.float32);p[:q.shape[0],:q.shape[1]]=q
+        e=s.e.run(None,{'x':p.transpose(2,0,1)[None]})[0];out=b.copy();n=0;air=cv2.dilate((b<.15).astype(np.uint8),np.ones((9,9),np.uint8))>0
+        for x in X:
+            _,iou,lo=s.d.run(None,{'image_embeddings':e,'point_coords':(np.array([x[:2],x[2:]],np.float32)*k)[None],'point_labels':np.array([[2,3]],np.float32),'mask_input':np.zeros((1,1,256,256),np.float32),'has_mask_input':np.zeros(1,np.float32),'orig_im_size':np.array([1024,1024],np.float32)})
+            lo=lo.reshape(-1,256,256)[int(np.argmax(iou))];m=cv2.resize(cv2.resize(lo,(1024,1024),interpolation=cv2.INTER_CUBIC)[:round(h*k),:round(w*k)],(w,h))>0;z=m&solid;ar=z.sum()
+            if not A*.0008<ar<A*.22:continue
+            c=cv2.morphologyEx(z.astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))>0
+            if (air&c).sum()<c.sum()*.22:continue
+            out*=1-cv2.GaussianBlur(cv2.dilate(z.astype(np.uint8),np.ones((max(5,w//140),)*2,np.uint8)).astype(np.float32),(0,0),1.2);n+=1
+        return out,n
+
 def matte(s,im):
     x=cv2.resize(im,(1024,1024),interpolation=cv2.INTER_AREA)[:,:,::-1].astype(np.float32)/255-.5
     y=s.run(None,{s.get_inputs()[0].name:x.transpose(2,0,1)[None]})[0][0,0];lo,hi=float(y.min()),float(y.max())
     return cv2.resize((y-lo)/max(hi-lo,1e-6),(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC).clip(0,1)
 
-def clean(a):
+def clean(a,b=None):
     """只留最大的一塊，拿掉半透明的殘影；回傳 (輪廓, 評分)"""
-    h,w=a.shape;b=np.clip((a-.32)/.5,0,1);core=(a>.6).astype(np.uint8)
+    h,w=a.shape;again=b is not None;b=b if again else np.clip((a-.32)/.5,0,1);core=(b>.56).astype(np.uint8)
     core=cv2.morphologyEx(core,cv2.MORPH_OPEN,np.ones((max(3,w//170),)*2,np.uint8))
     n,lab,st,_=cv2.connectedComponentsWithStats(core)
     if n<2:return None,'找不到車'
@@ -37,7 +70,7 @@ def clean(a):
     ys,xs=np.where(b>.5)
     if not len(xs):return None,'找不到車'
     x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;bw,bh=x1-x0,y1-y0;box=a[y0:y1,x0:x1]
-    un=float((4*box*(1-box)).mean());fill=float((b[y0:y1,x0:x1]>.5).mean());r=bw/bh
+    un=0. if again else float((4*box*(1-box)).mean());fill=float((b[y0:y1,x0:x1]>.5).mean());r=bw/bh
     edge=lambda v:float((v>.5).mean())
     why=None
     if edge(b[:, :2].max(1))>.07 or edge(b[:, -2:].max(1))>.07 or edge(b[:2].max(0))>.05 or edge(b[-2:].max(0))>.05:why='車子被照片切到'
@@ -66,10 +99,17 @@ def shadow(b,box):
     near=cv2.GaussianBlur(s,(0,0),max(1.2,H*.012));far=cv2.GaussianBlur(s,(0,0),H*.055)
     return np.clip(near*.72+far*.55,0,.9)
 
-def cutout(s,im,W=1000):
+def cutout(s,im,W=1000,fix=None):
     h,w=im.shape[:2];a=matte(s,im);r,why=clean(a)
     if why:return None,why
-    b,box,un,fill=r;pad=int((box[3]-box[1])*.16);side=int((box[2]-box[0])*.02)
+    b,box,un,fill=r
+    if fix:
+        q,n=fix(im,b)
+        if n:
+            r,why=clean(a,q)
+            if why:return None,why
+            b,box,un,fill=r
+    pad=int((box[3]-box[1])*.16);side=int((box[2]-box[0])*.02)
     im=cv2.copyMakeBorder(im,pad,pad,pad,pad,cv2.BORDER_REPLICATE);b=cv2.copyMakeBorder(b,pad,pad,pad,pad,cv2.BORDER_CONSTANT,value=0);box=tuple(v+pad for v in box)
     f=edgefix(im,b);sh=shadow(b,box);al=b+sh*(1-b);rgb=f*(b/np.maximum(al,1e-4))[...,None]
     x0,y0,x1,y1=box;x0-=side;x1+=side;y0-=2;y1+=int((box[3]-box[1])*.09);o=np.dstack([np.clip(rgb,0,255),al*255])[max(0,y0):y1,max(0,x0):x1]
@@ -105,33 +145,47 @@ def main(root,minutes,limit=10**9):
     for h in [h for h in I if h not in T]:   # 換掉或拿掉的照片，去背圖也一起清掉
         I.pop(h);K.pop(h,None)
         for p in(f'{C}/{h}.webp',f'{C}/s/{h}.webp'):os.path.exists(p) and os.remove(p)
-    todo=sorted([h for h in T if h not in I and h not in X],key=lambda h:'fqsbr'.find(T[h][0]))[:limit];s=None;ok=bad=0
+    todo=sorted([h for h in T if h not in I and h not in X],key=lambda h:'fqsbr'.find(T[h][0]))[:limit];s=fix=None;ok=bad=0;N=set(S.get('n',[]));redo=[h for h in I if h not in N]
     def save():
         w=lambda n,o:open(f'{C}/{n}','w',encoding='utf-8').write(json.dumps(o,ensure_ascii=False,separators=(',',':'),sort_keys=True)+'\n')
-        w('index.json',I);w('state.json',{'v':VER,'x':X});w('credits.json',K)
+        w('index.json',I);w('state.json',{'v':VER,'x':X,'n':sorted(N&set(I))});w('credits.json',K)
     try:
-        for h in todo:
+        for h in todo+redo:
             if time.time()-t0>minutes*60:break
             v,u,au,lic,small=T[h];im=None
+            if fix is None:
+                try:fix=Fix(lambda u:model(u))
+                except Exception as e:fix=False;print('偵測模型沒有載入，先不修邊',e,flush=True)
+            if h in I and not fix:continue
+            if h in I:   # 之前做好的：看有沒有黏著別的東西，有才重做
+                o=cv2.imread(f'{C}/{h}.webp',-1)
+                if o is not None:
+                    a=o[...,3:]/255.
+                    if not fix.find((o[...,:3]*a+150*(1-a)).astype(np.uint8)):N.add(h);continue
             for px in((500,) if small else (1280,960,500)):
                 b=fetch(f'https://upload.wikimedia.org/wikipedia/commons/thumb/{u}/{px}px-{u.split("/")[-1]}')
                 if b:im=cv2.imdecode(np.frombuffer(b,np.uint8),cv2.IMREAD_COLOR);break
             time.sleep(float(os.environ.get('CUT_WAIT','.4')))
             if im is None:X[h]='讀不到';bad+=1;continue
-            if s is None:s=session(os.environ.get('CUT_MODEL') or model(root))
-            try:o,i=cutout(s,im,1000 if v=='f' else 900)
+            if s is None:s=session(os.environ.get('CUT_MODEL') or model(MODEL))
+            try:o,i=cutout(s,im,1000 if v=='f' else 900,fix or None)
             except Exception as e:o,i=None,'出錯 '+type(e).__name__
-            if o is None:X[h]=i;bad+=1;continue
-            cv2.imwrite(f'{C}/{h}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,80]);I[h]=round(o.shape[1]/o.shape[0],2);K[h]=[au,lic,u];ok+=1
+            if o is None:
+                X[h]=i;bad+=1
+                if I.pop(h,None):
+                    for p in(f'{C}/{h}.webp',f'{C}/s/{h}.webp'):os.path.exists(p) and os.remove(p)
+                continue
+            N.add(h)
+            cv2.imwrite(f'{C}/{h}.webp',o,[cv2.IMWRITE_WEBP_QUALITY,80]);q=round(o.shape[1]/o.shape[0],2);I[h]=q if I.get(h)!=q else round(q+.01,2);K[h]=[au,lic,u];ok+=1
             if v=='f':
                 p=o.astype(np.float32);p[...,:3]*=p[...,3:]/255;p=cv2.resize(p,(360,round(o.shape[0]*360/o.shape[1])),interpolation=cv2.INTER_AREA);p[...,:3]=np.clip(p[...,:3]/np.maximum(p[...,3:]/255,1e-3),0,255);cv2.imwrite(f'{C}/s/{h}.webp',p.round().astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,82])
             if (ok+bad)%100==0:save();print(f'{ok+bad}/{len(todo)} 完成 {ok}、不用 {bad}',flush=True)
     except Exception as e:print('中斷，下次接著做：',type(e).__name__,e,flush=True)
-    save();left=len(todo)-ok-bad;print(f'去背：這次完成 {ok} 張、不適合 {bad} 張，還剩 {left} 張。',flush=True);return left
+    save();left=len([h for h in T if h not in I and h not in X])+len([h for h in I if h not in N]);print(f'去背：這次完成 {ok} 張、不適合 {bad} 張，還剩 {left} 張。',flush=True);return left
 
-def model(root):
-    p=os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp','isnet.onnx')
-    if not os.path.exists(p):urllib.request.urlretrieve(MODEL,p+'.part');os.replace(p+'.part',p)
+def model(u):
+    p=os.path.join(os.environ.get('RUNNER_TEMP') or '/tmp',u.split('/')[-1])
+    if not os.path.exists(p):urllib.request.urlretrieve(u,p+'.part');os.replace(p+'.part',p)
     return p
 
 if __name__=='__main__':

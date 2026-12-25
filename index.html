@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<meta name="ver" content="40aaf37919">
+<meta name="ver" content="5e8382b55d">
 <style>
 @font-face{font-family:Gauge;font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
 @font-face{font-family:Gauge;font-weight:600 700;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
@@ -329,7 +329,7 @@ const PK3={"BMW|5 系列|F10":["38efd63f3081450a8737e5c2dd9838fd","2012 BMW M5 (
 const MY3=()=>{try{return JSON.parse(localStorage.getItem('car-m3')||'{}')}catch{return{}}};
 const wiki=c=>{const e=lkOf(c),p=c.view==='photo'&&c.pv||e?.[0];return p?{s:n=>pu(p,n)}:null},has3=c=>!!(c.m3||lkOf(c)&&(lkOf(c)[1]||PK3[tid(c)]));
 /* 去背車圖：cut/ 裡有的就用，像官網配車頁；沒有的照舊用整張照片 */
-const cutOf=p=>{const h=p&&lh(p.replace('!',''));return h&&CUT[h]?{h,r:CUT[h]}:null},cimg=(k,p,alt,s,cl='')=>`<img class="cut ${cl}" src="cut/${s?'s/':''}${k.h}.webp" alt="${esc(alt)}" data-o="${esc(pu(p,s?330:960))}" loading="lazy" decoding="async" draggable="false">`;
+const cutOf=p=>{const h=p&&lh(p.replace('!',''));return h&&CUT[h]?{h,r:CUT[h]}:null},cimg=(k,p,alt,s,cl='')=>`<img class="cut ${cl}" src="cut/${s?'s/':''}${k.h}.webp?${k.r}" alt="${esc(alt)}" data-o="${esc(pu(p,s?330:960))}" loading="lazy" decoding="async" draggable="false">`;
 const wpath=c=>{const e=lkOf(c);return c.view==='photo'&&c.pv||e?.[0]||''},isCut=c=>viewOf(c)==='photo'&&!!cutOf(wpath(c));
 const wimg=(c,n,cl)=>{const w=wiki(c),k=cutOf(wpath(c));if(k&&n<=500)return cimg(k,wpath(c),c.brand+' '+c.model+' '+(c.gen||''),n<400,cl);return`<img class="${cl}" src="${esc(w.s(n))}" alt="${esc(c.brand+' '+c.model+' '+(c.gen||''))} 實車照片" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-alt="${esc(JSON.stringify([shape(c),paintOf({paint:c.paint||'silver'})]))}">`};
 /* 圖片抓不到時先改抓小一號的，都沒有才換掉 */
@@ -642,8 +642,8 @@ function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.client
 const tstop=()=>{const b=TB;TB=null;if(!b)return;clearTimeout(b.t);try{b.a?.stop?.()}catch{}b.box.remove()};
 async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;b.mat=await smat(a,m[3]);if(!ok())return null;let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;return b}
 async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=1;const c=V.c,/* 只是換車色：同一個 3D 留著接著用 */bail=()=>{S.busy=0;if(!(TV&&TV!==V&&tid(TV.c)===tid(c)&&!$('vwr').open&&!document.hidden))tstop()},ok=()=>TV===V&&!$('vwr').open&&!document.hidden;let b=null;try{b=await tstage(V.m)}catch{}
- if(!b||!ok()){if(!ok())return bail();S.busy=0;tstop();TS.delete(S.k);return tfail()}
- if(!b.P){tstop();TS.delete(S.k);return tfail(1)}
+ if(!b||!ok()){if(!ok())return bail();S.busy=0;tstop();if(!V.again){V.again=1;return tmake(V,S)}TS.delete(S.k);return tfail()}
+ if(!b.P){tstop();if(!V.again){V.again=1;S.busy=0;return tmake(V,S)}TS.delete(S.k);return tfail(1)}
  if(!b.mat&&!S.k.endsWith('|*')){TS.delete(S.k);S.k=S.u+'|*';TS.set(S.k,S)}
  const go=g=>new Promise(r=>{const t=setTimeout(r,400);b.a.setCameraLookAt([b.P.T[0]+b.P.d*Math.cos(b.P.el)*Math.cos(g),b.P.T[1]+b.P.d*Math.cos(b.P.el)*Math.sin(g),b.P.T[2]+b.P.d*Math.sin(b.P.el)],b.P.T,0,()=>{clearTimeout(t);r()})}),snap=(w,h)=>new Promise(r=>{const t=setTimeout(r,7000);b.a.getScreenShot(w,h,'image/png',(e,u)=>{clearTimeout(t);r(e?null:u)})});
  if(b.mat&&c.paint)tint(b.a,b.mat,c.paint);
