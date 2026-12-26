@@ -1,0 +1,38 @@
+name: 更新中油牌價
+on:
+  schedule:
+    - cron: '6 16 * * 0'    # 台灣時間每週一 00:06，新牌價生效
+    - cron: '41 16 * * 0'
+    - cron: '17 22 * * *'   # 每天 06:17 再確認一次
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: update
+jobs:
+  oil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 抓中油牌價
+        env:
+          CAR_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: node scripts/oil.mjs
+      - name: 存回專案
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add oil.json
+          git diff --cached --quiet && exit 0
+          git commit -m "油價更新 $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: 避免 GitHub 停用排程
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/oil.yml/enable" || true
