@@ -12,7 +12,7 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - 看車資料：維基共享資源的車頭、側面、車尾、內裝照片，以及 Sketchfab 上可轉動的 3D 模型。品牌、車系、代號、車身、年份都對得上才收；有 Gemini 金鑰時，新收的圖會先看過縮圖，確認是整台原廠車才放。已經下架的 3D 會自動移除。
 - 去背車圖：`scripts/cut.py` 用 ISNet（Apache-2.0）把實車照片去背，放在 `cut/`。原照片來自維基共享資源，去背後沿用原授權，作者與授權列在 `cut/credits.json`。車子被切到或輪廓不確定的就不用，App 會照舊顯示原照片。
 - 車廠官方照片：只收車廠自己用創用 CC 授權公開的（Land Rover MENA、Toyota Motor Europe、Toyota UK、Ford Asia Pacific 等帳號），透過 Openverse 找，並和實車照比對過才放。
-- 原廠車色：`paint.json` 列出各世代當年的原廠色號與名稱，整理自 PaintScratch 的車系色表，再用 AutomotiveTouchup 的色號核對，同品牌查得到同一個色號才收（Buick、Daewoo、Isuzu 沒有第二來源，只有單一來源；Tesla 以 AutomotiveTouchup 為主）。中文名是翻譯，色碼是螢幕近似值，不是原廠調漆數據。找不到車系時，用同品牌同年代的常見色並在 App 內註明。
+- 原廠車色：`paint.json` 列出各世代當年的原廠色號與名稱，整理自 PaintScratch 的車系色表，再用 AutomotiveTouchup 的色號核對，同品牌查得到同一個色號才收（Buick、Isuzu 沒有第二來源，只有單一來源；Tesla 以 AutomotiveTouchup 為主）。中文名是翻譯，色碼是螢幕近似值，不是原廠調漆數據。找不到車系時，用同品牌同年代的常見色並在 App 內註明。
 - 台灣通病：從車訊整理，要設定 `GEMINI_API_KEY` 這個密鑰才會執行。除了 3D 模型，其他項目都不需要金鑰。
 - 失敗時 GitHub 會寄信給你，也可以到 Actions 看原因，或按 Run workflow 手動重跑。
 
