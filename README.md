@@ -13,6 +13,7 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - 去背車圖：`scripts/cut.py` 用 ISNet（Apache-2.0）把實車照片去背，放在 `cut/`。原照片來自維基共享資源，去背後沿用原授權，作者與授權列在 `cut/credits.json`。車子被切到或輪廓不確定的就不用，App 會照舊顯示原照片。
 - 車廠官方照片：只收車廠自己用創用 CC 授權公開的（Land Rover MENA、Toyota Motor Europe、Toyota UK、Ford Asia Pacific 等帳號），透過 Openverse 找，並和實車照比對過才放。
 - 原廠車色：`paint.json` 列出各世代當年的原廠色號與名稱，整理自 PaintScratch 的車系色表，再用 AutomotiveTouchup 的色號核對，同品牌查得到同一個色號才收（Buick、Isuzu 沒有第二來源，只有單一來源；Tesla 以 AutomotiveTouchup 為主）。中文名是翻譯，色碼是螢幕近似值，不是原廠調漆數據。找不到車系時，用同品牌同年代的常見色並在 App 內註明。
+- 油價：`scripts/oil.mjs` 每週一凌晨與每天早上讀取政府資料開放平臺的「中油主產品牌價」，寫進 `oil.json`（含 2021 年以來的歷史牌價）。App 用加油當天的牌價換算金額與公升。
 - 行事曆檔：`scripts/ics.mjs` 產生 `ics/`，每個日期一份通用的提醒（驗車、強制險、牌照稅、公路養管費、保養），裡面沒有個人資料。
 - 台灣通病：從車訊整理，要設定 `GEMINI_API_KEY` 這個密鑰才會執行。除了 3D 模型，其他項目都不需要金鑰。
 - 失敗時 GitHub 會寄信給你，也可以到 Actions 看原因，或按 Run workflow 手動重跑。
@@ -29,8 +30,8 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - `updates.json`、`verify.json`：自動更新的內容，不用手動改
 - `look/`：每款車的照片與 3D 模型索引，按品牌分檔
 - `cars.js`：車圖引擎，在背景執行緒畫
-- `barlow-*.woff2`：數字字體 Barlow Semi Condensed（SIL Open Font License 1.1）
+- `saira-*.woff2`：數字字體 Saira（SIL Open Font License 1.1）
 
 ## 資料授權
 
-能源署資料依政府資料開放授權條款第 1 版使用。維基百科文字為 CC BY-SA 4.0；照片取自維基共享資源，App 內逐張標示作者與授權。3D 模型由 Sketchfab 官方播放器顯示，不存放在這裡，App 內標示作者與授權。
+能源署資料與台灣中油牌價依政府資料開放授權條款第 1 版使用。維基百科文字為 CC BY-SA 4.0；照片取自維基共享資源，App 內逐張標示作者與授權。3D 模型由 Sketchfab 官方播放器顯示，不存放在這裡，App 內標示作者與授權。
