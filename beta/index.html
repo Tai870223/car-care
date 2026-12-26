@@ -658,7 +658,7 @@ const tdraw=(x,w,h,m,b)=>{const[l,g,,q,soft,cx,cy,cw,ch]=m;x.clearRect(0,0,w,h);
 const tpaint=()=>{const V=TV,S=V?.S;if(!S||!V.cv)return;const c=V.cv,w=Math.round(TW),h=Math.round(TW*TR);if(c.width!==w){c.width=w;c.height=h}const o=tmod(Math.round(V.x));let i=-1;for(let q=0;q<=TN/2&&i<0;q++)i=S.q.has(tmod(o+q))?tmod(o+q):S.q.has(tmod(o-q))?tmod(o-q):-1;const k=i+(S.h||'');if(i<0||!S.b[i]||V.i===k&&V.s===S)return;V.i=k;V.s=S;tdraw(c.getContext('2d'),w,h,S.f[i][2],S.b[i]);if(!V.el.classList.contains('on')){V.el.classList.add('on')}};
 /* 上色：先算眼前這個角度，馬上看得到，其他角度接著補 */
 const tone=async(S,i,n)=>{const b=await tmix(S.f[i],S.h).catch(()=>null);if(S.rn!==n||!b){b?.close?.();return 0}const o=S.b[i];S.b[i]=b;S.q.add(i);if(TV?.S===S)tpaint();o?.close?.();return 1};
-async function tcolor(V,S){const h=thex(V.c,S);if(S.h!==h){S.h=h;S.q.clear();S.rn=(S.rn||0)+1}const n=S.rn=S.rn||1;for(const i of torder(Math.round(V.x))){if(S.rn!==n||TV?.S!==S)return;if(S.f[i]&&!S.q.has(i))await tone(S,i,n)}}
+async function tcolor(V,S){const h=thex(V.c,S);if(S.h!==h){S.h=h;S.q.clear();S.rn=(S.rn||0)+1}const n=S.rn=S.rn||1;tpaint();for(const i of torder(Math.round(V.x))){if(S.rn!==n||TV?.S!==S)return;if(S.f[i]&&!S.q.has(i))await tone(S,i,n)}}
 const tsay=(t,p,slow)=>{const V=TV;if(!V)return;const s=V.el.querySelector('.tm'),b=s.lastChild;s.hidden=!t;s.firstChild.textContent=t||'';b.style.transition=slow?`background-size ${slow}s cubic-bezier(.15,.55,.4,1)`:'';b.offsetWidth;b.style.setProperty('--p',p||0)};
 const tseen=()=>{try{return localStorage.getItem('car-turned')}catch{return 1}};
 /* 掛上主畫面的車 */
