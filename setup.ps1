@@ -1,5 +1,5 @@
 ﻿# 愛車庫：一次建立 GitHub 專案、開網站、啟動每週自動更新。可以重複執行。
-param([string]$Name = 'car-care', [switch]$NoWait)
+param([string]$Name = 'car-care', [switch]$NoWait, [switch]$Upload)
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $env:GH_PROMPT_DISABLED = ''
@@ -54,6 +54,8 @@ if ($exists) {
   git checkout --quiet origin/main -- updates.json
   git cat-file -e 'origin/main:verify.json' 2>$null
   if ($LASTEXITCODE -eq 0) { git checkout --quiet origin/main -- verify.json }
+  # 線上版由 Claude 和自動更新直接維護，通常比電腦裡的新：預設把線上版拉回電腦，不會用舊檔蓋掉。真的要用電腦這份才加 -Upload
+  if (-not $Upload) { git checkout --quiet origin/main -- . ':(exclude)cut'; if ($LASTEXITCODE -ne 0) { Stop-Setup '線上版抓不下來，請再跑一次。' }; Write-Host '電腦裡的檔案已經換成線上最新版。' }
   # 看車資料：線上和這包是同一批，就留線上自動補過的；這包比較新才換
   $on = (git show 'origin/main:look/seed.txt' 2>$null | Out-String).Trim()
   if ($on -and $on -eq (Get-Content -LiteralPath 'look/seed.txt' -Raw).Trim()) { git checkout --quiet origin/main -- look }
@@ -75,8 +77,8 @@ if ($LASTEXITCODE -ne 0) {
 $site = (gh api "repos/$repo/pages" --jq '.html_url' | Out-String).Trim()
 
 if ($exists) {
-  Write-Host "`n新版已經上傳：$site" -ForegroundColor Green
-  Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。'
+  if ($Upload) { Write-Host "`n新版已經上傳：$site" -ForegroundColor Green; Write-Host '約一到三分鐘後生效。手機上把 App 關掉重開就會換成新版，原本的紀錄都還在。' }
+  else { Write-Host "`n線上已經是最新版：$site" -ForegroundColor Green }
   $ok = $false
   for ($i = 0; $i -lt 4 -and -not $ok; $i++) { if ($i) { Start-Sleep -Seconds 4 }; $null = gh workflow run update.yml -R $repo 2>&1; $ok = ($LASTEXITCODE -eq 0) }
   if ($ok) { Write-Host "`n已經開始核對車款資料、補照片與 3D，約 15 到 30 分鐘。GitHub 會自己做完，這個視窗可以關掉。進度：https://github.com/$repo/actions" }
