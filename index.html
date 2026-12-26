@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<meta name="ver" content="ec17f2fbc2">
+<meta name="ver" content="00803b3af1">
 <style>
 @font-face{font-family:Gauge;font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
 @font-face{font-family:Gauge;font-weight:600 700;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
@@ -87,7 +87,7 @@ main{padding-bottom:calc(var(--navh) + 44px)}
 .mk.l0{height:18px}.mk.l1{height:46px}.mk.l2{height:72px}.mk.soon::before{background:linear-gradient(#ffc75a55,#ffc75a)}.mk.soon::after{background:#ffc75a;box-shadow:0 0 0 3px #ffc75a33}.mk.soon b{background:#ffc75a38;color:#ffe2a8}
 .rul{height:14px;border-top:1.5px solid #ffffffa6;background:repeating-linear-gradient(90deg,#ffffffbf 0 1.5px,#0000 1.5px 20%) 0 0/calc(100% + 1.5px) 11px no-repeat,repeating-linear-gradient(90deg,#ffffff66 0 1px,#0000 1px 4%) 0 0/calc(100% + 1px) 6px no-repeat}
 .nums{display:flex;justify-content:space-between;font:500 14px/1.3 var(--num);color:#ffffffad}.nums span{flex:1}.nums span:nth-child(2){text-align:center}.nums span:last-child{text-align:right}
-.fillb{display:block;width:100%;margin-top:10px;text-align:left;background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2b;font-size:15px;line-height:1.45}.fillb:active{background:#ffffff33}
+.trip:empty,.state:empty{display:none}.fillb{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 12px 11px 14px;text-align:left;background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2b;font-size:15px;line-height:1.45}.fillb span{flex:1;min-width:0}.fillb b{display:block;font-weight:600;font-size:16px}.fillb small{display:block;font-size:14px;color:#ffffffb8}.fillb .ic{flex:none;opacity:.7}.fillb:active{background:#ffffff33}
 
 /* 一般頁首 */
 .slim{padding-bottom:44px;background:radial-gradient(90% 200px at 50% 250px,var(--wall),#fff0 74%),linear-gradient(var(--h0) 30px,var(--h1) 330px)}.slim h1{padding-top:20px}.slim .bar{align-items:center}.back{display:inline-flex;align-items:center;gap:4px;box-shadow:none;background:none;padding:0 12px 0 0;margin-left:-7px;color:#fff;font-weight:500}.back:active{background:none;opacity:.7}
@@ -287,8 +287,9 @@ function issues(c){const e=D.ENG[c.eng]||D.ENG.gna,t=D.TR[c.tr]||D.TR.gen,ai=AI(
  for(const i of[...mi,...e.iss,...t.iss])if(!a.some(x=>x.p===i[0]))a.push({p:i[0],sev:i[1],at:i[2],t:i[3],src:i[4].map(k=>D.SRC[k]),pr:i[5]});return a.sort((x,y)=>y.sev-x.sev)}
 function usage(c){const p=[{d:day(c.odoDate),o:c.odo},...rof(c).map(r=>({d:day(r.date),o:r.odo}))].sort((a,b)=>a.d-b.d||a.o-b.o),l=p.at(-1),w=p.filter(x=>x.d>=l.d-365),f=w[0],n=l.d-f.d;return{now:Math.max(...p.map(x=>x.o)),last:l.d,rate:n>=14&&l.o>f.o?(l.o-f.o)/n:0}}
 const hist=(c,p)=>rof(c).flatMap(r=>r.lines.filter(l=>rid(l.p)===p).map(l=>({r,l}))).sort((a,b)=>b.r.date.localeCompare(a.r.date)||b.r.odo-a.r.odo);
-function calc(c){const u=usage(c),t=day(today());return items(c).filter(x=>!x.off).map(x=>{const h=hist(c,x.id).filter(y=>!D.REP.includes(x.id)||y.l.a==='rep').map(y=>({odo:y.r.odo,date:y.r.date}));let l=h[0];if(x.from&&(!l||(x.from.date||'')>l.date))l=x.from;
- if(!l)return{...x,s:2,k:0,txt:x.km?'每 '+nf(x.km)+' km':x.mo?'每 '+x.mo+' 個月':''};
+/* 還沒有紀錄的項目：機油（電車是輪胎）排第一，再來是這款車的重大通病 */
+function calc(c){const u=usage(c),t=day(today()),hot=new Set(issues(c).filter(i=>i.sev===3).map(i=>i.p)),first=D.BASE[(D.ENG[c.eng]||D.ENG.gna).base].oil?'oil':'tire';return items(c).filter(x=>!x.off).map(x=>{const h=hist(c,x.id).filter(y=>!D.REP.includes(x.id)||y.l.a==='rep').map(y=>({odo:y.r.odo,date:y.r.date}));let l=h[0];if(x.from&&(!l||(x.from.date||'')>l.date))l=x.from;
+ if(!l)return{...x,s:2,hot:hot.has(x.id),k:x.id===first?-2:hot.has(x.id)?-1:0,txt:x.km?'每 '+nf(x.km)+' km':x.mo?'每 '+x.mo+' 個月':''};
  const rk=x.km&&l.odo!=null?l.odo+x.km-u.now:null,dd=x.mo&&l.date?addMo(l.date,x.mo):null,rd=dd===null?null:dd-t,pk=rk===null?-1:1-rk/x.km,pd=rd===null?-1:1-rd/Math.max(1,dd-day(l.date)),pc=Math.max(pk,pd);
  const late=pc>=1,soon=(rk!==null&&rk<=Math.min(1500,x.km*.15))||(rd!==null&&rd<=30);let eta=dd;if(rk>0&&u.rate){const e=u.last+Math.ceil(rk/u.rate);eta=eta===null?e:Math.min(eta,e)}
  return{...x,l,eta,rk,rd,pc,s:late?0:soon?1:3,k:-pc,txt:pc<0?'未設週期':pk>=pd?(rk<=0?'超過 '+nf(-rk)+' km':'剩 '+nf(rk)+' km'):rd<=0?'超過 '+(rd<-60?Math.round(-rd/30)+' 個月':-rd+' 天'):rd>60?'剩 '+Math.round(rd/30)+' 個月':'剩 '+rd+' 天'}}).sort((a,b)=>a.s-b.s||a.k-b.k)}
@@ -376,7 +377,7 @@ function road(A,u){const r=u.rate||35,P=A.filter(x=>x.s===1||x.s===3).map(x=>({x
  return`<div class="road h${Math.max(...E.map((e,i)=>e>0?i:0))}"><div class="mks">${o.join('')}</div><div class="rul" aria-hidden="true"></div><div class="nums" aria-hidden="true"><span>現在</span><span>${nf(R/2)}</span><span>${nf(R)} km</span></div></div>`}
 const wx=(u,n,cl='')=>`<a class="${cl}" href="${esc(u)}" rel="noopener">${esc(n)}</a>`;
 const chip=(p,cl='')=>`<i class="bx ${cl}">${ic(sic(p))}</i>`;
-const irow=(x,c)=>`<button class="row ${['late','soon'][x.s]||''}" data-a="item:${esc(x.id)}">${chip(x.id)}<span><b>${esc(x.n)}</b><small>${x.s===2?'還沒有紀錄':x.eta&&x.s?'約 '+ymd(x.eta).slice(0,7).replace('-',' 年 ').replace(' 0',' ')+' 月':pt(price(c,x.id))||'該安排了'}</small>${x.s===2||x.pc<0?'':`<i class="pb"><u style="width:${Math.max(4,Math.min(100,x.pc*100)).toFixed(0)}%"></u></i>`}</span><span class="v${x.s===2?' w':' f'}">${esc(x.txt)}</span></button>`;
+const irow=(x,c)=>`<button class="row ${['late','soon'][x.s]||''}" data-a="item:${esc(x.id)}">${chip(x.id)}<span><b>${esc(x.n)}</b><small>${x.s===2?(x.hot?'重大通病，還沒有紀錄':'還沒有紀錄'):x.eta&&x.s?'約 '+ymd(x.eta).slice(0,7).replace('-',' 年 ').replace(' 0',' ')+' 月':pt(price(c,x.id))||'該安排了'}</small>${x.s===2||x.pc<0?'':`<i class="pb"><u style="width:${Math.max(4,Math.min(100,x.pc*100)).toFixed(0)}%"></u></i>`}</span><span class="v${x.s===2?' w':' f'}">${esc(x.txt)}</span></button>`;
 const band=(a,i,t,s,cl='')=>`<button class="band" data-a="${a}"><i class="bx ${cl}">${ic(i)}</i><span><b>${t}</b><small>${s}</small></span>${ic('ch')}</button>`;
 const nag=c=>{const n=rop(c).length;let o=n?band('mine:rc','al',`${n} 件官方召回待確認`,'報車身號碼給原廠就能確認','s3'):'';
  if(SA){let l='';try{l=localStorage.getItem('car-bk')||''}catch{}if(recs.length>=5&&(!l||day(today())-day(l)>90))o+=band('json','dn',l?'三個月沒有備份了':'還沒有備份過','紀錄只在這支手機，點這裡匯出一份','s2')}return o};
@@ -387,7 +388,7 @@ function home(c){const A0=calc(c),u=usage(c),y=today().slice(0,4),R=rof(c),l=lab
  return`<header class="hero${['draw','spin'].includes(viewOf(c))||isCut(c)?'':' hp'}"><div class="in"><div class="bar"><button class="who" data-a="tab:car" aria-label="${esc(c.name)}，切換車輛"><small>${esc(l.small)}</small><b${lsz(l.big)}>${esc(l.big)}${ic('dn')}</b></button><button class="rd" data-a="look" aria-label="車色與照片" aria-expanded="${PALO}">${ic('pal')}</button><button class="rd" data-a="mine" aria-label="通病與維修價格，${big} 項重大">${ic('al')}${big?`<em>${big}</em>`:''}</button></div><p class="spec">${spec(c)}</p>
 ${stage(c)}${PALO&&viewOf(c)!=='photo'?swatch(c.paint||viewOf(c)==='draw'?paintOf(c):'','cp',c)+`<div class="plo"><button data-a="see:photo">${ic('cam')}照片與 3D 放大</button><button data-a="look">完成</button></div>`:''}</div></header>
 <div class="sheet"><div class="in"><section class="dash" aria-label="儀表"><div class="glass">${odo(u.now)}<p class="trip">${u.rate?`<span>每月約 <b>${nf(u.rate*30.4)}</b> km</span>`:''}${yk?`<span>今年 <b>${nf(yk)}</b> km</span>`:''}</p>
-<p class="state">${w?`<b class="r">${w} 項該做了</b>${m?`<b class="a">${m} 項快到了</b>`:''}`:m?`<b class="a">${m} 項快到了</b>`:ok.length?'<b class="g">都在週期內</b>':''}${rd?'<span>前方里程</span>':''}</p>${rd||`<button class="fillb" data-a="base">填上次保養的里程，就會排出接下來要做的項目</button>`}</div></section>
+<p class="state">${w?`<b class="r">${w} 項該做了</b>${m?`<b class="a">${m} 項快到了</b>`:''}`:m?`<b class="a">${m} 項快到了</b>`:ok.length?'<b class="g">都在週期內</b>':''}${rd?'<span>前方里程</span>':''}</p>${rd||`<button class="fillb" data-a="base"><span><b>填上次保養的里程</b><small>填大概就好，會排出接下來要做的項目</small></span>${ic('ch')}</button>`}</div></section>
 <div class="keys"><button data-a="did:${OI?'oil':'tire'}"><i class="led s${oi?oi.s:2}"></i>${ic(OI?'oil':'chs')}${OI?'換機油':'輪胎'}</button><button data-a="rec">${ic('ck')}保養</button><button data-a="fix">${ic('wr')}維修</button><button data-a="gas">${ic('fuel')}加油</button></div>${c.paint||c.photo?'':band('look','pal','選車色','選原廠色，3D 會馬上跟著換')}${nag(c)}${un.length&&rd?band('base','cal','設定保養基準',`還有 ${un.length} 項，填大概的里程就好`):''}
 ${w?'<h2>該做了</h2>'+pan(by(0).map(x=>irow(x,c)).join('')):''}${m?'<h2>快到了</h2>'+pan(by(1).map(x=>irow(x,c)).join('')):''}
 <h2>${un.length===A0.length?'建議保養項目':'其他項目'}</h2>${pan((all?O:O.slice(0,5)).map(x=>irow(x,c)).join('')+(O.length>5?`<button class="more" data-a="all">${all?'收起':`顯示全部 ${O.length} 項`}</button>`:''))}
@@ -667,7 +668,7 @@ const tbmp=async s=>window.createImageBitmap?createImageBitmap(s).catch(()=>s):s
 const tfree=S=>{S.rn=(S.rn||0)+1;S.b.forEach(b=>b?.close?.());S.b.fill(null);S.q.clear()};
 const tkeep=S=>{TS.delete(S.k);TS.set(S.k,S);for(const[k,z]of TS)if(z!==S&&z!==TV?.S&&!z.busy){tfree(z);if(TS.size>3)TS.delete(k)}};
 const tload=async k=>{let S=TS.get(k);if(S)return S;const r=TK.has(k)&&await tq(0,s=>s.get(k));if(!r?.f?.[0])return null;S=nset(k);S.f=r.f;S.o=r.o||'';S.n=TN;S.st='done';TS.set(k,S);return S};
-async function tsave(S){if(!await tq(1,s=>s.put({u:S.u,o:S.o,t:Date.now(),f:S.f},S.k)))return;TK.add(S.k);const mine=new Set((await Promise.all(cars.map(looks))).map(e=>e?.m?.[0]).filter(Boolean)),old=[...TK].filter(k=>k!==S.k&&!mine.has(k));for(const k of old.slice(0,Math.max(0,old.length-5))){TK.delete(k);tq(1,s=>s.delete(k))}}
+async function tsave(S){if(!await tq(1,s=>s.put({u:S.u,o:S.o,t:Date.now(),f:S.f},S.k)))return;TK.add(S.k);const mine=new Set((await Promise.all(cars.map(looks))).map(e=>e?.m?.[0]).filter(Boolean)),old=[...TK].filter(k=>k!==S.k&&!mine.has(k));for(const k of old.slice(0,Math.max(0,old.length-16))){TK.delete(k);tq(1,s=>s.delete(k))}}
 /* 畫出目前角度；還沒備好的角度先用最接近的 */
 const tdraw=(x,w,h,m,b)=>{const[l,g,,q,soft,cx,cy,cw,ch]=m;x.clearRect(0,0,w,h);if(soft<.035){x.save();x.translate((l+g)/2*w,(q-.035)*h);x.scale((g-l)*w*.56,h*.085);const s=x.createRadialGradient(0,0,0,0,0,1);s.addColorStop(0,'#000000a8');s.addColorStop(.6,'#0000005e');s.addColorStop(1,'#0000');x.fillStyle=s;x.fillRect(-1,-1,2,2);x.restore()}x.drawImage(b,cx*w,cy*h,cw*w,ch*h)};
 const tpaint=()=>{const V=TV,S=V?.S;if(!S||!V.cv)return;const c=V.cv,w=Math.round(TW),h=Math.round(TW*TR);if(c.width!==w){c.width=w;c.height=h}const o=tmod(Math.round(V.x));let i=-1;for(let q=0;q<=TN/2&&i<0;q++)i=S.q.has(tmod(o+q))?tmod(o+q):S.q.has(tmod(o-q))?tmod(o-q):-1;const k=i+(S.h||'');if(i<0||!S.b[i]||V.i===k&&V.s===S)return;V.i=k;V.s=S;tdraw(c.getContext('2d'),w,h,S.f[i][2],S.b[i]);if(!V.el.classList.contains('on')){V.el.classList.add('on')}};
@@ -680,7 +681,7 @@ const tseen=()=>{try{return localStorage.getItem('car-turned')}catch{return 1}};
 async function turn(el){const key=el.dataset.sp;if(el.dataset.on===key&&TV?.el===el)return;const c=tab==='lib'&&L.k?ghost():car();if(!c)return;const old=TV,V=TV={el,c,key,cv:el.querySelector('.tt>canvas'),x:angs()[tid(c)]||0,i:-1,S:old?.el===el?old.S:null};el.dataset.on=key;if(old?.el!==el)grip(el);const E=await looks(c);if(TV!==V)return;const m=E?.m;if(!m)return tfail();V.m=m;
  let S=await tload(m[0]);if(TV!==V)return;if(!S){S=nset(m[0]);TS.set(S.k,S)}V.S=S;tkeep(S);if(S.f.some(Boolean))await tcolor(V,S);if(TV!==V)return;if(S.st==='done'){tsay('');return tcue()}
  if(m[4]>60&&!V.go&&!c.m3)return el.querySelector('.tgo').hidden=false,el.querySelector('.tgo').textContent=`載入 3D（檔案較大，約 ${m[4]} MB）`;
- if(!S.busy)tsay(tfirst,S.n/TN);V.t=setTimeout(()=>TV===V&&tmore(),old?120:500)}
+ if(!S.busy)tsay(tfirst,S.n/TN);V.t=setTimeout(()=>TV===V&&tmore(),c.ghost?1400:old?120:500)}
 /* 接著準備：看車畫面關掉、或換了車色之後 */
 const tmore=()=>{const V=TV,S=V?.S;if(S&&V.m&&V.el.isConnected&&!['done','bad'].includes(S.st)&&(V.go||!(V.m[4]>60)||V.c.m3)&&!$('vwr').open)tmake(V,S)};
 /* 從現在的角度開始，先粗後細 */
@@ -835,7 +836,7 @@ function verify(j){if(!j?.checked||!(j.checked>=VF.checked))return;VF={g:{},w:{}
 let RAN;const busyUI=()=>$('dlg').open||$('vwr').open||$('ask').open||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName);
 /* 背景資料到了：正在操作就先不動畫面，等空下來再更新 */
 function soft(){TL=null;RI=null;if(busyUI()){clearTimeout(soft.t);soft.t=setTimeout(soft,1500);return}draw()}
-const boot=async s=>{let first=true;if(SA)try{history.replaceState(st(),'')}catch{}if(s?.tab){tab=s.tab==='intel'?'mine':s.tab;cur=s.cur||cur;if(s.L)L=s.L}draw();setTimeout(pload,5000);const slow=setTimeout(()=>{if(!got.cars||!got.records)warn('資料讀取比較久。請確認網路，並且已登入 Claude。')},10000);
+const boot=async s=>{let first=true;if(SA)try{history.replaceState(st(),'')}catch{}if(s?.tab){tab=s.tab==='intel'?'mine':s.tab;cur=s.cur||cur;if(s.L)L=s.L}draw();setTimeout(pload,5000);if(SA&&cars.length)try{navigator.storage?.persist?.().catch(()=>{})}catch{};const slow=setTimeout(()=>{if(!got.cars||!got.records)warn('資料讀取比較久。請確認網路，並且已登入 Claude。')},10000);
  if(SA)db=local();else try{db=await claude.use('db')}catch{}if(!SA)claude.use('sample').then(x=>{if(x){AIOK=true;if(!$('dlg').open)draw()}}).catch(()=>{});if(!db){clearTimeout(slow);$('view').innerHTML='';return warn('目前無法連到資料庫。請登入 Claude 後重新開啟這一頁。')}
  const on=(col,f,need)=>db.collection(col).onSnapshot(x=>{f(x.docs.map(d=>({...d.data(),id:d.id})));got[col]=true;if(!(tab==='lib'&&document.activeElement?.id==='lq'))draw();if(got.cars&&got.records&&got.settings){clearTimeout(slow);warn('');if(first){first=false;if(s?.V&&s.V.t!=='pop'&&(car()||s.V.t==='car')){F=s.F;K=s.K;try{show(s.V)}catch{close()}}else pop()}}},()=>{got[col]=!need;if(need){clearTimeout(slow);warn('讀取資料失敗，請重新開啟這一頁。')}});
  on('settings',a=>sets=a);on('intel',a=>intel=a);on('cars',a=>cars=a.map(nCar),1);on('records',a=>recs=a.map(nRec),1);
