@@ -137,9 +137,9 @@ def main(root,minutes,limit=10**9):
     for f in sorted(os.listdir(f'{root}/look')):
         if not f.endswith('.json') or f in('index.json','no.json'):continue
         for e in rd(f'{root}/look/{f}',{}).values():
-            for z in e.get('p') or []:
+            for z in (e.get('o') or [])+(e.get('p') or []):   # 車廠官方照片也去背；授權不准改作（ND）的除外
                 u=z[1].lstrip('!')
-                if z[0]=='i' or u.startswith('http') or 'ND' in str(z[3]).upper().replace('-',' ').split():continue
+                if z[0]=='i' or 'ND' in str(z[3]).upper().replace('-',' ').split():continue
                 h=lh(u);
                 if h not in T or z[0]=='f':T[h]=(z[0],u,z[2],z[3],z[1][0]=='!')
     for h in [h for h in I if h not in T]:   # 換掉或拿掉的照片，去背圖也一起清掉
@@ -163,7 +163,7 @@ def main(root,minutes,limit=10**9):
                     a=o[...,3:]/255.
                     if not fix.find((o[...,:3]*a+150*(1-a)).astype(np.uint8)):N.add(h);continue
             for px in((500,) if small else (1280,960,500)):
-                b=fetch(f'https://upload.wikimedia.org/wikipedia/commons/thumb/{u}/{px}px-{u.split("/")[-1]}')
+                b=fetch(u if u.startswith('http') else f'https://upload.wikimedia.org/wikipedia/commons/thumb/{u}/{px}px-{u.split("/")[-1]}')
                 if b:im=cv2.imdecode(np.frombuffer(b,np.uint8),cv2.IMREAD_COLOR);break
             time.sleep(float(os.environ.get('CUT_WAIT','.4')))
             if im is None:X[h]='讀不到';bad+=1;continue
