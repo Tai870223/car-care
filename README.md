@@ -31,6 +31,8 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - `look/`：每款車的照片與 3D 模型索引，按品牌分檔
 - `cars.js`：車圖引擎，在背景執行緒畫
 - `saira-*.woff2`：數字字體 Saira（SIL Open Font License 1.1）
+- `garage-*.woff2`：中文標題字，由 LINE Seed TW（SIL Open Font License 1.1，LY Corporation）取出會用到的字並改名為 Garage UI TC，同樣以 OFL 1.1 授權，授權全文在 `FONTS-LICENSE.txt`
+- `app-*.png`、`share.jpg`：主畫面圖示與分享網址時的縮圖
 
 ## 資料授權
 
