@@ -1,7 +1,7 @@
-// 交叉核對：能源署官方核發清單、維基百科與維基共享資源、大陸市場監管總局召回
+// 交叉核對：能源署官方核發清單、環境部車輛審驗清冊、維基百科與維基共享資源、大陸市場監管總局召回
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {infobox, pick, near, unzip, energy, energyBrand, cnList, cnRecall, s2t, t2s} from './lib.mjs';
+import {infobox, pick, near, unzip, energy, energyBrand, noise, cnList, cnRecall, s2t, t2s} from './lib.mjs';
 const E = process.env, ENERGY = E.CAR_ENERGY || 'https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=7', WIKI = E.CAR_WIKI || 'https://en.wikipedia.org/w/api.php', SAMR = E.CAR_SAMR || 'https://www.samr.gov.cn/zlfzj/qxcpzh/index.html';
 const sleep = ms => new Promise(r => setTimeout(r, ms)), key = (b, x) => [b, x.m, x.g].join('|'), low = s => String(s).toLowerCase();
 const nz = s => t2s(low(s)).replace(/[\s·・\-—–.]/g, ''), Y = new Date().getFullYear();
@@ -89,7 +89,7 @@ export async function check(D, J, get, log) {
   const C = {checked: '', g: {}, w: {}, ...(J || {})}, N = [], ALL = Object.entries(D.CAT).flatMap(([b, a]) => a.map(x => ({b, x, k: key(b, x)})));
   /* 1. 能源署：官方核發過的車型。先讀索引檔，再下載壓縮檔 */
   let ok = 0;
-  try { const UA = 'Mozilla/5.0 (compatible; car-care-updater/1.0)', buf = async u => { let e; for (let i = 0; i < 3; i++) try { if (i) await sleep(4000 * i); const r = await fetch(u, {headers: {'user-agent': UA}, signal: AbortSignal.timeout(120000)}); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), {status: r.status}); return Buffer.from(await r.arrayBuffer()); } catch (x) { e = x; }
+  try { const UA = 'Mozilla/5.0 (compatible; car-care-updater/1.0)', buf = async u => { let e; for (let i = 0; i < 3; i++) try { if (i) await sleep(4000 * i); const r = await fetch(u, {headers: {'user-agent': UA}, signal: AbortSignal.timeout(120000)}); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), {status: r.status}); return Buffer.from(await r.arrayBuffer()); } catch (x) { e = x; if (x.status === 401 || x.status === 403) break; }
       // 憑證鏈 Node 不接受時改用系統的 curl，憑證檢查照常
       if (!e.status) try { return execFileSync('curl', ['-sSfL', '-m', '120', '-A', UA, '--', u], {maxBuffer: 6e7, stdio: ['ignore', 'pipe', 'ignore']}); } catch {} throw e; };
     let b = await buf(ENERGY); if (b.readUInt32LE(0) !== 0x04034b50) { const u = /https?:\/\/[^,\s"]+set_id=\d+/.exec(b.toString('utf8'))?.[0]; if (!u) throw new Error('索引檔沒有連結'); b = await buf(E.CAR_ENERGY2 || u); }
@@ -97,6 +97,12 @@ export async function check(D, J, get, log) {
     const U = o.miss.filter(m => m.y2 >= Y - 1 && !m.tr); for (const m of U) { const nm = m.n.replace(/\s+/g, ' ').trim(), v = [...m.v.values()].slice(0, 4), seen = new Set();
       N.push({brand: m.b, m: m.m || nm.split(' ').slice(0, 2).join(' ').replace(/\b([A-Z])([A-Z]+)\b/g, (_, a, z) => a + z.toLowerCase()), g: m.y1 + ' 起', y1: m.y1, y2: Math.max(Y, m.y2), v: v.map(r => { const hy = /HYBRID|HEV|E-POWER/i.test(r.n), ph = /PHEV|PLUG/i.test(r.n), n = r.ev ? '純電' : (Math.round(r.cc / 100) / 10).toFixed(1) + (ph ? ' 插電油電' : hy ? ' 油電' : ''); return {n, e: r.ev ? 'gev' : ph ? 'cph' : hy ? 'ghv' : 'gna', tr: r.ev ? 'evg' : /CVT/i.test(r.t) ? (hy ? 'ecvt' : 'cvt') : /^M|手/.test(r.t) ? 'mt' : 'at'}; }).filter(z => !seen.has(z.n + z.tr) && seen.add(z.n + z.tr)), src: '能源署車型核發清單'}); }
     log(`能源署：${rows.length} 筆核發紀錄（${C.gy.join('–')}），對到 ${Object.keys(C.g).length} 個世代，官方有、目錄沒有的近兩年車款 ${U.length} 個。`); } catch (e) { const n = prune(D, C.g || {}); log(`能源署資料讀取失敗：${e.message}。沿用上次的核對結果${n ? `，並移除 ${n} 筆其實屬於下一代的` : ''}。`); }
+  /* 1b. 環境部審驗清冊：每輛車上市前都要過這一關，年份比能源署早。要有自己的免費金鑰（MOENV_KEY），沒有就跳過 */
+  if (E.MOENV_KEY) try { const L = [], why = []; for (const id of ['nos_p_11', 'nos_p_16', 'nos_p_17', 'nos_p_18']) for (let o = 0; o < 60000; o += 1000) {
+      let t = ''; try { const r = await fetch(`${E.CAR_MOENV || 'https://data.moenv.gov.tw/api/v2/'}${id}?api_key=${encodeURIComponent(E.MOENV_KEY.trim())}&limit=1000&offset=${o}&format=JSON`, {headers: {'user-agent': 'Mozilla/5.0 (compatible; car-care-updater/1.0)'}, signal: AbortSignal.timeout(90000)}); t = await r.text(); if (!r.ok) throw new Error('HTTP ' + r.status); } catch (e) { why.push(id + ' ' + (e.name === 'TimeoutError' ? '逾時' : /^HTTP/.test(e.message) ? e.message : '連不上')); break; }
+      let j; try { j = JSON.parse(t); } catch { why.push(id + ' ' + t.slice(0, 60)); break; } const A = Array.isArray(j) ? j : j.records || []; L.push(...A); if (A.length < 1000) break; await sleep(+(E.CAR_WAIT || 1200)); }
+    const rows = noise(D, L), G = official(D, rows).G, n = Object.keys(G).length; if (why.length || rows.length < 500 || n < 100) throw new Error(why.join('、') || `只讀到 ${rows.length} 列、對到 ${n} 個世代`);
+    C.e = G; C.ey = [Math.min(...rows.map(r => r.y)), Math.max(...rows.map(r => r.y))]; C.ed = new Date(Date.now() + 288e5).toISOString().slice(0, 10); ok++; log(`環境部：${L.length} 筆審驗紀錄（${C.ey.join('–')}），對到 ${n} 個世代。`); } catch (e) { log(`環境部清冊讀取失敗：${e.message}。沿用上次的結果。`); }
   /* 2. 維基百科：尺寸 */
   try { const W = {}, T = new Map(); for (const a of ALL) if (!D.INFO[a.b].cn) for (const t of titles(a.b, a.x)) { if (!T.has(t)) T.set(t, []); T.get(t).push(a); }
     const P = await pages(get, [...T.keys()], false), box = p => p.b ||= infobox(p.w).map(r => ({...r, page: p.t}));

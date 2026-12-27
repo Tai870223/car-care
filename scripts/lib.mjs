@@ -62,7 +62,21 @@ export function energy(files) {
   return R;
 }
 const EB = {'福特六和': ['Ford'], '起亞': ['Kia'], '納智捷': ['Luxgen'], '納智捷(鴻華先進)': ['Luxgen', 'Foxtron'], '鴻華先進(裕隆)': ['Foxtron', 'Luxgen'], '中華': ['中華 CMC', 'Mitsubishi'], '三陽': ['Hyundai'], '南陽': ['Hyundai'], '本田': ['Honda'], '國瑞': ['Toyota'], '日產': ['Nissan'], '臺灣東風小康': ['DFSK'], '中華名爵': ['MG'], '裕隆名爵': ['MG'], '台灣大通': ['MG'], 'MERCEDES-AMG': ['Mercedes-Benz'], 'BMW I': ['BMW'], 'MASERAT': ['Maserati'], 'CITROEN': ['Citroën', 'DS'], 'LAMBORGHINI': ['Lamborghini']};
-export const energyBrand = (D, b) => EB[b] || Object.keys(D.CAT).filter(k => !D.INFO[k].cn && k.toUpperCase() === b);
+export const energyBrand = (D, b) => D.CAT[b] && !D.INFO[b].cn ? [b] : EB[b] || Object.keys(D.CAT).filter(k => !D.INFO[k].cn && k.toUpperCase() === b);
+
+/* 環境部車輛審驗清冊：「MERCEDES-BENZ V250 d 1950c.c. A9 5D 小客車」，日期是民國年。貨車、客車、機車、底盤不算 */
+const NB = [[/國瑞/, 'Toyota'], [/裕隆日產|裕隆汽車/, 'Nissan'], [/福特六和/, 'Ford'], [/台灣本田|臺灣本田/, 'Honda'], [/三陽|南陽/, 'Hyundai'], [/納智捷/, 'Luxgen'], [/鴻華/, 'Foxtron'], [/中華汽車/, '中華 CMC']];
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[-\s]+/g, ' ').trim();
+export function noise(D, list) {
+  const B = Object.keys(D.CAT).filter(k => !D.INFO[k].cn).map(k => [fold(k), k]).concat([['MERCEDES AMG', 'Mercedes-Benz'], ['BENZ', 'Mercedes-Benz'], ['VW', 'Volkswagen'], ['LANDROVER', 'Land Rover'], ['RANGE ROVER', 'Land Rover'], ['CMC', '中華 CMC'], ['中華', '中華 CMC'], ['三菱', 'Mitsubishi'], ['納智捷', 'Luxgen'], ['國瑞', 'Toyota'], ['福特', 'Ford'], ['本田', 'Honda'], ['日產', 'Nissan'], ['現代', 'Hyundai'], ['起亞', 'Kia']]).sort((a, b) => b[0].length - a[0].length), R = [];
+  for (const r of list) {
+    const raw = String(r.vehiclemodel || '').replace(/\s+/g, ' ').trim(), y = /^(\d{2,3})\D/.exec(String(r.approveddate || ''));
+    if (!raw || !y || /大貨車|曳引車|大客車|底盤|機車|消防|拖車|AMBULANCE|救護/i.test(raw)) continue;
+    const s = raw.replace(/\s*\d{3,5}(\.\d+)?\s*c\.?\s*c\b.*$/i, '').trim(), f = fold(s), h = B.find(([k]) => f === k || f.startsWith(k + ' ')), b = h?.[1] || NB.find(([x]) => x.test(r.applicant || ''))?.[1];
+    if (b && D.CAT[b]) R.push({b, n: h ? s.split(/[-\s]+/).slice(h[0].split(' ').length).join(' ') || s : s, y: +y[1] + 1911, ev: false, tr: /小貨車/.test(raw), cc: Math.round(+r.enginecapacity_value || 0), t: ''});
+  }
+  return R;
+}
 
 /* ── 大陸市場監管總局召回 ── */
 const FIRM = [[/比亚迪/, ['比亞迪', '騰勢', '方程豹', '仰望']], [/一汽-?大众|一汽大众/, ['一汽大眾', '捷達品牌', '奧迪國產']], [/上汽大众/, ['上汽大眾', '斯柯達國產', '奧迪國產']], [/大众.*安徽/, ['大眾安徽']], [/华晨宝马|宝马（中国）|宝马/, ['華晨寶馬']], [/奔驰/, ['北京奔馳']], [/广汽丰田/, ['廣汽豐田']], [/一汽丰田|天津一汽/, ['一汽豐田']], [/广汽本田/, ['廣汽本田']], [/东风本田/, ['東風本田']], [/东风汽车有限公司|东风日产|日产/, ['東風日產', '啟辰', '鄭州日產']], [/通用/, ['別克', '雪佛蘭', '凱迪拉克', '五菱', '寶駿']], [/福特|林肯/, ['長安福特', '林肯']], [/马自达/, ['馬自達國產']], [/现代/, ['北京現代']], [/起亚/, ['起亞']], [/沃尔沃/, ['沃爾沃亞太']], [/吉利|极氪|领克/, ['吉利', '吉利銀河', '幾何', '領克', '極氪', '睿藍', '吉利雷達']], [/奇瑞/, ['奇瑞', '星途', '捷途', 'iCAR', '捷豹路虎國產', '智界']], [/长安/, ['長安', '深藍', '阿維塔']], [/阿维塔/, ['阿維塔']], [/长城/, ['哈弗', '長城', '坦克', '魏牌', '歐拉']], [/广汽|埃安/, ['傳祺', '埃安', '昊鉑']], [/上海汽车|上汽/, ['榮威', '名爵', '飛凡', '智己', '上汽大通', '尚界']], [/一汽/, ['紅旗', '奔騰']], [/东风|岚图|猛士/, ['嵐圖', '猛士', '東風風神', '東風風行', '東風奕派／納米', '東風風光']], [/北京汽车|北汽/, ['北京', '極狐', '享界']], [/江淮/, ['江淮', '尊界']], [/赛力斯/, ['問界', '藍電']], [/理想/, ['理想']], [/蔚来/, ['蔚來', '樂道', '螢火蟲']], [/小鹏/, ['小鵬']], [/小米/, ['小米']], [/零跑/, ['零跑']], [/哪吒|合众/, ['哪吒']], [/特斯拉/, ['特斯拉']], [/斯泰兰蒂斯|克莱斯勒|菲亚特/, ['Jeep 國產', '菲亞特國產']], [/标致|雪铁龙|神龙/, ['東風標致', '東風雪鐵龍', 'DS 國產']], [/捷豹路虎/, ['捷豹路虎國產']]];

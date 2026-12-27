@@ -19,6 +19,7 @@ jobs:
       - name: 抓資料
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MOENV_KEY: ${{ secrets.MOENV_KEY }}
           CAR_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node scripts/update.mjs
       - name: 更新行事曆檔
