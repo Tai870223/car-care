@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="00f295c532" data-d="2026-12-28">
+<meta name="ver" content="6a8d0661ad" data-d="2026-12-28">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -702,8 +702,12 @@ const CHN=['AlbedoPBR','DiffusePBR','DiffuseColor'],KEY=.5,IDV=[0,105,180,255],P
 const NOM=/glass|window|windscreen|windshield|lamp|light|lens|\bled|chrome|rubber|tire|tyre|wheel|\brim|disc|brake|calip|inter|\bint[_ ]|seat|leather|fabric|carpet|plastic|black|trim|engine|logo|badge|emblem|plate|licen|mirror|grill|mesh|under|chassis|screen|gauge|steer|dash|exhaust|alumin|steel|floor|ground|shadow|signal|reflect|gasket|seal|carbon|decal|tail|head|cabin|roof|salon/i;
 const s2l=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4},L8=Float32Array.from({length:256},(_,i)=>s2l(i)),l28=v=>{v=v<0?0:v>1?1:v;return Math.round(255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055))},S8=Uint8ClampedArray.from({length:4097},(_,i)=>l28(i/4096)),h2l=h=>[1,3,5].map(i=>s2l(parseInt(h.slice(i,i+2),16))),dcl=o=>JSON.parse(JSON.stringify(o));
 const mats=a=>new Promise(r=>{const t=setTimeout(()=>r([]),5000);a.getMaterialList((e,l)=>{clearTimeout(t);r(e?[]:l||[])})});
-const grab=(a,w,h)=>new Promise(r=>{const t=setTimeout(r,7000);a.getScreenShot(w,h,'image/png',(e,u)=>{clearTimeout(t);r(e?null:u)})});
-const idat=async u=>{const i=await im0(u),k=document.createElement('canvas'),W=k.width=i.width,H=k.height=i.height,x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return x.getImageData(0,0,W,H)};
+/* 一律照 3D 畫布的原尺寸拍：指定別的尺寸，3D 引擎要臨時切換大小，會拍到車子縮在角落的壞畫面；
+   完全不指定，手機忙的時候又會拿到上一張舊畫面。所以先量出畫布多大（gsize），之後都指定那個大小 */
+const grab=a=>new Promise(r=>{const t=setTimeout(r,7000),f=(e,u)=>{clearTimeout(t);r(e?null:u)};a.$z?a.getScreenShot(a.$z[0],a.$z[1],'image/png',f):a.getScreenShot('image/png',f)});
+const gsize=async a=>{a.$z=null;const u=await grab(a),i=u&&await im0(u).catch(()=>0);if(i?.width)a.$z=[i.width,i.height];return i?.width||0};
+/* 縮小時取最近的點、不混色：找車漆靠記號色辨認，混到旁邊的顏色就認不出來 */
+const idat=async(u,w)=>{const i=await im0(u),k=document.createElement('canvas'),W=k.width=Math.min(i.width,w||i.width),H=k.height=Math.round(i.height*W/i.width),x=k.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;x.drawImage(i,0,0,W,H);return x.getImageData(0,0,W,H)};
 /* 車漆＝記號色裡「綠比紅藍多出來」的部分；高光與玻璃反射紅綠藍一樣多，不會被算進去 */
 const dpart=(r,g,b)=>{const D=g-(r+b)/2;if(D<=.0025)return 0;let w=Math.max((D/g-.18)/.3,(D-.1)/.1);return w<=0?0:w<1?D*w:D};
 const keyed=(a,l,g)=>{for(const i of g){const m=dcl(l[i]);for(const k of CHN)if(m.channels[k]?.enable){delete m.channels[k].texture;m.channels[k].color=[0,KEY,0];m.channels[k].factor=1}a.setMaterial(m)}};
@@ -713,7 +717,7 @@ const tint=(a,l,g,hex,e)=>{if(!a||!g?.length||!hex)return;const q=expo(h2l(hex),
 /* 名稱不可靠（很多模型叫 Material_12），所以把每種材質塗上不同的記號色拍一張，看哪一種佔車身最多 */
 async function pfind(a,u,lic,go,live){const l=await mats(a);if(!l.length||/NoDeriv/i.test(lic||''))return{l,g:[]};let M={};try{M=JSON.parse(localStorage.getItem('car-pm')||'{}')}catch{}if(M[u]&&M[u].g.every(i=>i<l.length))return{l,...M[u]};
  const n=l.length,O=l.map(dcl),A=new Map(),orig=[],none={l,g:[]};let T=0;
- const still=async prev=>{let o=null;for(let k=0;k<26&&live();k++){await zz(k?60:110);const v=await grab(a,400,220);if(!v)continue;const p=await idat(v).catch(()=>null);if(!p)continue;const s=tsig(p.data,p.width,p.height);if(prev&&tsame(s,prev))continue;if(o&&tsame(s,o)){p.s=s;return p}o=s}return null};
+ const still=async prev=>{let o=null;for(let k=0;k<26&&live();k++){await zz(k?60:110);const v=await grab(a);if(!v)continue;const p=await idat(v,400).catch(()=>null);if(!p)continue;const s=tsig(p.data,p.width,p.height);if(prev&&tsame(s,prev))continue;if(o&&tsame(s,o)){p.s=s;return p}o=s}return null};
  let last=null;for(const f of go){await f();const p=await still(last);if(!live())return none;if(!p)break;last=p.s;orig.push(p)}if(!orig.length)return none;
  for(let g=0;g<Math.ceil(n/63);g++){O.forEach((m,i)=>{const z=dcl(m),c=z.channels,q=Math.floor(i/63)===g?i%63+1:0;for(const k in c)if(/Opacity|AOPBR|CavityPBR|Displacement|Matcap/.test(k)&&c[k].enable!==undefined)c[k].enable=false;for(const k of[...CHN,'SpecularPBR','SpecularColor','Sheen','ClearCoat'])if(c[k]){delete c[k].texture;c[k].color=[0,0,0];c[k].factor=0}if(c.SpecularF0)c.SpecularF0.factor=0;if(c.EmitColor){c.EmitColor.enable=true;delete c.EmitColor.texture;c.EmitColor.color=[IDV[q&3],IDV[q>>2&3],IDV[q>>4&3]].map(s2l);c.EmitColor.factor=1}a.setMaterial(z)});
   for(let j=orig.length-1;j>=0;j--){await go[j]();const p=await still(last);if(!live())break;if(!p)continue;last=p.s;const d=p.data,e=orig[j].data;for(let i=0;i<d.length;i+=4){if(d[i+3]<235||e[i+3]<235)continue;if(!g)T++;let id=0,ok=1;for(let s=0;s<3;s++){const v=d[i+s];let b=0;for(let q=1;q<4;q++)if(Math.abs(IDV[q]-v)<Math.abs(IDV[b]-v))b=q;if(Math.abs(IDV[b]-v)>20){ok=0;break}id|=b<<2*s}const k=g*63+id-1;if(!ok||!id||k>=n)continue;let r=A.get(k);if(!r)A.set(k,r={n:0,c:[0,0,0]});r.n++;for(let s=0;s<3;s++)r.c[s]+=L8[e[i+s]]}}if(!live())break}
@@ -745,10 +749,9 @@ const thex=(c,S)=>S.o?c.paint&&CARS.pal(c.paint)?.[1]||S.o:null;
 const tsig=(d,W,H)=>{const s=[];for(let a=.5;a<22;a++)for(let b=.5;b<40;b++){const n=(Math.floor(a*H/22)*W+Math.floor(b*W/40))*4,v=d[n+3]/255;s.push(d[n]*v,d[n+1]*v,d[n+2]*v,d[n+3])}return s},tdif=(p,q)=>{let d=0,s=1;for(let i=0;i<p.length;i++){d+=Math.abs(p[i]-q[i]);s+=p[i]+q[i]}return d/s},tsame=(p,q)=>!!p&&!!q&&tdif(p,q)<.04;
 /* 一個角度＝去背後的車（JPEG）＋輪廓（PNG）＋車子在畫面上的範圍，用來畫地面陰影 */
 /* 再拍一張小圖當對照，用來確認大圖沒有截壞 */
-const tmini=async u=>{const p=await idat(u);return tsig(p.data,p.width,p.height)};
-const tpack=async(u,last,chk,key)=>{const i=await im0(u),W=i.width,H=i.height,mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k},k=mk(W,H),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
- const sg=tsig(d,W,H);if(tsame(sg,last))return 0;if(last===0)return{sg};
- for(let y=0;y<H;y+=3)for(let z=0;z<W;z+=3){const a=d[(y*W+z)*4+3];if(a>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}else if(a>25)soft++}if(g<=l)return null;if(chk){const c=await chk();if(!c||tdif(sg,c)>.2)return 0}
+const tmini=async u=>{const p=await idat(u,200);return tsig(p.data,p.width,p.height)};
+const tpack=async(u,sg,chk,key,odd)=>{const i=await im0(u),W=i.width,H=i.height,mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k},k=mk(W,H),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
+ for(let y=0;y<H;y+=3)for(let z=0;z<W;z+=3){const a=d[(y*W+z)*4+3];if(a>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}else if(a>25)soft++}if(g<=l)return null;if(chk&&(!odd||odd(l/W,g/W,p/H,q/H))){const c=await chk();if(!c||tdif(sg,c)>.2)return 0}
  /* 模型自帶的影子調淡，碰到畫面邊緣時淡出，不留切痕 */
  if(soft*9>W*H*.01){const M=Math.round(W*.15),N=Math.round(H*.12);for(let y=0;y<H;y++){const v=Math.min(1,(H-1-y)/N,y/N);for(let z=0;z<W;z++){const n=(y*W+z)*4+3,a=d[n];if(!a||a>250)continue;const e=Math.min(1,z/M,(W-1-z)/M)*v,q=d[n-3]+d[n-2]+d[n-1]<60?.62:1;if(e<1||q<1)d[n]=a*q*e*e*(3-2*e)}}}
  /* 只留有車的範圍，省空間也省記憶體；順便把車漆的受光量拆出來 */
@@ -783,7 +786,7 @@ const torder=s=>{const o=[],h=new Set(),p=i=>{const k=tmod(s+i);if(!h.has(k)){h.
 /* 3D 網站沒有回應：先問一聲這個模型是不是被刪了，不是的話就是對方故障或網路不穩，不記在模型頭上 */
 /* 同一個模型一天最多記一次，三個不同的日子都不行才停用 14 天；確定下架的馬上停用 */
 const tcount=(k,now,same)=>{try{const g=x=>JSON.parse(localStorage.getItem(x)||'{}'),p=(x,o)=>localStorage.setItem(x,JSON.stringify(o)),n=g('car-t3m'),d=k+'@';if(n[d]!==today()||same||now){n[k]=(n[k]||0)+1;n[d]=today()}if(n[k]>2||now){delete n[k];delete n[d];const y=g('car-t3y');y[k]=Date.now();p('car-t3y',Object.fromEntries(Object.entries(y).slice(-60)));TX.add(k)}p('car-t3m',n)}catch{}},tkey=c=>tid(c)+'|'+(c.m3?.[0]||'');
-const tdown=async(V,S,slow)=>{TS.delete(S.k);let r=null;try{r=await fetch('https://api.sketchfab.com/v3/models/'+V.m[0],{signal:AbortSignal.timeout?.(6000)})}catch{}if(TV!==V)return;if(r&&(r.status===404||r.status===410))return tfail(0,1);if(slow)tcount(tkey(V.c));DN3=Date.now();try{localStorage.setItem('car-3dn',DN3)}catch{}TV=null;PK=null;draw();toast(navigator.onLine?slow?'3D 載入太慢，先看照片':'3D 網站連不上，先看照片':'現在沒有網路，先看照片')};
+const tdown=async(V,S,slow)=>{TS.delete(S.k);let r=null;try{r=await fetch('https://api.sketchfab.com/v3/models/'+V.m[0],{signal:AbortSignal.timeout?.(6000)})}catch{}if(TV!==V)return;if(r&&(r.status===404||r.status===410))return tfail(0,1);if(slow===1)tcount(tkey(V.c));DN3=Date.now();try{localStorage.setItem('car-3dn',DN3)}catch{}TV=null;PK=null;draw();toast(navigator.onLine?slow?'3D 載入太慢，先看照片':'3D 網站連不上，先看照片':'現在沒有網路，先看照片')};
 const tfail=(keep,gone)=>{const V=TV;if(!V)return;const k=tkey(V.c);TX.add(k);if(V.m&&navigator.onLine)tcount(k,gone,keep);TV=null;PK=null;draw();if(V.c.ghost||!wiki(V.c))toast(keep?'這個 3D 不適合轉動，先看照片':'3D 沒有載入，先看照片')};
 const tcue=()=>{const V=TV;if(!V||tseen()||calm()||V.cued)return;V.cued=1;const s=V.x,t0=performance.now(),f=t=>{if(TV!==V||V.dn)return;const p=(t-t0)/1300;if(p>=1){V.x=s;return tpaint()}V.x=s+Math.sin(p*Math.PI*2)*3.2;tpaint();requestAnimationFrame(f)};requestAnimationFrame(f)};
 /* 手勢：左右滑轉車、上下滑照常捲動頁面、點一下看照片 */
@@ -795,19 +798,26 @@ function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.client
  el.addEventListener('keydown',e=>{const k={ArrowLeft:1,ArrowRight:-1}[e.key];if(!k||TV?.el!==el)return;e.preventDefault();TV.x+=k;tpaint();put()})}
 /* 背景的 3D：放在畫面底下，拍完就關掉 */
 const tstop=()=>{const b=TB;TB=null;if(!b)return;clearTimeout(b.t);try{b.a?.stop?.()}catch{}b.box.remove()};
-async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.g.length)keyed(a,b.det.l,b.det.g)}return b}
+async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';/* 量角度時用小畫布，比較快；要拍的時候再放大到剛好等於要存的大小，兩邊都不必縮放 */
+ const D=Math.max(1,devicePixelRatio||1),size=w=>{box.style.width=Math.round(w)+'px';box.style.height=Math.round(w*TR)+'px'};size(Math.max(200,360/D));document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;
+ let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.g.length)keyed(a,b.det.l,b.det.g);
+  /* 等畫布真的變大才開始拍；有些手機的 3D 畫布解析度有上限，就照比例再放大一次 */
+  size(TW/D);for(let n=0,up=0;n<18&&ok();n++){await zz(120);const w=await gsize(a);if(w>TW*.93)break;if(n===4){a.$z=[Math.round(box.clientWidth*D),Math.round(box.clientHeight*D)];await grab(a)}if(n>8&&!up&&w>200){up=1;size(Math.min(TW,box.clientWidth*TW/w))}}if(!ok())return null}return b}
 const tgoto=(b,g)=>new Promise(r=>{const t=setTimeout(r,400),P=b.P;b.a.setCameraLookAt([P.T[0]+P.d*Math.cos(P.el)*Math.cos(g),P.T[1]+P.d*Math.cos(P.el)*Math.sin(g),P.T[2]+P.d*Math.sin(P.el)],P.T,0,()=>{clearTimeout(t);r()})}),tfirst='正在準備 3D，第一次約 20 秒';
 async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=1;const c=V.c,ok=()=>TV?.S===S&&!$('vwr').open&&!document.hidden,bail=()=>{S.busy=0;tstop()};let b=null,x3=null;if(!S.n)tsay(tfirst,.3,9);try{b=await tstage(V.m)}catch(e){x3=e}
  if(!ok())return bail();if(!b){S.busy=0;tstop();if(x3?.net||x3?.slow)return tdown(V,S,x3.slow);if(!V.again){V.again=1;return tmake(V,S)}TS.delete(S.k);return tfail()}
  if(!b.P){tstop();if(!V.again){V.again=1;S.busy=0;return tmake(V,S)}TS.delete(S.k);return tfail(1)}
- const go=g=>tgoto(b,g),snap=(w,h)=>grab(b.a,w,h),key=!!b.det?.g.length;S.o=key?b.det.o||'#8a9094':'';S.h=thex(TV.c,S);S.rn=(S.rn||0)+1;S.q.clear();
+ const go=g=>tgoto(b,g),snap=()=>grab(b.a),key=!!b.det?.g.length;S.o=key?b.det.o||'#8a9094':'';S.h=thex(TV.c,S);S.rn=(S.rn||0)+1;S.q.clear();
  /* 貼圖是陸續載入的，等畫面不再變才開始拍 */
- {let o=null;for(let n=0;n<14&&ok();n++){await zz(n?300:200);const u=await snap(120,66),q=u&&await tsum(u);if(q&&o&&q.reduce((t,v,i)=>t+Math.abs(v-o[i]),0)/q.length<.6)break;o=q}}
- let bad=0,last=null,wt=50;
+ {let o=null;for(let n=0;n<14&&ok();n++){await zz(n?300:200);const u=await snap(),q=u&&await tsum(u);if(q&&o&&q.reduce((t,v,i)=>t+Math.abs(v-o[i]),0)/q.length<.6)break;o=q}}
+ let bad=0,last=null,stuck=0;
+ /* 車子轉一圈高度差不多。忽高忽低、貼到邊，或還沒有得比的頭兩張，才多拍一張來對 */
+ const hs=[],odd=(l,g,p,q)=>{const y=q-p,a=hs.reduce((t,v)=>t+v,0)/(hs.length||1);return hs.length<2||l<.004||g>.99||p<.004||q>.99||Math.abs(y/a-1)>.22||Math.abs((l+g)/2-.5)>.16};
  /* 先轉到背面拍一張當對照，之後每一張都要跟前一張不同才算數 */
- {const big=()=>snap(TW,Math.round(TW*TR)),a=await tpack(await big(),0).catch(()=>null);await go(b.P.z+(Math.round(TV?.x||0)+20.5)*2*Math.PI/TN);for(let n=0;n<24&&ok();n++){await zz(wt);const r=await tpack(await big(),0).catch(()=>null);if(r&&!tsame(r.sg,a?.sg)){last=r.sg;break}wt=Math.min(400,wt*1.3)}}
- for(const i of torder(Math.round(TV?.x||0))){if(S.f[i])continue;if(!ok())return bail();await go(b.P.z+i*2*Math.PI/TN);let r=0;for(let n=0;n<16&&r===0&&ok();n++){await zz(wt);if(n===1)wt=Math.min(400,wt*1.35);const u=await snap(TW,Math.round(TW*TR));try{r=u?await tpack(u,last,async()=>{const s=await snap(200,Math.round(200*TR));return s&&tmini(s)},key):null}catch{r=null}}if(r)last=r.sg;if(!r){if(!ok())return bail();if(++bad>3)break;continue}r.f[2][9]=b.det?.e||0;S.f[i]=r.f;S.n++;await tone(S,i,S.rn);if(!ok())return bail();tsay(tfirst,.3+.7*S.n/TN);await zz(0)}
- S.busy=0;tstop();if(S.f.some(f=>!f)){if(S.n<8){TS.delete(S.k);tfail()}else tsay('');return}
+ const mini=async()=>{const u=await snap();return u?tmini(u).then(s=>[u,s],()=>null):null};
+ {const a=await mini();await go(b.P.z+(Math.round(TV?.x||0)+20.5)*2*Math.PI/TN);for(let n=0;n<40&&ok();n++){await zz(40);const r=await mini();if(r&&!tsame(r[1],a?.[1])){last=r[1];break}}}
+ for(const i of torder(Math.round(TV?.x||0))){if(S.f[i])continue;if(!ok())return bail();await go(b.P.z+i*2*Math.PI/TN);let r=0,still=1;for(const t0=performance.now();!r&&ok()&&performance.now()-t0<5000;){await zz(40);const m=await mini();if(!m||tsame(m[1],last))continue;still=0;r=await tpack(m[0],m[1],async()=>(await mini())?.[1],key,odd).catch(()=>null)}if(r){last=r.sg;const m=r.f[2],y=m[3]-m[2];hs.push(y)}if(!r){if(!ok())return bail();if(still){stuck=1;break}if(++bad>3)break;continue}r.f[2][9]=b.det?.e||0;S.f[i]=r.f;S.n++;await tone(S,i,S.rn);if(!ok())return bail();tsay(tfirst,.3+.7*S.n/TN);await zz(0)}
+ S.busy=0;tstop();if(S.f.some(f=>!f)){if(S.n<8){if(stuck)return tdown(V,S,2);TS.delete(S.k);tfail()}else tsay('');return}
  S.st='done';tsay('');tkeep(S);if(TV?.S===S)tcolor(TV,S);try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}');u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u));localStorage.removeItem('car-t3m')}catch{}tcue();await tsave(S)}
 const tsum=async u=>{const i=await im0(u),k=document.createElement('canvas');k.width=40;k.height=22;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,40,22);return Array.from(x.getImageData(0,0,40,22).data)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(tmore,600)});
@@ -1119,8 +1129,8 @@ async function spin(){const c=wc(),n=W3.n3=(W3.n3||0)+1,[uid,name,au,lic,mb]=W3.
  if(!live())return;W3.api=a;await fit3(a,()=>live()&&W3.api===a,f);if(!live())return;const g=await pfind(a,uid,lic,[async()=>{}],()=>live()&&W3.api===a).catch(()=>null);if(!live())return;W3.mat=g?.g.length?g:0;if(W3.mat)wc().paint?tint(a,g.l,g.g,CARS.pal(wc().paint)[1],g.e):tint(a,g.l,g.g,g.o);W3.ok=1;$('vst').querySelector('.v3')?.classList.add('on');say('單指轉動，兩指縮放')}
 /* 起始角度：拿掉作者的背景，轉到前側方，量兩個方向把旋轉中心對準車子，再拉近到剛好佔滿 */
 async function fit3(a,live,f,round){const cb=(n,...x)=>new Promise(r=>{const t=setTimeout(r,1500);try{a[n](...x,(e,v)=>{clearTimeout(t);r(e?undefined:v)})}catch{clearTimeout(t);r()}}),wait=zz,rt=f.clientHeight/Math.max(1,f.clientWidth);
- const see=()=>new Promise(r=>{const t=setTimeout(r,3500);a.getScreenShot(200,Math.round(200*rt),'image/png',async(e,u)=>{clearTimeout(t);if(e||!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),W=k.width=i.width,H=k.height=i.height,x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,W,H).data;let l=W,g=0,p=H,q=0;for(let y=0;y<H;y++)for(let z=0;z<W;z++)if(d[(y*W+z)*4+3]>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}r(g<=l?null:{s:round&&tsig(d,W,H),w:(g-l)/W,h:(q-p)/H,u:(l+g)/2/W-.5,v:.5-(p+q)/2/H,e:l<=1||g>=W-2||p<=1||q>=H-2})}catch{r()}})});
- cb('pause');cb('setPostProcessing',{vignetteEnable:false,grainEnable:false,dofEnable:false,chromaticAberrationEnable:false});await cb('setBackground',{transparent:true});if(!live())return;
+ const see=()=>new Promise(async r=>{const u=await grab(a);if(!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),W=k.width=200,H=k.height=Math.round(200*rt),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let l=W,g=0,p=H,q=0;for(let y=0;y<H;y++)for(let z=0;z<W;z++)if(d[(y*W+z)*4+3]>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}r(g<=l?null:{s:round&&tsig(d,W,H),w:(g-l)/W,h:(q-p)/H,u:(l+g)/2/W-.5,v:.5-(p+q)/2/H,e:l<=1||g>=W-2||p<=1||q>=H-2})}catch{r()}});
+ await gsize(a);if(!live())return;cb('pause');cb('setPostProcessing',{vignetteEnable:false,grainEnable:false,dofEnable:false,chromaticAberrationEnable:false});await cb('setBackground',{transparent:true});if(!live())return;
  const k=await cb('getCameraLookAt'),f0=await cb('getFov')||45;if(!k||!live())return;let fv=f0*Math.PI/180;const v=[0,1,2].map(i=>k.position[i]-k.target[i]),r=Math.hypot(...v),h=Math.hypot(v[0],v[1]);if(!(r>0)||h/r<.35&&!round)return;
  let z=Math.atan2(v[1],v[0]),d=r*Math.max(1,rt*1.2),T=[...k.target],n=0,pv=null,lg=60;if(round){pv=(await see())?.s;if(!live())return}if(round&&f0>19){cb('setFov',18);d*=Math.tan(fv/2)/Math.tan(Math.PI/20);fv=Math.PI/10}const q=Math.PI/2,o=z-Math.round(z/q)*q,el=.2;if(Math.abs(o)<.35)z+=.62-o;
  const put=(g,t)=>new Promise(ok=>{setTimeout(ok,t*1000+(round?lg:260));a.setCameraLookAt([T[0]+d*Math.cos(el)*Math.cos(g),T[1]+d*Math.cos(el)*Math.sin(g),T[2]+d*Math.sin(el)],T,t)});
@@ -1128,11 +1138,12 @@ async function fit3(a,live,f,round){const cb=(n,...x)=>new Promise(r=>{const t=s
  const move=(g,m,up)=>{const H=2*d*Math.tan(fv/2),x=m.u*H/rt,y=up?m.v*H:0;T=[T[0]-Math.sin(g)*x-Math.sin(el)*Math.cos(g)*y,T[1]+Math.cos(g)*x-Math.sin(el)*Math.sin(g)*y,T[2]+Math.cos(el)*y]};
  /* 規則：每動一次鏡頭都要看到畫面真的變了才動下一次，而且每次都動得夠多，才不會把上一個角度當成這一個 */
  /* 換尺寸的瞬間偶爾會截到壞畫面（車子跑到角落），所以要連續兩張一樣才算數；貼到邊的更可疑，要四張 */
- const moved=async()=>{let o=null,m=await see(),k=0,c=0;for(let j=0;j<50&&live();j++){const same=m&&tsame(m.s,pv);c=!same&&m&&o&&tsame(o.s,m.s)?c+1:0;if(c>=(m?.e?3:1)||!m&&k++>1)break;if(same){if(j===1)lg=Math.min(450,lg*1.5);await wait(Math.max(45,lg/2))}else if(m?.e)await wait(30);o=same?null:m;m=await see()}pv=m?.s||null;return m};
+ /* 鏡頭動了 6 秒畫面都沒變：手機把背景的 3D 停住了，量下去只會量錯，先收工、晚點再來 */
+ const moved=async()=>{const t0=performance.now();let o=null,m=await see(),k=0,c=0;for(let j=0;j<200&&live();j++){const same=m&&tsame(m.s,pv);if(same&&performance.now()-t0>6000)throw Object.assign(new Error('3D 畫面沒有更新'),{slow:2});c=!same&&m&&o&&tsame(o.s,m.s)?c+1:0;if(c>=(m?.e?3:1)||!m&&k++>1)break;if(same){if(j===1)lg=Math.min(450,lg*1.5);await wait(Math.max(45,lg/2))}else if(m?.e)await wait(30);o=same?null:m;m=await see()}pv=m?.s||null;return m};
  const look=async g=>{let m;for(let i=0;i<4;i++){await put(g,round?0:.01);if(!live())return;m=round?await moved():await see();
   while(live()&&n<12&&(!m||m.w>.97&&m.h>.75)){n++;await wait(250);m=await see();if(round)pv=m?.s||null}if(!m||!m.e)return m;d*=1.7}return m};   // 整個畫面都有東西，多半是背景還沒退掉，等一下再量
  /* 剛載入時作者的背景可能還在：先退遠，免得車子自己擋住角落，等四角真的透明才開始量；一直退不掉就回 0 */
- if(round){const bare=()=>new Promise(r=>{const t=setTimeout(r,4000);a.getScreenShot(100,Math.round(100*rt),'image/png',async(e,u)=>{clearTimeout(t);if(e||!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),x=k.getContext('2d',{willReadFrequently:true});k.width=i.width;k.height=i.height;x.drawImage(i,0,0);r([0,i.width-6].every(X=>x.getImageData(X,0,6,6).data.every((v,j)=>j%4<3||v<70)))}catch{r()}})});let c=0;const d1=d;d*=2.4;await put(z,0);await moved();for(let j=0;j<34&&c<2;j++){cb('setBackground',{transparent:true});cb('setPostProcessing',{vignetteEnable:false,grainEnable:false,dofEnable:false,chromaticAberrationEnable:false});await wait(j<4?200:400);if(!live())return;c=await bare()?c+1:0}d=d1;if(c<2)return 0;pv=(await see())?.s}
+ if(round){const bare=()=>new Promise(async r=>{const u=await grab(a);if(!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),x=k.getContext('2d',{willReadFrequently:true});k.width=100;k.height=Math.round(100*rt);x.drawImage(i,0,0,100,k.height);r([0,94].every(X=>x.getImageData(X,0,6,6).data.every((v,j)=>j%4<3||v<70)))}catch{r()}});let c=0;const d1=d;d*=2.4;await put(z,0);await moved();for(let j=0;j<34&&c<2;j++){cb('setBackground',{transparent:true});cb('setPostProcessing',{vignetteEnable:false,grainEnable:false,dofEnable:false,chromaticAberrationEnable:false});await wait(j<4?200:400);if(!live())return;c=await bare()?c+1:0}d=d1;if(c<2)return 0;pv=(await see())?.s}
  let m=await look(z);if(!live())return;if(!m||m.e){if(round)return;d=r*Math.max(1,rt*1.25);T=[...k.target];return put(z,.4)}
  move(z,m,1);m=await look(z+q);if(!live())return;if(m&&!m.e)move(z+q,m,0);m=await look(z);if(!live())return;if(round){if(!m||m.e)return;move(z,m,1);
   /* 轉一圈都要放得下，而且要像一台立著的車；不像就不轉，改用照片 */
