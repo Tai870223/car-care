@@ -24,7 +24,9 @@ export function matcher(D, b) {
 }
 export function official(D, rows) {
   const M = {}, G = {}, X = {}, miss = new Map();
-  for (const r of rows) for (const [i, b] of energyBrand(D, r.b).entries()) { const f = M[b] ||= matcher(D, b), ms = f(r.n), gs = D.CAT[b].filter(x => ms.includes(x.m) && x.y1 - 1 <= r.y && r.y <= x.y2 + 1);
+  for (const r of rows) for (const [i, b] of energyBrand(D, r.b).entries()) { const f = M[b] ||= matcher(D, b), ms = f(r.n), Z = D.CAT[b].filter(x => ms.includes(x.m)), on = Z.filter(x => x.y1 <= r.y && r.y <= x.y2),
+      // 年份剛好落在哪一代就算那一代；都沒有才放寬一年，免得新一代的核發紀錄被當成舊款的證明
+      gs = on.length ? on : Z.filter(x => x.y1 - 1 <= r.y && r.y <= x.y2 + 1);
     if (gs.length) { for (const x of gs) { const o = G[key(b, x)] ||= [r.y, r.y, 0]; o[0] = Math.min(o[0], r.y); o[1] = Math.max(o[1], r.y); o[2]++; } break; }
     // 目錄寫已停產，官方卻還在核發：差三年內是年份寫太短，差更多就是新的一代
     const old = D.CAT[b].filter(x => ms.includes(x.m) && x.y2 < r.y), top = Math.max(0, ...old.map(x => x.y2)); if (old.length && r.y - top <= 3) { for (const x of old) if (x.y2 === top) X[key(b, x)] = Math.max(X[key(b, x)] || 0, r.y); break; }
