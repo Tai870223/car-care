@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="6a8d0661ad" data-d="2026-12-28">
+<meta name="ver" content="d9a0280f0c" data-d="2026-12-28">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -764,8 +764,11 @@ const tkeep=S=>{TS.delete(S.k);TS.set(S.k,S);for(const[k,z]of TS)if(z!==S&&z!==T
 const tload=async k=>{let S=TS.get(k);if(S)return S;const r=TK.has(k)&&await tq(0,s=>s.get(k));if(!r?.f?.[0])return null;S=nset(k);const z=(b,t)=>!b||b instanceof Blob?b:new Blob([b],{type:'image/'+t});S.f=r.f.map(f=>f&&[z(f[0],'jpeg'),z(f[1],'png'),f[2],z(f[3],'jpeg')]);S.o=r.o||'';S.n=TN;S.st='done';TS.set(k,S);return S};
 /* 存成 ArrayBuffer：有些 Safari 不能把 Blob 存進資料庫 */
 async function tsave(S){const z=b=>b?b.arrayBuffer():null,f=await Promise.all(S.f.map(async f=>f&&[await z(f[0]),await z(f[1]),f[2],await z(f[3])]));if(!await tq(1,s=>s.put({u:S.u,o:S.o,t:Date.now(),f},S.k)))return;TK.add(S.k);const mine=new Set((await Promise.all(cars.map(looks))).map(e=>e?.m?.[0]).filter(Boolean)),old=[...TK].filter(k=>k!==S.k&&!mine.has(k));for(const k of old.slice(0,Math.max(0,old.length-16))){TK.delete(k);tq(1,s=>s.delete(k))}}
+/* 車底貼地的暗影：把車身輪廓縮到很小再放大（等於柔化），只留下半部，車子才不會像浮在半空中。每個角度算一次就記著 */
+const TSH=new WeakMap,tground=(x,w,h,m,b)=>{const[,,p,q,,cx,cy,cw,ch]=m,a=36,d=Math.max(6,Math.round(a*ch*h/(cw*w)));let s=TSH.get(m);if(!s){const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k},t=mk(a*4,d*4),y=t.getContext('2d');s=mk(a+8,d+8);const z=s.getContext('2d'),at=v=>4+(p+(q-p)*v-cy)/ch*d,g=z.createLinearGradient(0,at(.5),0,at(.8));y.imageSmoothingQuality=z.imageSmoothingQuality='high';y.drawImage(b,0,0,a*4,d*4);y.globalCompositeOperation='source-in';y.fillRect(0,0,a*4,d*4);z.drawImage(t,4,4,a,d);t.width=0;g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');z.globalCompositeOperation='destination-in';z.fillStyle=g;z.fillRect(0,0,a+8,d+8);TSH.set(m,s)}
+ const u=cw*w/a,v=ch*h/d;x.imageSmoothingQuality='high';x.drawImage(s,cx*w-4*u,cy*h-4*v+(q-p)*h*.035,s.width*u,s.height*v)};
 /* 畫出目前角度；還沒備好的角度先用最接近的 */
-const tdraw=(x,w,h,m,b)=>{const[l,g,,q,soft,cx,cy,cw,ch]=m;x.clearRect(0,0,w,h);if(soft<.035){x.save();x.translate((l+g)/2*w,(q-.035)*h);x.scale((g-l)*w*.56,h*.085);const s=x.createRadialGradient(0,0,0,0,0,1);s.addColorStop(0,'#000000a8');s.addColorStop(.6,'#0000005e');s.addColorStop(1,'#0000');x.fillStyle=s;x.fillRect(-1,-1,2,2);x.restore()}x.drawImage(b,cx*w,cy*h,cw*w,ch*h)};
+const tdraw=(x,w,h,m,b)=>{const[l,g,,q,soft,cx,cy,cw,ch]=m;x.clearRect(0,0,w,h);if(soft<.035){x.save();x.translate((l+g)/2*w,(q-.035)*h);x.scale((g-l)*w*.56,h*.085);const s=x.createRadialGradient(0,0,0,0,0,1);s.addColorStop(0,'#00000085');s.addColorStop(.6,'#00000048');s.addColorStop(1,'#0000');x.fillStyle=s;x.fillRect(-1,-1,2,2);x.restore()}tground(x,w,h,m,b);x.drawImage(b,cx*w,cy*h,cw*w,ch*h)};
 const tpaint=()=>{const V=TV,S=V?.S;if(!S||!V.cv)return;if(V.rg&&(V.rx!==V.x||V.rm!==V.sp)){V.rx=V.x;V.rm=V.sp;ringd(V.rg,V.x,V.sp)}const c=V.cv,w=Math.round(TW),h=Math.round(TW*TR);if(c.width!==w){c.width=w;c.height=h}const o=tmod(Math.round(V.x));let i=-1;for(let q=0;q<=TN/2&&i<0;q++)i=S.q.has(tmod(o+q))?tmod(o+q):S.q.has(tmod(o-q))?tmod(o-q):-1;const k=i+(S.h||'');if(i<0||!S.b[i]||V.i===k&&V.s===S)return;V.i=k;V.s=S;V.n=i;tdraw(c.getContext('2d'),w,h,S.f[i][2],S.b[i]);if(!V.el.classList.contains('on')){V.el.classList.add('on')}};
 /* 上色：先算眼前這個角度，馬上看得到，其他角度接著補 */
 const tone=async(S,i,n)=>{const b=await tmix(S.f[i],S.h,S.h===S.o).catch(()=>null);if(S.rn!==n||!b){b?.close?.();return 0}const o=S.b[i];S.b[i]=b;S.q.add(i);if(TV?.S===S)tpaint();o?.close?.();return 1};
