@@ -35,6 +35,12 @@ export function official(D, rows) {
   return {G, X, miss: [...miss.values()]};
 }
 
+/* 上次的核對結果裡，核發年份完全不在這一代、卻落在同車系另一代的，拿掉 */
+export function prune(D, G) {
+  let n = 0; for (const [k, g] of Object.entries(G)) { const [b, m, x] = k.split('|'), A = (D.CAT[b] || []).filter(z => z.m === m), z = A.find(z => z.g === x); if (z && (g[0] > z.y2 || g[1] < z.y1) && A.some(q => q !== z && q.y1 <= g[1] && q.y2 >= g[0])) { delete G[k]; n++; continue; }
+    if (z) { const o = y => A.some(q => q !== z && q.y1 <= y && q.y2 >= y); if (g[1] > z.y2 && g[0] <= z.y2 && o(g[1])) { g[1] = z.y2; g[2] = 0; } if (g[0] < z.y1 && g[1] >= z.y1 && o(g[0])) { g[0] = z.y1; g[2] = 0; } } } return n;
+}
+
 /* ── 維基百科 ── */
 const RB = {'中華 CMC': 'CMC', Skoda: 'Škoda', 'Citroën': 'Citroën', Ram: 'Ram', MINI: 'Mini', smart: 'Smart'};
 export function titles(b, x) {
@@ -87,10 +93,10 @@ export async function check(D, J, get, log) {
       // 憑證鏈 Node 不接受時改用系統的 curl，憑證檢查照常
       if (!e.status) try { return execFileSync('curl', ['-sSfL', '-m', '120', '-A', UA, '--', u], {maxBuffer: 6e7, stdio: ['ignore', 'pipe', 'ignore']}); } catch {} throw e; };
     let b = await buf(ENERGY); if (b.readUInt32LE(0) !== 0x04034b50) { const u = /https?:\/\/[^,\s"]+set_id=\d+/.exec(b.toString('utf8'))?.[0]; if (!u) throw new Error('索引檔沒有連結'); b = await buf(E.CAR_ENERGY2 || u); }
-    const rows = energy(unzip(b)); if (rows.length < 500) throw new Error(`只讀到 ${rows.length} 列`); const o = official(D, rows); C.g = o.G; C.x = o.X; C.gy = [Math.min(...rows.map(r => r.y)), Math.max(...rows.map(r => r.y))]; ok++;
+    const rows = energy(unzip(b)); if (rows.length < 500) throw new Error(`只讀到 ${rows.length} 列`); const o = official(D, rows); C.g = o.G; C.x = o.X; C.gy = [Math.min(...rows.map(r => r.y)), Math.max(...rows.map(r => r.y))]; C.gd = new Date(Date.now() + 288e5).toISOString().slice(0, 10); ok++;
     const U = o.miss.filter(m => m.y2 >= Y - 1 && !m.tr); for (const m of U) { const nm = m.n.replace(/\s+/g, ' ').trim(), v = [...m.v.values()].slice(0, 4), seen = new Set();
       N.push({brand: m.b, m: m.m || nm.split(' ').slice(0, 2).join(' ').replace(/\b([A-Z])([A-Z]+)\b/g, (_, a, z) => a + z.toLowerCase()), g: m.y1 + ' 起', y1: m.y1, y2: Math.max(Y, m.y2), v: v.map(r => { const hy = /HYBRID|HEV|E-POWER/i.test(r.n), ph = /PHEV|PLUG/i.test(r.n), n = r.ev ? '純電' : (Math.round(r.cc / 100) / 10).toFixed(1) + (ph ? ' 插電油電' : hy ? ' 油電' : ''); return {n, e: r.ev ? 'gev' : ph ? 'cph' : hy ? 'ghv' : 'gna', tr: r.ev ? 'evg' : /CVT/i.test(r.t) ? (hy ? 'ecvt' : 'cvt') : /^M|手/.test(r.t) ? 'mt' : 'at'}; }).filter(z => !seen.has(z.n + z.tr) && seen.add(z.n + z.tr)), src: '能源署車型核發清單'}); }
-    log(`能源署：${rows.length} 筆核發紀錄（${C.gy.join('–')}），對到 ${Object.keys(C.g).length} 個世代，官方有、目錄沒有的近兩年車款 ${U.length} 個。`); } catch (e) { log('能源署資料讀取失敗：' + e.message); }
+    log(`能源署：${rows.length} 筆核發紀錄（${C.gy.join('–')}），對到 ${Object.keys(C.g).length} 個世代，官方有、目錄沒有的近兩年車款 ${U.length} 個。`); } catch (e) { const n = prune(D, C.g || {}); log(`能源署資料讀取失敗：${e.message}。沿用上次的核對結果${n ? `，並移除 ${n} 筆其實屬於下一代的` : ''}。`); }
   /* 2. 維基百科：尺寸 */
   try { const W = {}, T = new Map(); for (const a of ALL) if (!D.INFO[a.b].cn) for (const t of titles(a.b, a.x)) { if (!T.has(t)) T.set(t, []); T.get(t).push(a); }
     const P = await pages(get, [...T.keys()], false), box = p => p.b ||= infobox(p.w).map(r => ({...r, page: p.t}));
