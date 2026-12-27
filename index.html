@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="26edae97cc" data-d="2026-12-27">
+<meta name="ver" content="a5ed64015c" data-d="2026-12-27">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -422,7 +422,10 @@ document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.closes
 const thumb=c=>!c.ghost&&c.id&&viewOf(c)==='spin'?snap(c,'th')||cv(shape(c),paintOf(c),{cl:'th'}):wiki(c)?wimg(c,330,'th'):cv(shape(c),c.paint||'silver',{cl:'th'});
 /* 顯示方式：spin 直接轉的 3D、photo 實車照片、draw 車色圖、own 自己的照片 */
 /* 轉不了的 3D（倒著放、不是整台車、載不到）就改用照片 */
-const TX=new Set((()=>{try{return JSON.parse(localStorage.getItem('car-t3x')||'[]')}catch{return[]}})()),can3=c=>has3(c)&&!TX.has(tid(c)+'|'+(c.m3?.[0]||''));
+/* 不能轉的模型記 14 天，之後再給一次機會。3D 網站整個連不上時不算模型的錯：先看照片，10 分鐘後再試；手機裡已經存好的照樣能轉 */
+const TX=new Set((()=>{try{for(const k of['car-t3x','car-t3n'])localStorage.removeItem(k);return Object.entries(JSON.parse(localStorage.getItem('car-t3y')||'{}')).filter(x=>Math.abs(Date.now()-x[1])<12096e5).map(x=>x[0])}catch{return[]}})());
+let DN3=(()=>{try{return+localStorage.getItem('car-3dn')||0}catch{return 0}})();const dn3=()=>Math.abs(Date.now()-DN3)<6e5,held=c=>{try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}')[tid(c)];return!!u&&!NO3S.has(u)&&(!c.m3||c.m3[0]===u)}catch{return false}};
+const can3=c=>has3(c)&&!TX.has(tid(c)+'|'+(c.m3?.[0]||''))&&(!dn3()||held(c));
 /* 有 3D 就直接用 3D，沒有才用實車照片；車主自己指定過的照優先 */
 const viewOf=c=>{const w=c.view==='snap'?'spin':c.view,s=can3(c);if(c.ghost)return s?'spin':w!=='draw'&&wiki(c)?'photo':'draw';return w==='photo'&&c.pv&&wiki(c)?'photo':w==='draw'?'draw':c.photo&&w!=='spin'?'own':s?'spin':wiki(c)?'photo':'draw'};
 let drive=false,PALO=false;
@@ -776,7 +779,9 @@ async function turn(el){const key=el.dataset.sp;if(el.dataset.on===key&&TV?.el==
 const tmore=()=>{const V=TV,S=V?.S;if(S&&V.m&&V.el.isConnected&&!['done','bad'].includes(S.st)&&(V.go||!(V.m[4]>60)||V.c.m3)&&!$('vwr').open)tmake(V,S)};
 /* 從現在的角度開始，先粗後細 */
 const torder=s=>{const o=[],h=new Set(),p=i=>{const k=tmod(s+i);if(!h.has(k)){h.add(k);o.push(k)}};[0,20,10,30,5,25,15,35].forEach(p);for(let i=1;i<=TN;i++)p(i*13);return o};
-const tfail=keep=>{const V=TV;if(!V)return;const k=tid(V.c)+'|'+(V.c.m3?.[0]||'');TX.add(k);if(V.m&&navigator.onLine)try{const n=JSON.parse(localStorage.getItem('car-t3n')||'{}');n[k]=(n[k]||0)+1;localStorage.setItem('car-t3n',JSON.stringify(n));if(n[k]>2)localStorage.setItem('car-t3x',JSON.stringify([...new Set([...JSON.parse(localStorage.getItem('car-t3x')||'[]'),k])].slice(-60)))}catch{}TV=null;PK=null;draw();if(V.c.ghost||!wiki(V.c))toast(keep?'這個 3D 不適合轉動，先看照片':'3D 沒有載入，先看照片')};
+/* 3D 網站沒有回應：先問一聲這個模型是不是被刪了，不是的話就是對方故障或網路不穩，不記在模型頭上 */
+const tdown=async(V,S)=>{TS.delete(S.k);let r=null;try{r=await fetch('https://api.sketchfab.com/v3/models/'+V.m[0],{signal:AbortSignal.timeout?.(6000)})}catch{}if(TV!==V)return;if(r&&(r.status===404||r.status===410))return tfail(0,1);DN3=Date.now();try{localStorage.setItem('car-3dn',DN3)}catch{}TV=null;PK=null;draw();toast(navigator.onLine?'3D 網站現在連不上，先看照片，晚點會自動再試':'現在沒有網路，先看照片')};
+const tfail=(keep,gone)=>{const V=TV;if(!V)return;const k=tid(V.c)+'|'+(V.c.m3?.[0]||'');TX.add(k);if(V.m&&navigator.onLine)try{const g=x=>JSON.parse(localStorage.getItem(x)||'{}'),p=(x,o)=>localStorage.setItem(x,JSON.stringify(o)),n=g('car-t3m');n[k]=(n[k]||0)+1;if(n[k]>2||gone){delete n[k];const y=g('car-t3y');y[k]=Date.now();p('car-t3y',Object.fromEntries(Object.entries(y).slice(-60)))}p('car-t3m',n)}catch{}TV=null;PK=null;draw();if(V.c.ghost||!wiki(V.c))toast(keep?'這個 3D 不適合轉動，先看照片':'3D 沒有載入，先看照片')};
 const tcue=()=>{const V=TV;if(!V||tseen()||calm()||V.cued)return;V.cued=1;const s=V.x,t0=performance.now(),f=t=>{if(TV!==V||V.dn)return;const p=(t-t0)/1300;if(p>=1){V.x=s;return tpaint()}V.x=s+Math.sin(p*Math.PI*2)*3.2;tpaint();requestAnimationFrame(f)};requestAnimationFrame(f)};
 /* 手勢：左右滑轉車、上下滑照常捲動頁面、點一下看照片 */
 function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.clientWidth*1.15),put=()=>{const V=TV;if(!V)return;try{const a=angs();a[tid(V.c)]=tmod(Math.round(V.x));localStorage.setItem('car-ang',JSON.stringify(a));localStorage.setItem('car-turned','1')}catch{}el.classList.add('seen');clearTimeout(V.st);V.st=setTimeout(()=>{V.sp=0;if(TV===V)tpaint()},700)};
@@ -789,8 +794,8 @@ function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.client
 const tstop=()=>{const b=TB;TB=null;if(!b)return;clearTimeout(b.t);try{b.a?.stop?.()}catch{}b.box.remove()};
 async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.g.length)keyed(a,b.det.l,b.det.g)}return b}
 const tgoto=(b,g)=>new Promise(r=>{const t=setTimeout(r,400),P=b.P;b.a.setCameraLookAt([P.T[0]+P.d*Math.cos(P.el)*Math.cos(g),P.T[1]+P.d*Math.cos(P.el)*Math.sin(g),P.T[2]+P.d*Math.sin(P.el)],P.T,0,()=>{clearTimeout(t);r()})}),tfirst='正在準備 3D，第一次約 20 秒';
-async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=1;const c=V.c,ok=()=>TV?.S===S&&!$('vwr').open&&!document.hidden,bail=()=>{S.busy=0;tstop()};let b=null;if(!S.n)tsay(tfirst,.3,9);try{b=await tstage(V.m)}catch{}
- if(!ok())return bail();if(!b){S.busy=0;tstop();if(!V.again){V.again=1;return tmake(V,S)}TS.delete(S.k);return tfail()}
+async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=1;const c=V.c,ok=()=>TV?.S===S&&!$('vwr').open&&!document.hidden,bail=()=>{S.busy=0;tstop()};let b=null,x3=null;if(!S.n)tsay(tfirst,.3,9);try{b=await tstage(V.m)}catch(e){x3=e}
+ if(!ok())return bail();if(!b){S.busy=0;tstop();if(x3?.net)return tdown(V,S);if(!V.again){V.again=1;return tmake(V,S)}TS.delete(S.k);return tfail()}
  if(!b.P){tstop();if(!V.again){V.again=1;S.busy=0;return tmake(V,S)}TS.delete(S.k);return tfail(1)}
  const go=g=>tgoto(b,g),snap=(w,h)=>grab(b.a,w,h),key=!!b.det?.g.length;S.o=key?b.det.o||'#8a9094':'';S.h=thex(TV.c,S);S.rn=(S.rn||0)+1;S.q.clear();
  /* 貼圖是陸續載入的，等畫面不再變才開始拍 */
@@ -800,7 +805,7 @@ async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=
  {const big=()=>snap(TW,Math.round(TW*TR)),a=await tpack(await big(),0).catch(()=>null);await go(b.P.z+(Math.round(TV?.x||0)+20.5)*2*Math.PI/TN);for(let n=0;n<24&&ok();n++){await zz(wt);const r=await tpack(await big(),0).catch(()=>null);if(r&&!tsame(r.sg,a?.sg)){last=r.sg;break}wt=Math.min(400,wt*1.3)}}
  for(const i of torder(Math.round(TV?.x||0))){if(S.f[i])continue;if(!ok())return bail();await go(b.P.z+i*2*Math.PI/TN);let r=0;for(let n=0;n<16&&r===0&&ok();n++){await zz(wt);if(n===1)wt=Math.min(400,wt*1.35);const u=await snap(TW,Math.round(TW*TR));try{r=u?await tpack(u,last,async()=>{const s=await snap(200,Math.round(200*TR));return s&&tmini(s)},key):null}catch{r=null}}if(r)last=r.sg;if(!r){if(!ok())return bail();if(++bad>3)break;continue}r.f[2][9]=b.det?.e||0;S.f[i]=r.f;S.n++;await tone(S,i,S.rn);if(!ok())return bail();tsay(tfirst,.3+.7*S.n/TN);await zz(0)}
  S.busy=0;tstop();if(S.f.some(f=>!f)){if(S.n<8){TS.delete(S.k);tfail()}else tsay('');return}
- S.st='done';tsay('');tkeep(S);if(TV?.S===S)tcolor(TV,S);try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}');u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u))}catch{}tcue();await tsave(S)}
+ S.st='done';tsay('');tkeep(S);if(TV?.S===S)tcolor(TV,S);try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}');u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u));localStorage.removeItem('car-t3m')}catch{}tcue();await tsave(S)}
 const tsum=async u=>{const i=await im0(u),k=document.createElement('canvas');k.width=40;k.height=22;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,40,22);return Array.from(x.getImageData(0,0,40,22).data)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(tmore,600)});
 /* 離開有 3D 的畫面：把記憶體還給手機 */
@@ -845,7 +850,7 @@ inst({d}){const s=/SamsungBrowser/.test(navigator.userAgent),i=pho().ios,m=i&&ca
 const feeF=(f,c)=>`<div class="tiles">${Object.entries(DU).filter(([k])=>!(isEV(c)&&DU[k].m)).map(([k,u])=>`<button data-a="fee:${k}" aria-pressed="${f.fee===k}">${ic(u.i)}${u.n}</button>`).join('')}</div><div class="two${DU[f.fee]?.m||f.fee==='etc'||f.id?' one1':''}"><label class="f">日期<input id="fDate" data-f="date" type="date" max="${today()}" value="${esc(f.date)}"></label>${f.id||DU[f.fee]?.m||f.fee==='etc'?'':`<label class="f">${f.fee==='insp'?'下次指定檢驗日':'新的到期日'}<input id="fNext" data-f="next" type="date" value="${esc(f.next||'')}"></label>`}</div>`;
 Object.assign(A,{
 dues(){show({t:'dues'})},due(id){show({t:'due',id})},cal(){show({t:'cal'})},install(){if(BIP){const b=BIP;BIP=null;b.prompt?.();b.userChoice?.then(()=>draw());return}show({t:'inst'})},
-fee(k){const c=car();if(V?.t==='rec'&&F?.kind==='fee'){F.fee=k||F.fee;F.next=nxt(c,F.fee);dirty=true;return re()}newF('fee');F.fee=k||dhot(c)[0]?.id||'insp';F.next=nxt(c,F.fee);show({t:'rec'})},
+fee(k){const c=car();if(V?.t==='rec'&&F?.kind==='fee'){F.fee=k||F.fee;F.next=nxt(c,F.fee);return re()}newF('fee');F.fee=k||dhot(c)[0]?.id||'insp';F.next=nxt(c,F.fee);show({t:'rec'})},
 async dsave(id){const v=$('dDate').value;if(!/^\d{4}-\d\d-\d\d$/.test(v))return er('請選日期。');if(await patch(c=>{c.dl={...c.dl,[id]:v,off:{...c.dl?.off,[id]:undefined}}})){show({t:'dues'});toast('已儲存，快到期時會提醒你')}},
 async doff(id){if(await patch(c=>{const o={...c.dl?.off};o[id]?delete o[id]:o[id]=1;c.dl={...c.dl,off:o}}))show({t:'dues'})},
 cmode(k){try{localStorage.setItem('car-cal',k)}catch{}re()},
@@ -1103,10 +1108,11 @@ function seeDraw(m){const c=wc();if(!c)return;if(m!==W3.mode)v3stop();W3.mode=m;
  else{s.innerHTML=`<div class="stage">${cv(shape(c),paintOf(c),{ref:1,cl:'now'})}</div>`;hang(s)}}
 /* 3D：Sketchfab 官方播放器。裡面的連結打不開新網頁，不會誤觸跳走 */
 const skf=()=>SKP||=new Promise((ok,no)=>{if(window.Sketchfab)return ok(window.Sketchfab);const s=document.createElement('script');s.src=SPN;s.onload=()=>window.Sketchfab?ok(window.Sketchfab):no();s.onerror=()=>{SKP=null;s.remove();no()};document.head.append(s)});
-const sk3=(f,u)=>new Promise(async(ok,no)=>{let S;try{S=await skf()}catch(e){return no(e)}const t=setTimeout(no,45000),bad=()=>{clearTimeout(t);no()};new S('1.12.1',f).init(u,{autostart:1,camera:0,transparent:1,preload:0,dnt:1,scrollwheel:1,double_click:0,ui_infos:0,ui_controls:0,ui_stop:0,ui_inspector:0,ui_hint:0,ui_help:0,ui_settings:0,ui_vr:0,ui_ar:0,ui_annotations:0,ui_fullscreen:0,ui_loading:0,ui_watermark_link:0,error:bad,success(a){a.start();a.addEventListener('viewerready',()=>{clearTimeout(t);ok(a)})}})});
+/* 分兩段等：25 秒內連 3D 網站的回應都沒有，是網站或網路的問題（net）；有回應之後才載不起來，才算這個模型的問題 */
+const sk3=(f,u)=>new Promise(async(ok,no)=>{let S,hi=0;const net=()=>no(Object.assign(new Error('3D 網站沒有回應'),{net:1})),bad=()=>{clearTimeout(t);hi?no(new Error('3D 模型載不起來')):net()};let t=setTimeout(net,25000);try{S=await skf()}catch{clearTimeout(t);return net()}new S('1.12.1',f).init(u,{autostart:1,camera:0,transparent:1,preload:0,dnt:1,scrollwheel:1,double_click:0,ui_infos:0,ui_controls:0,ui_stop:0,ui_inspector:0,ui_hint:0,ui_help:0,ui_settings:0,ui_vr:0,ui_ar:0,ui_annotations:0,ui_fullscreen:0,ui_loading:0,ui_watermark_link:0,error:bad,success(a){hi=1;clearTimeout(t);t=setTimeout(bad,45000);a.start();a.addEventListener('viewerready',()=>{clearTimeout(t);ok(a)})}})});
 async function spin(){const c=wc(),n=W3.n3=(W3.n3||0)+1,[uid,name,au,lic,mb]=W3.E.m,live=()=>W3&&W3.mode==='3d'&&W3.n3===n,say=t=>{if(live()){W3.msg=t;vre()}};W3.ok=0;W3.mat=null;W3.msg='載入 3D 模型'+(mb>45?'，這個比較大，要等一下':'');
  $('vst').innerHTML=`<div class="v3"><iframe title="${esc(c.brand+' '+c.model)} 3D 模型" sandbox="allow-scripts allow-same-origin" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe><div class="v3l"><div class="stage">${cv(shape(c),paintOf(c),{ref:1,cl:'now'})}</div><i class="ld"></i></div></div>`;hang($('vst'));vre();
- const f=$('vst').querySelector('iframe');let a;try{a=await sk3(f,uid)}catch{if(!live())return;const p=W3.E.p?.length;$('vst').innerHTML=`<div class="vbad"><p>3D 模型沒有載入。可能是網路不穩，或模型已經下架。</p><button data-a="vm:3d">再試一次</button><button data-a="m3list">找別的模型</button>${p?'<button class="pri" data-a="vm:photo">改看實車照片</button>':''}</div>`;return say('3D 沒有載入')}
+ const f=$('vst').querySelector('iframe');let a;try{a=await sk3(f,uid)}catch(e){if(!live())return;const p=W3.E.p?.length;$('vst').innerHTML=`<div class="vbad"><p>${e?.net?'3D 模型的網站現在連不上，可能是對方在維修或網路不穩。晚點再試就好。':'3D 模型沒有載入。可能是網路不穩，或模型已經下架。'}</p><button data-a="vm:3d">再試一次</button>${e?.net?'':'<button data-a="m3list">找別的模型</button>'}${p?'<button class="pri" data-a="vm:photo">改看實車照片</button>':''}</div>`;return say('3D 沒有載入')}
  if(!live())return;W3.api=a;await fit3(a,()=>live()&&W3.api===a,f);if(!live())return;const g=await pfind(a,uid,lic,[async()=>{}],()=>live()&&W3.api===a).catch(()=>null);if(!live())return;W3.mat=g?.g.length?g:0;if(W3.mat)wc().paint?tint(a,g.l,g.g,CARS.pal(wc().paint)[1],g.e):tint(a,g.l,g.g,g.o);W3.ok=1;$('vst').querySelector('.v3')?.classList.add('on');say('單指轉動，兩指縮放')}
 /* 起始角度：拿掉作者的背景，轉到前側方，量兩個方向把旋轉中心對準車子，再拉近到剛好佔滿 */
 async function fit3(a,live,f,round){const cb=(n,...x)=>new Promise(r=>{const t=setTimeout(r,1500);try{a[n](...x,(e,v)=>{clearTimeout(t);r(e?undefined:v)})}catch{clearTimeout(t);r()}}),wait=zz,rt=f.clientHeight/Math.max(1,f.clientWidth);
