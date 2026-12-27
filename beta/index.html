@@ -725,9 +725,8 @@ const thex=(c,S)=>S.o?c.paint&&CARS.pal(c.paint)?.[1]||S.o:null;
 const tsig=(d,W,H)=>{const s=[];for(let a=.5;a<22;a++)for(let b=.5;b<40;b++){const n=(Math.floor(a*H/22)*W+Math.floor(b*W/40))*4,v=d[n+3]/255;s.push(d[n]*v,d[n+1]*v,d[n+2]*v,d[n+3])}return s},tdif=(p,q)=>{let d=0,s=1;for(let i=0;i<p.length;i++){d+=Math.abs(p[i]-q[i]);s+=p[i]+q[i]}return d/s},tsame=(p,q)=>!!p&&!!q&&tdif(p,q)<.04;
 /* 一個角度＝去背後的車（JPEG）＋輪廓（PNG）＋車子在畫面上的範圍，用來畫地面陰影 */
 /* 再拍一張小圖當對照，用來確認大圖沒有截壞 */
-const tmini=async u=>{const p=await idat(u);return tsig(p.data,p.width,p.height)};
-const tpack=async(u,last,chk,key,odd)=>{const i=await im0(u),W=i.width,H=i.height,mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k},k=mk(W,H),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
- const sg=tsig(d,W,H);if(tsame(sg,last))return 0;if(last===0)return{sg};
+const tmini=async u=>{const p=await idat(u,200);return tsig(p.data,p.width,p.height)};
+const tpack=async(u,sg,chk,key,odd)=>{const i=await im0(u),W=i.width,H=i.height,mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k},k=mk(W,H),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const D=x.getImageData(0,0,W,H),d=D.data;let l=W,g=0,p=H,q=0,soft=0;
  for(let y=0;y<H;y+=3)for(let z=0;z<W;z+=3){const a=d[(y*W+z)*4+3];if(a>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}else if(a>25)soft++}if(g<=l)return null;if(chk&&(!odd||odd(l/W,g/W,p/H,q/H))){const c=await chk();if(!c||tdif(sg,c)>.2)return 0}
  /* 模型自帶的影子調淡，碰到畫面邊緣時淡出，不留切痕 */
  if(soft*9>W*H*.01){const M=Math.round(W*.15),N=Math.round(H*.12);for(let y=0;y<H;y++){const v=Math.min(1,(H-1-y)/N,y/N);for(let z=0;z<W;z++){const n=(y*W+z)*4+3,a=d[n];if(!a||a>250)continue;const e=Math.min(1,z/M,(W-1-z)/M)*v,q=d[n-3]+d[n-2]+d[n-1]<60?.62:1;if(e<1||q<1)d[n]=a*q*e*e*(3-2*e)}}}
@@ -775,10 +774,11 @@ function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.client
  el.addEventListener('keydown',e=>{const k={ArrowLeft:1,ArrowRight:-1}[e.key];if(!k||TV?.el!==el)return;e.preventDefault();TV.x+=k;tpaint();put()})}
 /* 背景的 3D：放在畫面底下，拍完就關掉 */
 const tstop=()=>{const b=TB;TB=null;if(!b)return;clearTimeout(b.t);try{b.a?.stop?.()}catch{}b.box.remove()};
-async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';/* 畫布的實際像素剛好等於要存的大小，拍的時候就不必縮放 */
- const fit=k=>{box.style.width=Math.round(TW/k)+'px';box.style.height=Math.round(TW*TR/k)+'px'};fit(Math.max(1,devicePixelRatio||1));document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;
- {const wd=async()=>{const u=await grab(a);return u?(await im0(u).catch(()=>0))?.width||0:0},w=await wd();if(!ok())return null;if(w&&w<TW*.93){fit(w/box.clientWidth);for(let n=0;n<8&&ok()&&await wd()<TW*.93;n++)await zz(150)}}
- let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.g.length)keyed(a,b.det.l,b.det.g)}return b}
+async function tstage(m){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';/* 量角度時用小畫布，比較快；要拍的時候再放大到剛好等於要存的大小，兩邊都不必縮放 */
+ const D=Math.max(1,devicePixelRatio||1),size=w=>{box.style.width=Math.round(w)+'px';box.style.height=Math.round(w*TR)+'px'};size(Math.max(200,360/D));document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;
+ let P=await fit3(a,ok,f,1);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.g.length)keyed(a,b.det.l,b.det.g);
+  /* 等畫布真的變大才開始拍；有些手機的 3D 畫布解析度有上限，就照比例再放大一次 */
+  size(TW/D);for(let n=0,up=0;n<16&&ok();n++){await zz(120);const u=await grab(a),w=u?(await im0(u).catch(()=>0))?.width||0:0;if(w>TW*.93)break;if(n>5&&!up&&w>200){up=1;size(Math.min(TW,box.clientWidth*TW/w))}}if(!ok())return null}return b}
 const tgoto=(b,g)=>new Promise(r=>{const t=setTimeout(r,400),P=b.P;b.a.setCameraLookAt([P.T[0]+P.d*Math.cos(P.el)*Math.cos(g),P.T[1]+P.d*Math.cos(P.el)*Math.sin(g),P.T[2]+P.d*Math.sin(P.el)],P.T,0,()=>{clearTimeout(t);r()})}),tfirst='正在準備 3D，第一次約 20 秒';
 async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=1;const c=V.c,ok=()=>TV?.S===S&&!$('vwr').open&&!document.hidden,bail=()=>{S.busy=0;tstop()};let b=null,x3=null;if(!S.n)tsay(tfirst,.3,9);try{b=await tstage(V.m)}catch(e){x3=e}
  if(!ok())return bail();if(!b){S.busy=0;tstop();if(x3?.net||x3?.slow)return tdown(V,S,x3.slow);if(!V.again){V.again=1;return tmake(V,S)}TS.delete(S.k);return tfail()}
@@ -786,12 +786,13 @@ async function tmake(V,S){if(S.busy||S.st==='done'||$('vwr').open)return;S.busy=
  const go=g=>tgoto(b,g),snap=()=>grab(b.a),key=!!b.det?.g.length;S.o=key?b.det.o||'#8a9094':'';S.h=thex(TV.c,S);S.rn=(S.rn||0)+1;S.q.clear();
  /* 貼圖是陸續載入的，等畫面不再變才開始拍 */
  {let o=null;for(let n=0;n<14&&ok();n++){await zz(n?300:200);const u=await snap(),q=u&&await tsum(u);if(q&&o&&q.reduce((t,v,i)=>t+Math.abs(v-o[i]),0)/q.length<.6)break;o=q}}
- let bad=0,last=null,wt=50;
+ let bad=0,last=null;
  /* 車子轉一圈高度差不多。忽高忽低、貼到邊，或還沒有得比的頭兩張，才多拍一張來對 */
  const hs=[],odd=(l,g,p,q)=>{const y=q-p,a=hs.reduce((t,v)=>t+v,0)/(hs.length||1);return hs.length<2||l<.004||g>.99||p<.004||q>.99||Math.abs(y/a-1)>.22||Math.abs((l+g)/2-.5)>.16};
  /* 先轉到背面拍一張當對照，之後每一張都要跟前一張不同才算數 */
- {const a=await tpack(await snap(),0).catch(()=>null);await go(b.P.z+(Math.round(TV?.x||0)+20.5)*2*Math.PI/TN);for(let n=0;n<24&&ok();n++){await zz(wt);const r=await tpack(await snap(),0).catch(()=>null);if(r&&!tsame(r.sg,a?.sg)){last=r.sg;break}wt=Math.min(400,wt*1.3)}}
- for(const i of torder(Math.round(TV?.x||0))){if(S.f[i])continue;if(!ok())return bail();await go(b.P.z+i*2*Math.PI/TN);let r=0;for(let n=0;n<16&&r===0&&ok();n++){await zz(wt);if(n===1)wt=Math.min(400,wt*1.35);const u=await snap();try{r=u?await tpack(u,last,async()=>{const s=await snap();return s&&tmini(s)},key,odd):null}catch{r=null}}if(r){last=r.sg;const m=r.f[2],y=m[3]-m[2];hs.push(y)}if(!r){if(!ok())return bail();if(++bad>3)break;continue}r.f[2][9]=b.det?.e||0;S.f[i]=r.f;S.n++;await tone(S,i,S.rn);if(!ok())return bail();tsay(tfirst,.3+.7*S.n/TN);await zz(0)}
+ const mini=async()=>{const u=await snap();return u?tmini(u).then(s=>[u,s],()=>null):null};
+ {const a=await mini();await go(b.P.z+(Math.round(TV?.x||0)+20.5)*2*Math.PI/TN);for(let n=0;n<40&&ok();n++){await zz(40);const r=await mini();if(r&&!tsame(r[1],a?.[1])){last=r[1];break}}}
+ for(const i of torder(Math.round(TV?.x||0))){if(S.f[i])continue;if(!ok())return bail();await go(b.P.z+i*2*Math.PI/TN);let r=0;for(const t0=performance.now();!r&&ok()&&performance.now()-t0<5000;){await zz(40);const m=await mini();if(!m||tsame(m[1],last))continue;r=await tpack(m[0],m[1],async()=>(await mini())?.[1],key,odd).catch(()=>null)}if(r){last=r.sg;const m=r.f[2],y=m[3]-m[2];hs.push(y)}if(!r){if(!ok())return bail();if(++bad>3)break;continue}r.f[2][9]=b.det?.e||0;S.f[i]=r.f;S.n++;await tone(S,i,S.rn);if(!ok())return bail();tsay(tfirst,.3+.7*S.n/TN);await zz(0)}
  S.busy=0;tstop();if(S.f.some(f=>!f)){if(S.n<8){TS.delete(S.k);tfail()}else tsay('');return}
  S.st='done';tsay('');tkeep(S);if(TV?.S===S)tcolor(TV,S);try{const u=JSON.parse(localStorage.getItem('car-tu')||'{}');u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u));localStorage.removeItem('car-t3m')}catch{}tcue();await tsave(S)}
 const tsum=async u=>{const i=await im0(u),k=document.createElement('canvas');k.width=40;k.height=22;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,40,22);return Array.from(x.getImageData(0,0,40,22).data)};
