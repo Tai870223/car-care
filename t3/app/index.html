@@ -1434,6 +1434,7 @@ const boot=async s=>{let first=true;if(SA)try{history.replaceState(st(),'')}catc
  on('settings',a=>sets=a);on('intel',a=>intel=a);on('cars',a=>cars=a.map(nCar),1);on('records',a=>recs=a.map(nRec),1);if(SA){setTimeout(pgc,8000);setTimeout(bksnap,6000);if(BADF)heal()}
  if(SA){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null),use=j=>{if(!j||!(j.checked>=chk)||j.checked===chk&&j.ran===RAN)return 0;chk=/^\d{4}-\d\d-\d\d$/.test(j.checked)?j.checked:'';RAN=j.ran;apply(j.updates||[]);addAuto(j.auto);if(VF.checked)verify(VF);recall(j.recalls);return 1},vu=j=>{if(!j?.checked||j.checked<VF.checked||j.checked===VF.checked&&VF.src)return 0;verify(j);VF.src=1;return 1},RAW='https://raw.githubusercontent.com/'+REPO+'/main/';
   PULL=()=>Promise.all([get('updates.json'),get('verify.json'),get('look/index.json'),get('cut/index.json'),get('cut/tint.json'),opull(get,RAW)]).then(([u,v,k,q,z])=>{if(k)LK=k;if(q)CUT=q;if(z)TI=z;use(u);vu(v);soft();let d='';try{d=localStorage.getItem('car-rw')||''}catch{}if(!REPO||d===today())return;return Promise.all([get(RAW+'updates.json'),get(RAW+'verify.json')]).then(a=>{if(a[0])try{localStorage.setItem('car-rw',today())}catch{}return a})}).then(a=>{if(a&&use(a[0])+vu(a[1]))soft()});PULL()}else on('catalog',apply)};
+window.__t={tstage,tgoto,tstop,tint,grab,tb:()=>TB};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
