@@ -195,3 +195,6 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onnxconverter_common/float16.py:52: UserWarning: the float32 number 6.189329582184655e-08 will be truncated to 1e-07
   warnings.warn(
 模型 47 MB
+第9輪 損失0.182 驗證(背景,車漆,其他)[0.969 0.886 0.812] 128分
+第10輪 損失0.163 驗證(背景,車漆,其他)[0.97  0.893 0.827] 141分
+第11輪 損失0.154 驗證(背景,車漆,其他)[0.97  0.894 0.827] 156分
