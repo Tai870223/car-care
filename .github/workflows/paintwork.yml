@@ -2,7 +2,7 @@ name: 車漆範圍（一次性）
 on:
   push:
     branches: [workpaint]
-    paths: ['paintwork/**']
+    paths: ['paintwork/train.py']
 permissions:
   contents: write
 concurrency:
@@ -15,8 +15,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: workpaint
-      - run: bash paintwork/probe.sh 2>&1 | tee paintwork/probe.log
-      - run: |
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 訓練
+        run: |
+          set -o pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paintwork; git commit -q -m "結果 [skip ci]"; git pull -q --rebase origin workpaint; git push -q origin HEAD:workpaint
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q segmentation-models-pytorch opencv-python-headless onnx onnxconverter-common "numpy<3"
+          curl -sSL -o /tmp/hitl.zip "https://www.kaggle.com/api/v1/datasets/download/humansintheloop/car-parts-and-car-damages"
+          python paintwork/train.py 2>&1 | tee paintwork/train.log
+      - if: always()
+        run: |
+          git add paintwork; git diff --cached --quiet || git commit -q -m "訓練結果 [skip ci]"; git pull -q --rebase origin workpaint; git push -q origin HEAD:workpaint
