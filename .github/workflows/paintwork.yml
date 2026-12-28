@@ -1,0 +1,22 @@
+name: 車漆範圍（一次性）
+on:
+  push:
+    branches: [workpaint]
+    paths: ['paintwork/**']
+permissions:
+  contents: write
+concurrency:
+  group: paintwork
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: workpaint
+      - run: bash paintwork/probe.sh 2>&1 | tee paintwork/probe.log
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paintwork; git commit -q -m "結果 [skip ci]"; git pull -q --rebase origin workpaint; git push -q origin HEAD:workpaint
