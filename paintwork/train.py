@@ -5,13 +5,15 @@ random.seed(7);np.random.seed(7);torch.manual_seed(7);torch.set_num_threads(os.c
 PAINT={'quarter-panel','trunk','front-door','back-door','rocker-panel','hood','fender','front-bumper','back-bumper','mirror','roof'}
 OTHER={'front-wheel','back-wheel','back-window','front-window','windshield','back-windshield','grille','headlight','tail-light','license-plate'}
 T0=time.time();LIM=float(os.environ.get('HOURS','3.6'))*3600
-os.makedirs('/tmp/p',exist_ok=True);z=zipfile.ZipFile('/tmp/hitl.zip');names=z.namelist();ann=[n for n in names if n.startswith('Car parts dataset/') and n.endswith('.json') and '/ann/' in n];S=set(names);X=[];seen={}
+os.makedirs('/tmp/p',exist_ok=True);z=zipfile.ZipFile('/tmp/hitl.zip');names=z.namelist();ann=[n for n in names if n.endswith('.json') and '/ann/' in n];S=set(names);X=[];seen={}
 for n in ann:
     i=n.replace('/ann/','/img/')[:-5]
     if i not in S:continue
+    a=json.loads(z.read(n))
+    if not any(o['classTitle'].lower().replace(' ','-') in PAINT for o in a['objects']):continue
     im=cv2.imdecode(np.frombuffer(z.read(i),np.uint8),1)
     if im is None:continue
-    a=json.loads(z.read(n));h,w=im.shape[:2];H,W=a['size']['height'],a['size']['width'];k=min(1,900/max(h,w));im=cv2.resize(im,(round(w*k),round(h*k)),interpolation=cv2.INTER_AREA);m=np.zeros(im.shape[:2],np.uint8);sx,sy=im.shape[1]/W,im.shape[0]/H
+    h,w=im.shape[:2];H,W=a['size']['height'],a['size']['width'];k=min(1,900/max(h,w));im=cv2.resize(im,(round(w*k),round(h*k)),interpolation=cv2.INTER_AREA);m=np.zeros(im.shape[:2],np.uint8);sx,sy=im.shape[1]/W,im.shape[0]/H
     for rnd in(0,1):
         for o in a['objects']:
             c=o['classTitle'].lower().replace(' ','-');seen[c]=seen.get(c,0)+1;v=1 if c in PAINT else 2 if c in OTHER else 0
@@ -21,7 +23,7 @@ for n in ann:
                 q=np.zeros_like(m);cv2.fillPoly(q,P,1);m[q>0]=v
     if (m>0).mean()<.04:continue
     X.append((im,m,os.path.basename(i)))
-print('張數',len(X),'類別',seen,flush=True);random.shuffle(X);nv=70;V,T=X[:nv],X[nv:]
+print('張數',len(X),'類別',seen,flush=True);assert len(X)>300;random.shuffle(X);nv=70;V,T=X[:nv],X[nv:]
 S0=448;MEAN=np.array([.406,.456,.485],np.float32);STD=np.array([.225,.224,.229],np.float32)
 def aug(im,m):
     h,w=m.shape;ys,xs=np.where(m>0);x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max();cw,ch=x1-x0+1,y1-y0+1
