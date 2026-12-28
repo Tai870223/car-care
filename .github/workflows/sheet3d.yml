@@ -1,0 +1,25 @@
+name: 3D 候選拼圖（一次性）
+on:
+  push:
+    branches: [sheet3d]
+    paths: ['tmp3d/cand.json']
+permissions:
+  contents: write
+concurrency:
+  group: sheet3d
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+      - run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+          pip install -q pillow
+          rm -rf tmp3d/sheets
+          python scripts/sheet3d.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp3d; git commit -q -m "拼圖"; git pull -q --rebase origin sheet3d; git push -q origin HEAD:sheet3d
