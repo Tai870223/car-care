@@ -8,7 +8,12 @@ def get(u,n=4):
             time.sleep(3*(i+1));er=e
     print('fail',u[:140],er);return None
 def api(**k):
-    k.update(format='json',formatversion='2',action='query');b=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(k));return json.loads(b) if b else {}
+    k.update(format='json',formatversion='2',action='query');
+    for i in range(6):
+        b=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(k));j=json.loads(b) if b else {}
+        if j and 'error' not in j:return j
+        print('retry',(b or b'')[:160]);time.sleep(12*(i+1))
+    return {}
 Q=json.load(open('tmp3d/cand.json'));os.makedirs('tmp3d/sheets',exist_ok=True);F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',15);OUT=[]
 for i,(k,qs) in enumerate(Q):
     seen={};
@@ -19,7 +24,7 @@ for i,(k,qs) in enumerate(Q):
             t=p['title'][5:];z=(p.get('imageinfo') or [{}])[0]
             if not re.search(r'\.jpe?g$',t,re.I) or z.get('width',0)<900 or z['width']<z['height'] or re.search(r'interior|dashboard|engine|rear|wheel|badge|logo|cockpit|police|taxi|heck',t,re.I):continue
             m=z.get('extmetadata',{});seen[t]=[t,z['url'],re.sub('<[^>]+>','',m.get('Artist',{}).get('value','')).strip()[:60],m.get('LicenseShortName',{}).get('value',''),z.get('thumburl'),z['width']]
-        time.sleep(.6)
+        time.sleep(2)
     C=list(seen.values())[:18];OUT.append([k,C]);W=6;R=max(1,(len(C)+W-1)//W);im=Image.new('RGB',(W*300,26+R*225),'#fff');d=ImageDraw.Draw(im);d.rectangle((0,0,W*300,25),fill='#123');d.text((6,2),f'{i} {k} {len(C)}',font=F,fill='#fff')
     for j,c in enumerate(C):
         b=get(c[4]) if c[4] else None;x,y=j%W*300,26+j//W*225
