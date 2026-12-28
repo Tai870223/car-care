@@ -1,0 +1,50 @@
+name: 車漆範圍（第一次，一次性）
+on:
+  push:
+    branches: [mask]
+    paths: ['.github/workflows/mask.yml']
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: mask
+      - run: |
+          pip install -q numpy opencv-python-headless onnxruntime
+          curl -sSL --retry 5 -o /tmp/paint.onnx https://raw.githubusercontent.com/${{ github.repository }}/paint-model/paint.onnx; ls -la /tmp/paint.onnx
+          PAINT_PART=${{ matrix.n }}/10 python scripts/paint.py
+          mkdir -p out && cp -r cut/m out/m && cp cut/tint.json cut/paint-state.json out/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: p${{ matrix.n }}
+          path: out
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: mask
+      - uses: actions/download-artifact@v5
+        with:
+          path: /tmp/a
+      - run: |
+          python3 - <<'P'
+          import json,glob,shutil,os
+          os.makedirs('cut/m',exist_ok=True);T={};S={'v':0,'x':{}}
+          for d in sorted(glob.glob('/tmp/a/*')):
+              T.update(json.load(open(d+'/tint.json')));s=json.load(open(d+'/paint-state.json'));S['v']=s['v'];S['x'].update(s['x'])
+              for f in glob.glob(d+'/m/*.webp'):shutil.copy(f,'cut/m/')
+          json.dump(dict(sorted(T.items())),open('cut/tint.json','w'),separators=(',',':'));json.dump(S,open('cut/paint-state.json','w'),ensure_ascii=False,separators=(',',':'));print(len(T),len(S['x']))
+          P
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cut; git commit -q -m "車漆範圍"; git push -q origin HEAD:mask
