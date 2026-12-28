@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="1c16fcba05" data-d="2026-12-28">
+<meta name="ver" content="5478bc6961" data-d="2026-12-28">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -313,6 +313,7 @@ body:has(.nogo) nav{display:none}
 .hw{opacity:0}img.cut{transition:opacity .25s}@media(prefers-reduced-motion:reduce){img.cut{transition:none}}
 .look>img.cut{display:block;width:100%;max-width:430px;height:auto;margin:auto}
 .tt>img.tf{width:92%;height:100%;object-fit:contain;object-position:50% 74%}
+.nw{font-style:normal;white-space:nowrap}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--h0);z-index:6}
 </style>
 </head>
@@ -511,7 +512,7 @@ const nag=c=>{const n=rop(c).length;let o=n?band('mine:rc','al',`${n} 件官方�
 const pan=(h,cl='')=>h?`<div class="pan ${cl}">${h}</div>`:'';
 const yearKm=(c,u)=>Math.max(0,Math.round(u.now-odAt(u,day(today().slice(0,4)+'-01-01'))));
 /* 舊資料把同引擎的車型寫在一起，請車主點一下是哪一款 */
-const vaskb=c=>{if(!c.vo)return'';const L=vopt(c);return`<div class="vask"><b>你的 ${esc(c.model)} 是哪一款？</b><small>以前同引擎的寫在一起，現在每一款分開了。點一下就好</small><div class="chips">${L.slice(0,12).map((v,i)=>`<button data-a="vpk:${i}">${esc(L.some(w=>w!==v&&w.n===v.n)?v.n+'（'+v.y1+'–'+v.y2+'）':v.n)}</button>`).join('')}<button data-a="editcar:${esc(c.id)}">都不是</button></div></div>`};
+const vaskb=c=>{if(!c.vo)return'';const L=vopt(c);return`<div class="vask"><b>你的 ${esc(c.model)} 是哪一款？</b><small>現在每一款都分開了，點一下你的車</small><div class="chips">${L.slice(0,12).map((v,i)=>`<button data-a="vpk:${i}">${esc(L.some(w=>w!==v&&w.n===v.n)?v.n+'（'+v.y1+'–'+v.y2+'）':v.n)}</button>`).join('')}<button data-a="editcar:${esc(c.id)}">都不是</button></div></div>`};
 function home(c){const A0=calc(c),u=usage(c),y=today().slice(0,4),R=rof(c),l=label(c),FU=R.filter(r=>r.kind==='fuel'&&r.lit).sort((a,b)=>a.odo-b.odo),{lit,km}=eff(FU),big=issues(c).filter(i=>i.sev===3).length;
  const yr=A0.filter(x=>!CHK.includes(x.id)&&(x.s<2||(x.s===3&&x.eta&&x.eta<=day(today())+365))).map(x=>price(c,x.id)).filter(Boolean),un=A0.filter(x=>x.s===2),ok=A0.filter(x=>x.s===3),by=k=>A0.filter(x=>x.s===k),O=[...ok,...un],DH=dhot(c),w=by(0).length+DH.filter(x=>!x.s).length,m=by(1).length+DH.filter(x=>x.s).length,LM2=[...DH.map(x=>[x.s,DU[x.id].i]),...[...by(0),...by(1)].map(x=>[x.s,sic(x.id)])].sort((a,b)=>a[0]-b[0]).slice(0,5),OI=D.BASE[(D.ENG[c.eng]||D.ENG.gna).base].oil,oi=A0.find(x=>x.id===(OI?'oil':'tire')),yk=yearKm(c,u),D1=ymd(day(today())-365),C1=R.filter(r=>r.date>D1).reduce((t,r)=>t+(r.cost||0),0),rd=ruler(c,A0,u),EV=isEV(c),B2=vaskb(c)+wnag(c)+stale(u)+nag(c)+others(c)+(c.paint||c.photo?'':band('look','pal','選車色',(paints(c)?'選原廠色，':'')+(can3(c)?'3D 會馬上跟著換':'車圖會跟著換')))+dask(c)+(un.length&&rd?band('base','cal','填上次保養',`還有 ${un.length} 項，點一下大概的時間就好`):'');
  RT=`${u.rate?`<button data-a="rate">每天約 <b>${kd(u.rate)}</b> km${ic('ch')}</button>`:`<button data-a="rate">平均里程還在累積${ic('ch')}</button>`}${yk?`<span>今年 <b>${nf(yk)}</b> km</span>`:''}`;RS=rd||w||m?rst(c,w,m,ok.length,LM2,un.length):'';MB=`<b>${esc(l.big)}</b><span>${nu(nf(u.now)+' km')}</span>${LM2.slice(0,3).map(([s,i])=>`<i class="lmp s${s}">${ic(i)}</i>`).join('')}`;
@@ -553,7 +554,7 @@ const yrs=x=>x.y1===x.y2?String(x.y1):`${x.y1}–${x.y2>=NOW?'現在':x.y2}`;
 let RI=null;const rcov=(b,x)=>((RI||=RC.reduce((o,r)=>{for(const m of r.m)(o[r.brand+'|'+m]||=[]).push(r);return o},{}))[b+'|'+x.m]||[]).filter(r=>(!r.y1||r.y1<=x.y2&&x.y1<=r.y2));
 const vf=(b,x)=>{const k=vk(b,x.m,x.g),g=VF.g[k],w=VF.w[k],e=VF.e?.[k],r=rcov(b,x).length;return{g,e,w,r,n:!!g+!!e+!!w+!!r}},VS=['待核實','單一來源','已交叉核實'];
 /* full：1 搜尋結果（品牌＋車系）、2 只有一個世代（車系）、不填就是世代 */
-const grow=(b,x,full)=>{const g={brand:b,model:x.m,gen:x.g},n=Math.max(0,...x.v.map(v=>issues({...g,eng:v.e,tr:v.tr,variant:v.n}).filter(i=>i.sev===3).length)),q=VF.checked&&vf(b,x).n>1,t=full===1?b+' '+x.m:full?x.m:g0(x.g)||x.m;return`<button class="row" data-a="${esc((V?.t==='car'?'kg:':'open:')+kOf(b,x))}">${thumb(g)}<span><b>${esc(t)}${q?`<i class="vok">${ic('ck')}</i>`:''}</b><small>${esc((full&&g0(x.g)?x.g+'　':'')+yrs(x))}</small>${full===1&&!inMk(b)?`<small>${D.INFO[b]?.cn?'大陸':'台灣'}圖鑑</small>`:''}</span>${n?`<span class="tag">${n} 項重大</span>`:''}${ic('ch')}</button>`};
+const grow=(b,x,full)=>{const g={brand:b,model:x.m,gen:x.g},n=Math.max(0,...x.v.map(v=>issues({...g,eng:v.e,tr:v.tr,variant:v.n}).filter(i=>i.sev===3).length)),q=VF.checked&&vf(b,x).n>1,t=full===1?b+' '+x.m:full?x.m:g0(x.g)||x.m;return`<button class="row" data-a="${esc((V?.t==='car'?'kg:':'open:')+kOf(b,x))}">${thumb(g)}<span><b>${esc(t).replace(/\S+[-／]\S+/g,'<i class="nw">$&</i>')}${q?`<i class="vok">${ic('ck')}</i>`:''}</b><small>${esc((full&&g0(x.g)?x.g+'　':'')+yrs(x))}</small>${full===1&&!inMk(b)?`<small>${D.INFO[b]?.cn?'大陸':'台灣'}圖鑑</small>`:''}</span>${n?`<span class="tag">${n} 項重大</span>`:''}${ic('ch')}</button>`};
 const hits=(q,n=30)=>{const r=seek(q);return r.length?pan(r.slice(0,n).map(i=>grow(i.b,i.x,1)).join(''),V?.t==='car'?'flat':'')+(r.length>n?`<p class="mut sm" style="padding:12px 0">還有 ${r.length-n} 筆，多打幾個字或加上年份。</p>`:''):`<div class="none">${ic('sea')}<p>找不到「${esc(q.trim())}」</p><p class="mut sm">試試品牌加車系，或底盤代號，例如 F10、W205。</p></div>`};
 const sbox=(id,v)=>`<label class="sb">${ic('sea')}<input id="${id}" type="search" enterkeyhint="search" autocomplete="off" placeholder="車款、代號或年份" aria-label="搜尋車款，例如 RAV4 2020" value="${esc(v)}"></label>`;
 const BP={},bpic=b=>{if(!Object.keys(CUT).length)return'';if(BP[b]===undefined){BP[b]='';for(const x of[...D.CAT[b]].sort((p,q)=>q.y2-p.y2||q.y1-p.y1)){const e=LK[vk(b,x.m,x.g)],k=e?.[0]&&cutOf(e[0]);if(k){BP[b]=cimg(k,e[0],'',1);break}}}return BP[b]};
