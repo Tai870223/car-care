@@ -1,0 +1,77 @@
++ mkdir -p /tmp/d
++ cd /tmp/d
++ curl -sSL -o hitl.zip -w '%{http_code} %{size_download}\n' https://www.kaggle.com/api/v1/datasets/download/humansintheloop/car-parts-and-car-damages
+200 3103430533
++ curl -sSL -o seg.zip -w '%{http_code} %{size_download}\n' https://www.kaggle.com/api/v1/datasets/download/intelecai/car-segmentation
+200 463003176
++ curl -sS https://www.kaggle.com/api/v1/datasets/view/humansintheloop/car-parts-and-car-damages
++ head -c 1500
+{"subtitleNullable":"The dataset consists of a total of 1812 images, fully annotated with polygons ","creatorNameNullable":"Humans In The Loop","totalBytesNullable":3311753461,"licenseNameNullable":"CC0: Public Domain","descriptionNullable":"Humans in the Loop is proud to share our newest dataset for car part and car damage analysis AI systems for automated claims processing. The dataset consists of a total of 1812 images, fully annotated with polygons either for car parts (998 images) or car damages (814). The total number of polygons in the dataset is 24,851. The images were segmented by the trainees of Beetroot Academy as part of their pilot with Humans in the Loop, targeting internally displaced people across Ukraine.\n\nThis Car part and car damage dataset is dedicated to the public domain by Humans in the Loop under CC0 1.0 license.","ownerNameNullable":"Humans In The Loop","ownerRefNullable":"humansintheloop","titleNullable":"Car Parts and Car Damages","currentVersionNumberNullable":2,"usabilityRatingNullable":0.875,"thumbnailImageUrlNullable":"https://storage.googleapis.com/kaggle-datasets-images/3381789/5884667/c49bccc7f4fa67cd9f6e2fbe2f16c650/dataset-thumbnail.jpg?t=2023-06-09-13-17-14","id":3381789,"ref":"humansintheloop/car-parts-and-car-damages","subtitle":"The dataset consists of a total of 1812 images, fully annotated with polygons ","hasSubtitle":true,"creatorName":"Humans In The Loop","hasCreatorName":true,"creatorUrl":"","hasCreatorUrl":false,"totalBytes":33+ echo
+
++ curl -sS https://www.kaggle.com/api/v1/datasets/view/intelecai/car-segmentation
++ head -c 1500
+{"subtitleNullable":"Semantics segmentation of car parts like windows, wheels, etc","creatorNameNullable":"intelec.ai","totalBytesNullable":469022217,"licenseNameNullable":"Other (specified in description)","descriptionNullable":"### Content\n\nThis is a sample semantic image segmentation dataset. It contains images of cars and their segmentation masks. Most of the images were taken from side of the car. Image and its corresponding mask have the same name. For example, 003.png in the \u0022masks\u0022 folder corresponds to the 003.png file in the \u0022images\u0022 folder. Each pixel in a mask shows the class of the corresponding pixel in the corresponding image. For example, if value of pixel (3, 7) is 1, it means pixel (3,7) in the corresponding image belongs to class 1. We have following 5 classes in this dataset:\n\n* 0 - background\n* 1 - car\n* 2 - wheel\n* 3 - light\n* 4 - windows\n\nHalf of the images were collected from the Internet (especially from unsplash.com) and another half were taken in the streets.\n\n### Acknowledgements\n\nThanks to unsplash.com for making a lot of high quality images available free of charge. Thanks to David Salathé for spending his time to take the rest of the photos and also annotating the whole dataset.\n\nIf you\u0027re inspired like us to build image classification, object detection and image segmentation models, visit our blog [blog.intelec.ai](https://blog.intelec.ai/) for a lot of case studies and demos :)\n\n### License\n\nYou cacurl: Failed writing body
++ echo
+
++ curl -sS https://huggingface.co/api/datasets/moondream/car_part_damage
++ head -c 1500
+{"_id":"696af40f6d2da41dab8ea7ab","id":"moondream/car_part_damage","author":"moondream","sha":"546ad3733efa983d17195e28b0bd645798e27e7c","lastModified":"2026-01-19T23:23:55.000Z","private":false,"gated":false,"disabled":false,"tags":["task_categories:image-segmentation","task_categories:object-detection","language:en","license:unknown","size_categories:n<1K","format:parquet","format:optimized-parquet","modality:image","modality:text","library:datasets","library:dask","library:polars","library:mlcroissant","region:us","car","car-parts","supervised"],"description":"\n\t\n\t\t\n\t\n\t\n\t\tCar Part Damage (Parts)\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tData format\n\t\n\nEach example contains:\n\nimage: RGB image (Hugging Face Image feature; embedded so the viewer works)\nimage_id: original filename\nwidth: image width in pixels\nheight: image height in pixels\nannotations: list of detection objects (COCO-like), each with:\nid: integer object id from the annotation file\ncategory: car part label (string)\nbbox: [x_min, y_min, x_max, y_max] in absolute pixel coordinates (xyxy)\nsegmentation: list of… See the full description on the dataset page: https://huggingface.co/datasets/moondream/car_part_damage.","downloads":144,"likes":1,"cardData":{"license":"unknown","language":["en"],"pretty_name":"Car Part Damage (Parts)","size_categories":["1K<n<10K"],"task_categories":["image-segmentation","object-detection"],"tags":["car","car-parts","supervised"]},"siblings":[{"rfilename":".gitattribute+ echo
+
++ file hitl.zip seg.zip
+hitl.zip: Zip archive data, at least v4.5 to extract, compression method=deflate
+seg.zip:  Zip archive data, at least v4.5 to extract, compression method=deflate
++ unzip -l hitl.zip
++ head -30
+Archive:  hitl.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    58089  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 100.png.json
+    54814  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 101.png.json
+    56934  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 102.jpg.json
+    63859  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 103.png.json
+   102224  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1031.jpg.json
+    82734  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1032.png.json
+    48318  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1033.png.json
+    50659  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1034.png.json
+    11970  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1035.png.json
+    53812  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1036.png.json
+   107513  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1037.png.json
+    75821  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1038.png.json
+    80978  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1039.png.json
+    32210  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 104.png.json
+    80259  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1040.png.json
+    72686  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1041.png.json
+    53580  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1042.png.json
+    59531  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1043.jpg.json
+    37644  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1044.png.json
+    27181  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1045.png.json
+    87240  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1046.png.json
+    85417  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1047.png.json
+    74572  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1048.png.json
+    66290  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1049.png.json
+    60557  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 105.png.json
+    68594  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1050.png.json
+    59020  2023-06-09 13:24   Car damages dataset/File1/ann/Car damages 1051.png.json
++ unzip -l hitl.zip
++ tail -3
+      956  2023-06-09 13:29   Car parts dataset/meta.json
+---------                     -------
+3311753461                     7250 files
++ unzip -l seg.zip
++ head -12
+Archive:  seg.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       35  2020-12-02 09:21   car-segmentation/classes.txt
+   284876  2020-12-02 09:21   car-segmentation/images/003.png
+   508264  2020-12-02 09:21   car-segmentation/images/105618339-super-purple-modern-suv-car-side-view.png
+   419920  2020-12-02 09:21   car-segmentation/images/105618639-modern-pale-blue-suv-car-side-view.png
+    39414  2020-12-02 09:21   car-segmentation/images/156551_preview.png
+   464510  2020-12-02 09:21   car-segmentation/images/178583_Side_Profile_Web.png
+   197442  2020-12-02 09:21   car-segmentation/images/1965-Shelby-Cobra-Roadster-Side-Profile.png
+   424694  2020-12-02 09:21   car-segmentation/images/2008-Morgan-Life-Car-Side-Speed-1024x768.png
+   600498  2020-12-02 09:21   car-segmentation/images/2009-Ford-Kuga-Show-Car-Side-1280x960.png
++ unzip -l seg.zip
++ tail -2
+---------                     -------
+469022217                     424 files
