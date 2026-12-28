@@ -1,65 +1,5 @@
 [
 [
-"Mercedes-Benz|S-Class|W222#a",
-[
-"c201178ab0da45e3a4906b1a29380e19",
-"mercedes_benz_s500_w222",
-"R.oemar",
-"",
-30
-]
-],
-[
-"Mercedes-Benz|S-Class|W222#b",
-[
-"f42d9d13b0404b5b9a2302a4c590a94d",
-"Mersedes-Benz s65 w222",
-"Black Snow",
-"CC Attribution",
-29
-]
-],
-[
-"BMW|7 系列|E38",
-[
-"5bb0bca3d68a4051814233998b852cda",
-"e38 Bmw 750",
-"2gad",
-"Editorial",
-57
-]
-],
-[
-"BMW|5 系列|G60",
-[
-"207fd872d28b4cafa7fefe061ae98e26",
-"2023 BMW I5 M60",
-"Nazh Design ✔",
-"CC Attribution",
-43
-]
-],
-[
-"Lincoln|Navigator|U554",
-[
-"8f72b01824884c67bc9cfdf2d4dfe82b",
-"Lincoln Navigator 2023",
-"mvp.blend",
-"CC Attribution-ShareAlike",
-14
-]
-],
-[
-"BMW|5 系列|F10",
-[
-"38efd63f3081450a8737e5c2dd9838fd",
-"2012 BMW M5 (F10)",
-"OUTPISTON",
-"CC Attribution-NonCommercial-ShareAlike",
-9
-]
-],
-[
 "Toyota|RAV4|XA30",
 [
 "c6ff2b6df54945e5951d890eee6bba8b",
@@ -78,6 +18,2215 @@
 "",
 0
 ]
+],
+[
+"Toyota|Prius|XW30",
+[
+"04eaf6b288cc466785365b7d985e3b29",
+"Toyota Prius 2012",
+"Doz3",
+"CC Attribution",
+4
+]
+],
+[
+"Toyota|Prius c|NHP10",
+[
+"4833ca15b8e14f3e94853fe38c28b3dd",
+"2012 Toyota Prius c",
+"CharlieAsunci",
+"CC Attribution-NonCommercial",
+2
+]
+],
+[
+"Toyota|C-HR|AX10",
+[
+"bc9bf0f48e174e918a5187dd1de019f8",
+"Toyota C-HR 2020",
+"ItsDiyor",
+"CC Attribution",
+20
+]
+],
+[
+"Toyota|Hiace|H300",
+[
+"47a991e316cb40ea922a0ba7fc62d6e6",
+"Toyota Hiace 2020",
+"Abdelrahman Elbaqsawi 🇵🇸🇪🇬",
+"CC Attribution",
+32
+]
+],
+[
+"Toyota|86|ZN6",
+[
+"91ad48e67740423a8cf37ead8e96fa4c",
+"Toyota 86 2020",
+"ItsDiyor",
+"CC Attribution",
+22
+]
+],
+[
+"Toyota|Camry|XV20",
+[
+"f0dc4610ad3d49d69a24e3404995ab44",
+"1997-1999 Toyota Camry",
+"Rush_Freak",
+"",
+0
+]
+],
+[
+"Toyota|RAV4|XA10",
+[
+"dd7f45385db34a24b76329d67b54981d",
+"1997 Toyota RAV4",
+"ActsOfDoge",
+"Free Standard",
+6
+]
+],
+[
+"Toyota|Crown|S220",
+[
+"30f67554ee5849e9a1bfc88cc0c5ad8b",
+"Toyota_Crown_(Mk15)_(S220)_RS_Advance_2018",
+"nawazaaban47",
+"",
+0
+]
+],
+[
+"Toyota|Celica|T230",
+[
+"9cb69481170c498b8c97d40e6d54ce13",
+"2002 Toyota Celica",
+"iammoney45",
+"CC Attribution",
+2
+]
+],
+[
+"Toyota|Hiace|H200",
+[
+"623313b668ef4084834f95d6e56947dc",
+"Toyota Hiace 2018",
+"Abdelrahman Elbaqsawi 🇵🇸🇪🇬",
+"CC Attribution",
+18
+]
+],
+[
+"Lexus|IS|XE20",
+[
+"be1c96a927f345e59d41577f4fa16978",
+"Lexus IS (XE20)",
+"Mona x Supercars",
+"CC Attribution",
+1
+]
+],
+[
+"Lexus|IS|XE30",
+[
+"613db0ae1d4c437a866d0688c5667d14",
+"2014 Lexus IS F-Sport (XE30)",
+"DisneyCars",
+"CC Attribution",
+9
+]
+],
+[
+"Lexus|IS|XE10",
+[
+"3beb91b637f14b55895507c6d43f56ac",
+"2005 Lexus IS (XE10)",
+"DisneyCars",
+"CC Attribution",
+6
+]
+],
+[
+"Ford|Focus|Mk4",
+[
+"093cb81facd54e63be24d9042611ae36",
+"Ford Focus (2023)",
+"Teegrane",
+"CC Attribution-ShareAlike",
+7
+]
+],
+[
+"Ford|Mustang|S550",
+[
+"0382a22e782c4a9e8c0dc0f0dc587103",
+"2015 Ford Mustang GT (S550)",
+"Mona x Supercars",
+"CC Attribution",
+9
+]
+],
+[
+"BMW|5 系列|E60",
+[
+"fb051ba83016478f9c107eb68789fd73",
+"2007 - 2010 BMW 5series E60",
+"BloxBloger",
+"CC Attribution-NonCommercial",
+43
+]
+],
+[
+"BMW|6 系列|E63",
+[
+"9ec268226ba74c67b5f2b658d7ab9d01",
+"2007 BMW 650i (E63)",
+"DisneyCars",
+"CC Attribution",
+39
+]
+],
+[
+"BMW|3 系列 Touring|G21",
+[
+"5e6eb89263ac4c81bbd32e88a6bf926f",
+"BMW 3 series Touring g21 2020",
+"SQUIR3D",
+"Editorial",
+52
+]
+],
+[
+"BMW|3 系列|E36",
+[
+"eaf5645990e346c482747bf6c4cb501a",
+"BMW E36 328i sedan",
+"MaverickSU",
+"",
+0
+]
+],
+[
+"BMW|1 系列 Coupe|E82",
+[
+"a805501f3ea6485d85434a68b4dbc12e",
+"2009 BMW 135i Coupe",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+8
+]
+],
+[
+"MINI|Cooper|R56",
+[
+"1b628ba826f04ba79823ef62dccaa0df",
+"2011 Mini John Cooper Works (R56)",
+"DisneyCars",
+"CC Attribution",
+10
+]
+],
+[
+"Mercedes-Benz|A-Class|W176",
+[
+"b197a8c46b9644089c13f5d92028bdee",
+"2013 Mercedes- Benz A- Class(W176)",
+"ndhduong",
+"",
+0
+]
+],
+[
+"Mercedes-Benz|C-Class|W203",
+[
+"6cf3d6203793450ba9e6a572fc164c77",
+"2000 Mercedes C-class W203",
+"Res1n",
+"CC Attribution",
+21
+]
+],
+[
+"Mercedes-Benz|C-Class|W205",
+[
+"bb113a138248431c9bf1a9085d2d3b1d",
+"2015 Mercedes- Benz C- Class W205",
+"ndhduong",
+"",
+0
+]
+],
+[
+"Mercedes-Benz|CLK|W209",
+[
+"96c1c8f27333453db1cde651bc089708",
+"2003 Mercedes-Benz CLK 55 AMG",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+10
+]
+],
+[
+"Mercedes-Benz|E-Class|W211",
+[
+"487de3f923784dfa8a8ac013e36b0955",
+"2003 Mercedes-Benz E55 AMG W211",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+20
+]
+],
+[
+"Mercedes-Benz|S-Class|W223",
+[
+"b6ada0ff62bb43079aa64773902dad32",
+"Mercedes-Benz S-Class long 2021",
+"SQUIR3D",
+"Editorial",
+45
+]
+],
+[
+"Mercedes-Benz|EQB|X243",
+[
+"4a09514c52a44dd5bf3531d1abc3dd5c",
+"Mercedes-Benz EQB (2024)",
+"Teegrane",
+"CC Attribution-ShareAlike",
+6
+]
+],
+[
+"Mercedes-Benz|SLS|C197",
+[
+"fa3fd5eeea674f37bb03283f2c53d563",
+"2010 Mercedes SLS AMG",
+"Dave Love SketchFab",
+"CC Attribution",
+14
+]
+],
+[
+"Audi|A3|8P",
+[
+"070e6a27527a433baae83f55a40df536",
+"Audi A3 3.2 DSG Quattro (Type 8P)",
+"Mona x Supercars",
+"CC Attribution",
+2
+]
+],
+[
+"Audi|TT|8S",
+[
+"9e73c96ee379447f8ff4e0123a30ae15",
+"2020 Audi TT RS Coupe (Type 8S)",
+"DisneyCars",
+"CC Attribution",
+5
+]
+],
+[
+"Audi|A8|D2",
+[
+"72dc36675c51403da28444ec76ee8a11",
+"Audi A8 D2",
+"シRuletăシ",
+"CC Attribution",
+12
+]
+],
+[
+"Volkswagen|Beetle|A5",
+[
+"eecc31a0c91149869b5c248bbae476f5",
+"VW Beetle Turbo R 2015",
+"FreddieSign",
+"Editorial",
+25
+]
+],
+[
+"Volkswagen|Passat|B9",
+[
+"92115be13e984f42926e67057e969fd7",
+"2025 Volkswagen Passat Pro 380TSI 2.0T",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+21
+]
+],
+[
+"Volkswagen|Tiguan|Mk1",
+[
+"3b0623fcf19c477fb65d240043104ab8",
+"VW Tiguan 2015",
+"FreddieSign",
+"Editorial",
+19
+]
+],
+[
+"Volkswagen|Tiguan|Mk2",
+[
+"20a0e5de0477442caaeac8d4f8951101",
+"2022 Volkswagen Tiguan L 430 PHEV",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+37
+]
+],
+[
+"Porsche|911|991",
+[
+"97785983d3a949cf87e9ee6bf49f4032",
+"Porsche 911 Carrera S (991)",
+"Mona x Supercars",
+"CC Attribution",
+5
+]
+],
+[
+"Land Rover|Range Rover|L405",
+[
+"69710b943776432b9f7b9f75842c15ff",
+"Range Rover (L405)",
+"Sloftm_Carz",
+"CC Attribution",
+106
+]
+],
+[
+"Rolls-Royce|Ghost|第二代",
+[
+"f417013fd6ff422a83dea9650d1f840b",
+"Rolls Royce Ghost 2021",
+"SQUIR3D",
+"Editorial",
+45
+]
+],
+[
+"Chevrolet|Corvette|C5",
+[
+"283f9ddde44f4caeacb544d4057dcd3d",
+"Chevrolet Corvette C5 (Blue)",
+"Randomness",
+"CC Attribution",
+4
+]
+],
+[
+"捷途|旅行者|T2",
+[
+"75eb2bdf00a14fe3b6a0900ca62829ae",
+"Jetour T2",
+"UZBEK 3D",
+"CC Attribution",
+10
+]
+],
+[
+"捷途|自由者|T1",
+[
+"55746452b0be4fe1bd31cbc6ef1c5fbb",
+"Jetour T1",
+"teenlin3",
+"CC Attribution",
+95
+]
+],
+[
+"一汽大眾|邁騰|B8／B9",
+[
+"98c3a29331834026838439c38e5a97e4",
+"Volkswagen Passat B8",
+"シRuletăシ",
+"CC Attribution",
+17
+]
+],
+[
+"上汽大眾|帕薩特|MQB",
+[
+"f60b7b26af2f44358dbeff033d244e8b",
+"2021 Volkswagen Passat 330 TSI",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+10
+]
+],
+[
+"上汽大眾|朗逸|三代",
+[
+"acd2058267e546b1aee0454f647c4be1",
+"2021 Volkswagen Lavida 280 TSI",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+15
+]
+],
+[
+"上汽大眾|凌渡|一代",
+[
+"0fe667aa57bc4bfc845d35069a35add9",
+"2019 Volkswagen Lamando 280 TSI",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+12
+]
+],
+[
+"上汽大眾|凌渡 L|二代",
+[
+"a836f69f2e4146abb0634f5360d19469",
+"2022 Volkswagen Lamando L 280 TSI",
+"Ddiaz Design",
+"CC Attribution",
+46
+]
+],
+[
+"上汽大眾|途岳|THARU",
+[
+"cd3b7c6d81924c41ac5a6f899a2426dd",
+"2021 Volkswagen Tharu 280 TSI",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+14
+]
+],
+[
+"北京奔馳|A 級長軸|V177／Z177",
+[
+"705ac0ad6b734e2cb9a71af422397209",
+"2024  Mercedes-Benz A 200 L",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+21
+]
+],
+[
+"廣汽豐田|雷凌|E170／E210",
+[
+"11fa3ac64ef64cc0a6208e54d792f2d3",
+"Toyota Corolla Altis 2018",
+"shaderbytes",
+"CC Attribution-NonCommercial",
+15
+]
+],
+[
+"東風雪鐵龍|凱旋|2006 起",
+[
+"c659f20cd77f48909cf5c38218840f35",
+"2008 Citroën C4 Sedan LX Plus",
+"tonielpro520",
+"CC Attribution",
+45
+]
+],
+[
+"Toyota|4Runner|N280",
+[
+"ba1216e61c974d0195143edaaab274fd",
+"2015 Toyota 4Runner",
+"David_Holiday",
+"CC Attribution",
+15
+]
+],
+[
+"Lexus|LBX|AY10",
+[
+"4445eeebd4544814af4e8fea7b7d9737",
+"2024 Lexus LBX",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+59
+]
+],
+[
+"Lexus|LX|J200",
+[
+"cf724958597b44859f3601b86e41f1c9",
+"Lexus Lx 570 2014 SPORT",
+"glamrockfreddy77",
+"",
+0
+]
+],
+[
+"Lexus|ES|XZ20",
+[
+"245a0a6f86dc46faba3b1f43830adaa6",
+"Lexus Es 2026",
+"seiflexgelttren1",
+"",
+0
+]
+],
+[
+"Lexus|GX|J150",
+[
+"9e49961d33fc41f6b4356430c7f1ff41",
+"Lexus GX 460 2020",
+"SQUIR3D",
+"Editorial",
+36
+]
+],
+[
+"Lexus|TX|AU10",
+[
+"b418be37c20e4793983a0aa8c2b0f32c",
+"Lexus Tx 500h 2024",
+"antitede1978",
+"",
+0
+]
+],
+[
+"Honda|Odyssey|RC",
+[
+"b6bc1f1279574e698c3465d6af7a4ce4",
+"Honda Odyssey (2021) Low Detail Asian Market",
+"geyges",
+"Free Standard",
+3
+]
+],
+[
+"Honda|CR-Z|ZF",
+[
+"f0c58b5b2dcc4c9dad39fe8ebe65a02c",
+"2011 Honda CR-Z",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Honda|Accord|CG／CF",
+[
+"a21e8e23269749cda72de46b0c87daa7",
+"1998 Honda Accord EX",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+51
+]
+],
+[
+"Honda|Pilot|YG1",
+[
+"77bf329cb9a8456896a76e2afd6b95aa",
+"Re 2023 Honda Pilot Black",
+"brianpak052",
+"",
+0
+]
+],
+[
+"Nissan|Tiida|C11",
+[
+"121108a79a0449c9b668acbb22fcf72d",
+"2011 Nissan Versa SL Hatchback / Tiida Emotion",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+5
+]
+],
+[
+"Nissan|Juke|F15",
+[
+"c567a62420fe485f8cadcfa8d47c0a78",
+"Nissan Juke 2017",
+"Devsanterr",
+"",
+0
+]
+],
+[
+"Nissan|Pathfinder|R51",
+[
+"ca855da278ed46b4bb60daa1a08a2af4",
+"2005 Nissan Pathfinder",
+"DogeAvalon2006",
+"Free Standard",
+3
+]
+],
+[
+"Nissan|Armada|Y62",
+[
+"182d33753719494299feb732a00ed96d",
+"2017 Nissan Armada",
+"ActsOfDoge",
+"Free Standard",
+2
+]
+],
+[
+"Infiniti|Q50|V37",
+[
+"48dbf574e3d54d15a1ad669998f23c0d",
+"Infiniti Q50 2021",
+"SQUIR3D",
+"Editorial",
+38
+]
+],
+[
+"Infiniti|QX60|L51",
+[
+"1f1482ef1507490194b952ee3123ea28",
+"Infiniti_QX60_2024",
+"vudesign.vn",
+"",
+0
+]
+],
+[
+"Mazda|Mazda5|CW",
+[
+"8c8017ab40ae45eda1f0729c165c3adc",
+"2014 Mazda 5 Premacy",
+"Andrasfi Games",
+"",
+0
+]
+],
+[
+"Mazda|Mazda6|GJ／GL",
+[
+"24fb449e5f4243f49666ccf22d10c834",
+"2015 Mazda 6",
+"Dave Love SketchFab",
+"CC Attribution",
+3
+]
+],
+[
+"Mazda|CX-5|KF",
+[
+"ea176c6ebe814be3b06641bf038f8642",
+"Mazda CX-5 2020",
+"ItsDiyor",
+"CC Attribution",
+19
+]
+],
+[
+"Mazda|CX-60|KH",
+[
+"c88e12b359bf48819d451d7475ce2b70",
+"2025 Mazda CX-60",
+"tonielpro520",
+"",
+0
+]
+],
+[
+"Mazda|MX-5|NC",
+[
+"96056443d55c4afaa90099e9e1d45d9b",
+"2009 Mazda Miata MX-5 Roadster",
+"Res1n",
+"CC Attribution",
+36
+]
+],
+[
+"Suzuki|Alto|HA25",
+[
+"350e14225266482d9349e3fb1c1c45d5",
+"Suzuki Alto 2011",
+"ixstudios",
+"",
+0
+]
+],
+[
+"Subaru|Impreza|GD",
+[
+"d5fb1b03ae724f7ba9dbbbaf0c16cdf8",
+"2006 Subaru Impreza WRX STi",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+5
+]
+],
+[
+"Subaru|XV|GP",
+[
+"1530199d5a844ec4a1b6d723f8aa5f86",
+"Subaru XV 2014",
+"Davidson",
+"CC Attribution",
+53
+]
+],
+[
+"Subaru|Forester|SG",
+[
+"6af0afe604b94dbc88282f8ff7464961",
+"Subaru Forester SG 03-08",
+"Samidi",
+"",
+0
+]
+],
+[
+"Subaru|WRX|VA",
+[
+"96a423cba0ff4a7f82aee9d885abb9af",
+"2018 Subaru WRX STI",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+13
+]
+],
+[
+"Subaru|Solterra|純電",
+[
+"8f547e6e298c415abb94310bc09bf87b",
+"Subaru Solterra Ev 2026",
+"wapumelok1986",
+"",
+0
+]
+],
+[
+"Subaru|Legacy|BE",
+[
+"730f26cd15b84783ab82bf93548218ed",
+"2002 Subaru Legacy B4",
+"veratech",
+"",
+0
+]
+],
+[
+"Subaru|SVX|CX",
+[
+"26e70da82f2441cdb2b61e0f222db944",
+"1991 Subaru SVX",
+"veratech",
+"Editorial",
+3
+]
+],
+[
+"Isuzu|Trooper|UBS",
+[
+"bb997a8797a74ec88237f2e06448cf37",
+"1998 Isuzu Bighorn/Trooper",
+"ActsOfDoge",
+"Free Standard",
+3
+]
+],
+[
+"Hyundai|Elantra|HD",
+[
+"6f559dc18f11489bba7aabe2d68ba7e1",
+"2010 Hyundai Elantra (2010 Senseon Kentla)",
+"iloverensselaercounty",
+"Free Standard",
+3
+]
+],
+[
+"Hyundai|Elantra|MD／EX",
+[
+"da9653173c984ad3b8b60b01f1abf13b",
+"2014 Hyundai Elantra SE",
+"SanjithArivoli",
+"CC Attribution",
+26
+]
+],
+[
+"Hyundai|ix35|LM",
+[
+"9645a8aa8e5a4c2b8d861f1387aa114e",
+"2009 Hyundai ix35",
+"tonielpro520",
+"CC Attribution",
+9
+]
+],
+[
+"Hyundai|Coupe／Tiburon|GK",
+[
+"b4cff9244ef24f0d99f89349effed81a",
+"Hyundai_Tiburon_V6_Coupe_2003_ModLandNet",
+"zapkolenko07",
+"CC Attribution",
+4
+]
+],
+[
+"Kia|Morning／Picanto|JA",
+[
+"8fa81f7e068f4d3ab625c214360f8e4e",
+"2017 Kia Picanto GT-Line",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+30
+]
+],
+[
+"Kia|Euro Carens／Carens|RP",
+[
+"5bb6560e6cec48a688f4b6fae13ad1c8",
+"2013 Kia Carens/Rondo",
+"ActsOfDoge",
+"Free Standard",
+4
+]
+],
+[
+"Kia|Soul|PS",
+[
+"d0cc79030c61451da09bc6cdc6383450",
+"2016 Kia Soul",
+"ActsOfDoge",
+"Free Standard",
+4
+]
+],
+[
+"Kia|Optima／K5|TF",
+[
+"d8b61b99a62944dd8b1974efb83e3d68",
+"2011 Kia Optima",
+"ActsOfDoge",
+"Free Standard",
+2
+]
+],
+[
+"Kia|Stonic|YB",
+[
+"43ac15c68e934eaf8785d74816000bdc",
+"2019 Kia Stonic GT Line",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+42
+]
+],
+[
+"Kia|EV9|MV",
+[
+"1e3c87edd3224342bc4eac5bf15a2d90",
+"2024 Kia EV9 GT-Line",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+52
+]
+],
+[
+"Kia|Ceed Sportswagon|CD",
+[
+"c3bf8357b4b349349f3414dca2dc70fb",
+"2022 Kia Ceed Sportswagon GT-PlusLine",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+51
+]
+],
+[
+"Ford|Focus|Mk2",
+[
+"a6fd998a789c473da6c5736ad62bae8f",
+"2006 Ford Focus ST",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+2
+]
+],
+[
+"Ford|Explorer|U502",
+[
+"35e58213b5a84fd68c257e89943cef46",
+"2011 Ford Explorer",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Ford|Explorer|U625",
+[
+"ba986f9f9c44426ca7d5e91831b2c98d",
+"2020 Ford Explorer XLT",
+"blarg",
+"CC Attribution",
+535
+]
+],
+[
+"Ford|F-150|第十二代",
+[
+"04bf160284ff4eb89f937954d6a859fd",
+"2009 Ford F-150 XLT",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Ford|F-150|第十三代",
+[
+"a684f94fa7c747dba8f79e8569054578",
+"2015 Ford F-150 Lariat Super Cab",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+5
+]
+],
+[
+"Jeep|Grand Cherokee|WK2",
+[
+"73060e09d107476d809496e0b3216039",
+"2012 Jeep Grand Cherokee SRT8",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+2
+]
+],
+[
+"Jeep|Grand Cherokee|WJ",
+[
+"67f0561744d94571aa983fc1481e2a5f",
+"1999 Jeep Grand Cherokee",
+"ActsOfDoge",
+"Free Standard",
+5
+]
+],
+[
+"Jeep|Compass|M6",
+[
+"d8ae6c2b02174aba89a33a0a289054f1",
+"Jeep Compass 2018 Limited",
+"luizantonix",
+"",
+0
+]
+],
+[
+"BMW|i5|G60",
+[
+"207fd872d28b4cafa7fefe061ae98e26",
+"2023 BMW I5 M60",
+"Nazh Design ✔",
+"CC Attribution",
+43
+]
+],
+[
+"MINI|Countryman|R60",
+[
+"ef1dd8c383cb4a98a626236b4fe3aa15",
+"Mini Cooper Countryman 2016",
+"paninisandwich",
+"",
+0
+]
+],
+[
+"Mercedes-Benz|GLK|X204",
+[
+"0c71c7a0ff7a44ca970fa2933ed1b257",
+"Mercedes Benz GLK 350 4 MATIC 2010",
+"ItsDiyor",
+"CC Attribution",
+70
+]
+],
+[
+"Mercedes-Benz|G-Class|W465",
+[
+"f583b5bfc17346c08573dc4f1edebefe",
+"2025 Mercedes-Benz G-Class AMG G 63",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+6
+]
+],
+[
+"Mercedes-Benz|SLK／SLC|R172",
+[
+"03096be29f4d4e5ca3b7291207c002c8",
+"Mercedes-Benz SLK 55 AMG (2012)",
+"geyges",
+"Free Standard",
+44
+]
+],
+[
+"Mercedes-Benz|V-Class／Vito|W447",
+[
+"61583f5c172f4e25a963e52e1e67c11a",
+"Mercedes Benz V Class",
+"Mona x Supercars",
+"CC Attribution",
+12
+]
+],
+[
+"Mercedes-Benz|EQA|H243",
+[
+"830c1a12327b4218a3463e47dad40b5c",
+"Mercedes Benz Eqa 2024",
+"aresigchan1982",
+"",
+0
+]
+],
+[
+"Mercedes-Benz|S-Class Coupe|C217",
+[
+"3a6de17e394c489391608279354d2bee",
+"2018 Mercedes-Benz S63 AMG Coupe",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+15
+]
+],
+[
+"Mercedes-Benz|Maybach GLS|X167",
+[
+"34c4687ba8204efaa7551afea9f5689f",
+"Mersedes- Benz Maybach GLS 600",
+"Black Snow",
+"CC Attribution",
+33
+]
+],
+[
+"Mercedes-Benz|CLA45|C117",
+[
+"7ad1ab2cf2554475b2dd5bb09dac30df",
+"2013 Mercedes-Benz CLA45 AMG",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+20
+]
+],
+[
+"Mercedes-Benz|A45|W177",
+[
+"7dcef373c52c44ffb0bfbd85a1da1ed2",
+"2023 Mercedes-Benz A45 S AMG 4Matic",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+27
+]
+],
+[
+"Mercedes-Benz|Sprinter|W906",
+[
+"f69de1315bb049c8946d57f6006acd73",
+"Mercedes Benz Sprinter 2006",
+"Max",
+"CC Attribution",
+44
+]
+],
+[
+"Mercedes-Benz|X-Class|W470",
+[
+"fcab0d449f0e4b8f87b9a6b3ee02ae03",
+"2018 Mercedes-Benz X-Class 470 250d",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Audi|A3|8Y",
+[
+"795982ce947f4d5da5567ed99bd35f10",
+"Audi A3 2025",
+"ankitcomxrr",
+"CC Attribution",
+106
+]
+],
+[
+"Audi|A7|4K",
+[
+"8a045bc6d5744992828026d7ff78c735",
+"Audi A7 Sportback 2018 55 TFSI",
+"Chrisaelus",
+"CC Attribution",
+62
+]
+],
+[
+"Audi|A4 Avant／Allroad|B9",
+[
+"143ebd7e50e24bd9ba1614dde9580c14",
+"Audi A4 Avant 2015",
+"Dihlofosss",
+"",
+0
+]
+],
+[
+"Audi|Q3 Sportback|F3",
+[
+"f1777bc94471440986ede6e17ffcf132",
+"Audi Q3 Sportback 2020",
+"inamitsei1978",
+"",
+0
+]
+],
+[
+"Audi|S3|8P",
+[
+"6cfe7fdcb8ea43699ee11049057706ea",
+"2007 Audi S3",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Audi|RS4|B8",
+[
+"09c0c62808364c1e9381b2363dc76916",
+"2013 Audi RS4 Avant",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+4
+]
+],
+[
+"Audi|RS7|4G",
+[
+"bd170cdef52242169efc05fb95d18f57",
+"Audi RS7 Sportback Performance 2016",
+"VR模型",
+"Editorial",
+33
+]
+],
+[
+"Audi|RS Q8|4M",
+[
+"d0281820861f49f9a6ef3acca951a2cd",
+"2020 Audi Q8 RS",
+"tonielpro520",
+"CC Attribution",
+65
+]
+],
+[
+"Volkswagen|Jetta|Mk6",
+[
+"163ab5b877ed44e38a4e657ce534438b",
+"Volkswagen Jetta 2012",
+"Gov3dstudio",
+"Standard",
+35
+]
+],
+[
+"Volkswagen|Touran|Mk1",
+[
+"58571bd9be764e9a928e6ae0225a2fea",
+"Volkswagen Touran Mk1 Facelift 2005",
+"シRuletăシ",
+"CC Attribution",
+14
+]
+],
+[
+"Volkswagen|Touareg|CR",
+[
+"1ccbaa723f4a4b449137be09bebbb76e",
+"2017 Volkswagen Touareg",
+"danyildizhs",
+"CC Attribution",
+2
+]
+],
+[
+"Volkswagen|ID.4|MEB",
+[
+"502c1a0c911b4dfbaae57a7b25ec890f",
+"Volkswagen ID.4 2021",
+"ItsDiyor",
+"CC Attribution",
+21
+]
+],
+[
+"Volkswagen|Multivan|T7",
+[
+"24d70484a10240b79f1ddb33bf6a9b1d",
+"2022 Volkswagen Multivan",
+"BloxBloger",
+"CC Attribution-NonCommercial",
+39
+]
+],
+[
+"Skoda|Fabia|5J",
+[
+"95f93b8ff5454755954921414e620a1b",
+"Skoda Fabia II",
+"Enlil Scan",
+"Editorial",
+2
+]
+],
+[
+"Skoda|Octavia|NX",
+[
+"4ee0fe652bd44bfdb9f79a7af39cc938",
+"Škoda Octavia (2024)",
+"geyges",
+"Free Standard",
+36
+]
+],
+[
+"Skoda|Fabia|6Y",
+[
+"b4e538951829440da7f66b8812b6037d",
+"Škoda Fabia Mk1",
+"シRuletăシ",
+"CC Attribution",
+3
+]
+],
+[
+"Skoda|Octavia|1U",
+[
+"892e152237fa4e8bbeb6afb20169f0c2",
+"2000 Skoda Octavia",
+"tonielpro520",
+"CC Attribution",
+5
+]
+],
+[
+"Skoda|Octavia Combi|5E",
+[
+"2dbd7963c22240bebf7cb12e77da7f30",
+"2017 Skoda Octavia Combi",
+"BloxBloger",
+"CC Attribution-NonCommercial",
+36
+]
+],
+[
+"Skoda|Superb|3U",
+[
+"caaff10660544b6aa1e2995d2f790598",
+"2001 Škoda Superb (B5, LP)",
+"KrStolorz (Krzysztof Stolorz)",
+"",
+0
+]
+],
+[
+"Volvo|S80|P3",
+[
+"6570695e18e848718aba6f02e71f1230",
+"Volvo_S80_2011.3ds",
+"spazione",
+"",
+0
+]
+],
+[
+"Volvo|XC90|第二代",
+[
+"bb93f70b25bf4e77b5d91c447f88dcd7",
+"Volvo XC90 2019",
+"sagittariusjr",
+"",
+0
+]
+],
+[
+"Porsche|Cayenne|955／957",
+[
+"b52a9d6e47ed440a93986a5b955b6d64",
+"2009 Porsche Cayenne Turbo S",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+4
+]
+],
+[
+"Porsche|Cayenne|958",
+[
+"c781eeb2c0e14f6e94d21feef6b5e7b3",
+"2011 Porsche Cayenne",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+8
+]
+],
+[
+"Porsche|Cayenne|E3",
+[
+"5cde190fd90d4f92ba13d66801dd6722",
+"2019 Porsche Cayenne",
+"danyildizhs",
+"CC Attribution",
+3
+]
+],
+[
+"Porsche|Panamera|976",
+[
+"55a77ada94214b8681297badc4514ebf",
+"Porsche Panamera Turbo 2024",
+"Patricars",
+"",
+26
+]
+],
+[
+"Porsche|Taycan|Y1A",
+[
+"3657f54c69c242f09fae93104bb20120",
+"2020 Porsche Taycan Turbo S",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Porsche|Taycan Cross Turismo|Y1B",
+[
+"92da383760a649cdbf080a54b691a6e6",
+"2022 Porsche Taycan Turbo S Cross Turismo",
+"zizian",
+"Editorial",
+146
+]
+],
+[
+"Peugeot|208|A9",
+[
+"b2ae9e143690430e9483f1190ae8ce6c",
+"Peugeot 208 2017",
+"luizantonix",
+"CC Attribution-NonCommercial-ShareAlike",
+60
+]
+],
+[
+"Peugeot|3008|P64",
+[
+"61d94c5a978044d2a4a1c1a051edb57b",
+"Peugeot E 3008 2024",
+"arveomoabest1978",
+"",
+0
+]
+],
+[
+"Peugeot|107|B0",
+[
+"84b1ce71d14b4bdd9f8d80cd82eec02d",
+"2012 Peugeot 107",
+"Gerda",
+"Free Standard",
+69
+]
+],
+[
+"Opel|Mokka|第二代",
+[
+"260a1afbd3d040c0b58fb4fb770960b4",
+"2021 Opel Mokka (Mk2)",
+"𝑺𝒏𝒐𝒘𝒎𝒂𝒏",
+"CC Attribution",
+36
+]
+],
+[
+"Renault|Kadjar|HA",
+[
+"53c5d59768854b2084814aed7b405699",
+"Renault_Kadjar_2018",
+"franklinogrt",
+"CC Attribution",
+6
+]
+],
+[
+"Land Rover|Discovery Sport|L550",
+[
+"e43b2b42677e497e8d756d8f7e2fa4f2",
+"Land Rover Discovery Sport Landmark 2019",
+"SQUIR3D",
+"Editorial",
+41
+]
+],
+[
+"Land Rover|Range Rover Velar|L560",
+[
+"e49e663c7b3349c1a035f59b530ac565",
+"2018 Land Rover Range Rover Velar",
+"danyildizhs",
+"CC Attribution",
+2
+]
+],
+[
+"Jaguar|F-Pace|X761",
+[
+"8f0a4176d2744bcc9f3edc48449212ef",
+"Jaguar F-Pace SVR 2021",
+"Phazan Product",
+"Editorial",
+3
+]
+],
+[
+"Jaguar|E-Pace|X540",
+[
+"42717663a07649a5a1510dfebf7b53ee",
+"2020 Jaguar E Pace",
+"Valdy",
+"Editorial",
+3
+]
+],
+[
+"Jaguar|I-Pace|X590",
+[
+"b4cfdc0a16614f11a5b3ddc7adfa924b",
+"Jaguar_I-pace_2021",
+"Ahmad.Ebrahimi",
+"Editorial",
+29
+]
+],
+[
+"Fiat|500|312",
+[
+"c2fd07f3ec3e4294aed96fdce666fe3e",
+"Fiat 500 (2016)",
+"Katerina Novakova",
+"CC Attribution-NonCommercial-ShareAlike",
+66
+]
+],
+[
+"Fiat|Panda|169",
+[
+"671bb921243d4b5797ef5c43ec7d2426",
+"Fiat Panda (2004)",
+"Vahe Simonyan",
+"Editorial",
+3
+]
+],
+[
+"Fiat|500L|330",
+[
+"22142721f156425da89a29d4ac145f8c",
+"2017 Fiat 500L (Remastered)",
+"DogeAvalon2006",
+"Free Standard",
+6
+]
+],
+[
+"Ferrari|612 Scaglietti|F137",
+[
+"cad456e361a24f088d3019adcf91ff59",
+"2004 Ferrari 612 Scaglietti",
+"Ddiaz Design",
+"CC Attribution",
+4
+]
+],
+[
+"Rolls-Royce|Cullinan|RR31",
+[
+"24fd47345366488991c72e95c6916a10",
+"Rolls Royce cullinan 2022",
+"Phazan Product",
+"Editorial",
+4
+]
+],
+[
+"Aston Martin|Vanquish|AM610",
+[
+"bf0807add69c4fc1a6b71b3fc3d3d2e4",
+"Aston_martin_vanquish_2025",
+"naraaaa",
+"",
+0
+]
+],
+[
+"Aston Martin|DBS Superleggera|AM7",
+[
+"d31135be9e094caeb7894646d77c635e",
+"2020 Aston Martin DBS Superleggera",
+"Galaxy Car Showroom",
+"CC Attribution",
+11
+]
+],
+[
+"McLaren|720S|P14",
+[
+"738727995dd7489086975659fe852637",
+"2017 McLaren 720S",
+"Ddiaz Design",
+"CC Attribution",
+9
+]
+],
+[
+"Lotus|Elise|111",
+[
+"6cc7380fe5f947b1b7230e99c24e0e74",
+"2004 Lotus Elise S",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+5
+]
+],
+[
+"Lotus|Eletre|132 外匯",
+[
+"49414f97c3b24c42b47eb16ea9260917",
+"Lotus Eletre 2024",
+"youdhistir",
+"",
+0
+]
+],
+[
+"Cupra|Leon|KL",
+[
+"a6d8d15d2ac04a618133627dd1b2aea4",
+"Cupra Leon 2025",
+"stifyphbeper1977",
+"",
+0
+]
+],
+[
+"Cupra|Tavascan|—",
+[
+"d984b390589c43e691ce6459dcc140cd",
+"2025 Cupra Tavascan",
+"BloxBloger",
+"CC Attribution-NonCommercial",
+39
+]
+],
+[
+"Saab|9-3|第二代",
+[
+"a1894b5f284044be80c5b1d340e2cf32",
+"2008 Saab 9-3 Turbo X Aero",
+"tonielpro520",
+"CC Attribution",
+5
+]
+],
+[
+"Morgan|Plus Four／Plus Six|CX",
+[
+"65c2c161ff7845578ecd0f2b3631fd7d",
+"2022 morgan plus six",
+"amogusstrikesback2",
+"CC Attribution",
+4
+]
+],
+[
+"Chevrolet|Aveo|T200",
+[
+"d8bf7cd0bff64bbca62f26ab01f27fc9",
+"2009 Chevrolet Aveo 5 LT",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+4
+]
+],
+[
+"Chevrolet|Cruze|J300",
+[
+"c46b2bb1620b49ac919df3b7c88a8a90",
+"2012 Chevrolet Cruze",
+"Spiicy",
+"",
+0
+]
+],
+[
+"Chevrolet|Trailblazer|KC",
+[
+"0ce84c24b64f4758989b5efa7fa20d94",
+"2003 Chevrolet Trailblazer",
+"DogeAvalon2006",
+"Free Standard",
+3
+]
+],
+[
+"Chevrolet|Express|GMT610",
+[
+"ed2a0b37a01e4e51ba5b82c35d4a9dae",
+"2003 Chevrolet Express GMC Savana 2500 Cargo Van",
+"Ddiaz Design",
+"CC Attribution",
+4
+]
+],
+[
+"Chevrolet|Silverado|K2XX",
+[
+"8Qap9MI7fyRYVC4iPVMdb1hN26n",
+"Chevrolet Silverado 2014.zip",
+"RomHook",
+"",
+0
+]
+],
+[
+"GMC|Yukon|T1UC",
+[
+"06e2008ae33f41309ff0c80d2726205e",
+"GMC Yukon Denali  2022",
+"Phazan Product",
+"Editorial",
+4
+]
+],
+[
+"GMC|Sierra|K2XX",
+[
+"b14de9c32bba41879587919e71596a45",
+"2018 GMC Sierra 1500 Denali",
+"belopot",
+"",
+0
+]
+],
+[
+"GMC|Sierra|T1XX",
+[
+"41d0b29e3d2f4854a9b6349ccf918a1e",
+"2024 GMC Sierra 1500 AT4X",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+34
+]
+],
+[
+"Cadillac|CTS|第一代",
+[
+"b15bc02063e546d697ca3b6aa851e91d",
+"2006 Cadillac CTS",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Cadillac|CTS|第二代",
+[
+"44e3588731a84d749168f248f9208a97",
+"2009 Cadillac CTS-V",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+10
+]
+],
+[
+"Cadillac|CTS|第三代",
+[
+"6fdcb0b902474bebaf428eb616df3e30",
+"2016 Cadillac CTS-V",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+12
+]
+],
+[
+"Cadillac|Escalade|GMT800",
+[
+"1ebd7c3a0cb748fcbe9db6b442eab41d",
+"2003 Cadillac Escalade ESV",
+"DogeAvalon2006",
+"Free Standard",
+9
+]
+],
+[
+"Cadillac|Escalade|GMT900",
+[
+"68ec88df589b47e797f35a15fa4e977c",
+"Cadillac Escalade 2006",
+"David_Holiday",
+"CC Attribution",
+6
+]
+],
+[
+"Cadillac|Escalade|K2XL",
+[
+"57204780d10648c59ceb3021e6f66116",
+"2015 Cadillac Escalade ESV",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+3
+]
+],
+[
+"Cadillac|Escalade|T1XL",
+[
+"54a2bdd83bb048fb8ef5b539c1b82346",
+"2021 Cadillac Escalade Premium",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+22
+]
+],
+[
+"Chrysler|300C|LX",
+[
+"deac34a345cd47299e0741d335abf549",
+"2008 Chrysler 300C SRT-8",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+9
+]
+],
+[
+"Chrysler|300C|LD",
+[
+"f9537472d3314a65adf8a4aa0cd56d02",
+"Chrysler 300 SRT8 (2012)",
+"geyges",
+"Free Standard",
+34
+]
+],
+[
+"Chrysler|PT Cruiser|PT",
+[
+"c1852ad519a84f638665e4b535db643e",
+"Chrysler PT Cruiser 2003",
+"Doz3",
+"CC Attribution",
+1
+]
+],
+[
+"Chrysler|Grand Voyager／Town & Country|RG",
+[
+"0ff1d566fc6c473eb1c5407d83085585",
+"Chrysler Town & Country 2005",
+"zhe_kan",
+"CC Attribution",
+5
+]
+],
+[
+"Chrysler|Pacifica|RU",
+[
+"078e698cb8b7434288dbb21989258afb",
+"Chrysler Pacifica 2021",
+"SQUIR3D",
+"Editorial",
+29
+]
+],
+[
+"Dodge|Caliber|PM",
+[
+"2e5e1ce57e02473bab4831afac021635",
+"2007 Dodge Caliber",
+"Ddiaz Design",
+"CC Attribution-NonCommercial",
+3
+]
+],
+[
+"Dodge|Durango|WD",
+[
+"8d1d27b06ff34e0fa05c7cc1b4c186e5",
+"Dodge Durango 2021",
+"SQUIR3D",
+"Editorial",
+31
+]
+],
+[
+"Dodge|Challenger|LC",
+[
+"d7936545c7634d92bce171dec40ee56f",
+"2012 Dodge Challenger SRT8 392",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+4
+]
+],
+[
+"Dodge|Charger|LD",
+[
+"47b6603458c64029aa2d85c56cc8ecdf",
+"2013 Dodge Charger SRT8",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+8
+]
+],
+[
+"Dodge|Viper|SR",
+[
+"c4a2deac678c4d82a366eb44eb19ccf7",
+"1995 Dodge Viper R/T 10 (SR1)",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+21
+]
+],
+[
+"Dodge|Viper|ZB",
+[
+"4a37ff9181c14bbca30202d1567cdcaf",
+"2009 Dodge Viper ACR",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+17
+]
+],
+[
+"Dodge|Viper|VX",
+[
+"aaa072f7ce39409fa8129e5c24d2e589",
+"2016 Dodge Viper Snakeskin Edition GTC",
+"Ddiaz Design",
+"CC Attribution-NonCommercial",
+10
+]
+],
+[
+"Ram|1500|DT",
+[
+"8c26a043abe145be963c09db74e87f6b",
+"Dodge Ram 1500 2019",
+"SQUIR3D",
+"Editorial",
+35
+]
+],
+[
+"Ram|1500 TRX|DT",
+[
+"372fbf37230c46eca1997841bfaf0758",
+"2021 Ram 1500 TRX",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+19
+]
+],
+[
+"Ram|2500／3500|DJ／D2",
+[
+"40604d4eb4f3454685e66a77e447f23e",
+"2013 Dodge Ram 3500 Single Cab",
+"David_Holiday",
+"CC Attribution",
+8
+]
+],
+[
+"Ram|2500／3500|第五代",
+[
+"6f9760ab25704d3794a1e259b4d12643",
+"Ram 2020 2500",
+"David_Holiday",
+"CC Attribution",
+42
+]
+],
+[
+"Hummer|H3|GMT345",
+[
+"03979d1a65fe4a6993fb611646d1fc80",
+"2009 Hummer H3",
+"tonielpro520",
+"CC Attribution",
+5
+]
+],
+[
+"Lincoln|Town Car|FN",
+[
+"9828f80360c644d6981bd6c6cee3fb57",
+"[FREE] 2010 Lincoln Town Car",
+"Velrifea",
+"CC Attribution",
+2
+]
+],
+[
+"Lincoln|Navigator|U554",
+[
+"8f72b01824884c67bc9cfdf2d4dfe82b",
+"Lincoln Navigator 2023",
+"mvp.blend",
+"CC Attribution-ShareAlike",
+14
+]
+],
+[
+"Lincoln|MKX／Nautilus|U540",
+[
+"3183120a385f4ed09b6c242715aee4c6",
+"2016 Lincoln MKX",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+8
+]
+],
+[
+"Rivian|R1S|第一代",
+[
+"ec0499cccfa74b52939e1491b2434a71",
+"Rivian R1S (2022)",
+"geyges",
+"Free Standard",
+50
+]
+],
+[
+"Rivian|R1T|第一代",
+[
+"6eca29c11ca44840baf93f47ef800006",
+"Rivian R1T (2022)",
+"geyges",
+"Free Standard",
+54
+]
+],
+[
+"Lucid|Air|第一代",
+[
+"06159f1e901840e4ac938536fcd742e0",
+"Lucid Air Sapphire (2024)",
+"geyges",
+"Free Standard",
+47
+]
+],
+[
+"Acura|TLX|UB5",
+[
+"080fdc86a81d4c5b885e9b0e3e4874c8",
+"Acura TLX Type-S 2023",
+"3DShowroom",
+"",
+0
+]
+],
+[
+"Acura|MDX|YD3",
+[
+"1e736c32c63046529a816c158d079ca5",
+"Acura MDX 2013 Acura MDX 2013 Obj",
+"mdp3films",
+"",
+0
+]
+],
+[
+"Acura|MDX|YE1",
+[
+"cf8c6a6c47f54de7a31fd255258d6f75",
+"Acura MDX 2022",
+"SQUIR3D",
+"Editorial",
+26
+]
+],
+[
+"Acura|RDX|TC1",
+[
+"48349a7ceee14c0c8139acded54cdf51",
+"Acura RDX 2019",
+"SQUIR3D",
+"Editorial",
+52
+]
+],
+[
+"Genesis|GV70|JK1",
+[
+"f088ed34afba4abb8bc0f29e38721787",
+"Genesis GV70 Sport 2021",
+"Phazan Product",
+"Editorial",
+3
+]
+],
+[
+"IVECO|Daily|商用",
+[
+"07d28070a01e4d6c8879e93fc7bbe098",
+"iveco_daily_van_2014 (1)",
+"tech.service.allwe",
+"CC Attribution",
+21
+]
+],
+[
+"華晨寶馬|5 系長軸|G38",
+[
+"c031797f2d4243bbafb7e70c740157f0",
+"BMW 5-series G30 2021",
+"SQUIR3D",
+"Editorial",
+46
+]
+],
+[
+"東風日產|瑪馳|2010 起",
+[
+"4920e8c5856848afb577d8a022fe5980",
+"Nissan Micra",
+"BHP3D",
+"CC Attribution",
+13
+]
+],
+[
+"馬自達國產|馬自達 3 經典／星騁|2006 起",
+[
+"4fae2dcdb48d42bb8bbb7817b46a2e16",
+"2012 Mazda3 Sedan",
+"ActsOfDoge",
+"Free Standard",
+2
+]
+],
+[
+"三菱國產|翼神|2009 起",
+[
+"cb8e125879d5430da61372d4949af8ad",
+"2013 Mitsubishi Lancer ES5",
+"tonielpro520",
+"CC Attribution",
+16
+]
+],
+[
+"北京現代|庫斯途|CUSTO",
+[
+"ec1c96946a4041b2810566760ed5d8e3",
+"2022 Hyundai Custo 380T",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+12
+]
+],
+[
+"起亞|K5|二代 JF",
+[
+"0d96743a0d6b4b999adabd4686917483",
+"2020 Kia Optima EX",
+"mvntyyy",
+"CC Attribution",
+22
+]
+],
+[
+"林肯|MKZ|2014 起",
+[
+"4435f305856b4327a967d7b31ec46402",
+"Lincoln MKZ 2020",
+"Kapitastic",
+"Editorial",
+37
+]
+],
+[
+"凱迪拉克|CT5|2019 起",
+[
+"2a95320db9e14714b70714904dd292f7",
+"2020 Cadillac CT5 350T",
+"Ddiaz Design",
+"CC Attribution-NonCommercial-ShareAlike",
+35
+]
+],
+[
+"凱迪拉克|XT4|2018 起",
+[
+"a116497563b347b39e8c93ebc76a2d70",
+"Cadillac xt4 2018",
+"Davidson",
+"CC Attribution",
+16
+]
+],
+[
+"凱迪拉克|XT6|2019 起",
+[
+"b6a0be0c32e343b4812ec47660142824",
+"Cadillac XT6 Luxury 2023 (free)",
+"3DShowroom",
+"CC Attribution",
+20
+]
+],
+[
+"東風雪鐵龍|畢加索|2001 起",
+[
+"5d5d0e7172d94a43ab43be4139f98f14",
+"1999 Citroën Xsara Picasso",
+"tonielpro520",
+"CC Attribution",
+2
+]
+],
+[
+"東風日產|頤達|C11",
+[
+"2978157cc10242b8bce0cd10c14b2c43",
+"Nissan Tiida 2017",
+"Gov3dstudio",
+"Standard",
+20
+]
+],
+[
+"華晨寶馬|5 系長軸|F18",
+[
+"38efd63f3081450a8737e5c2dd9838fd",
+"2012 BMW M5 (F10)",
+"OUTPISTON",
+"CC Attribution-NonCommercial-ShareAlike",
+9
 ]
 ]
-
+]
