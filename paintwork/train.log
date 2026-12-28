@@ -1,0 +1,7 @@
+張數 0 類別 {'broken-part': 3000, 'scratch': 6484, 'dent': 3328, 'corrosion': 554, 'paint-chip': 2712, 'missing-part': 1264, 'flaking': 674, 'cracked': 152}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/runner/work/car-care/car-care/paintwork/train.py", line 83, in <module>
+    print(f'第{ep+1}輪 損失{tot/len(Q):.3f} 驗證(背景,車漆,其他){val(ep%4==3 or ep==EP-1)} {(time.time()-T0)/60:.0f}分',flush=True)
+                            ~~~^~~~~~~
+ZeroDivisionError: division by zero
