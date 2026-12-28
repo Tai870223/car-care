@@ -27,6 +27,7 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - `index.html`：畫面與樣式
 - `catalog.js`、`catalog-cn.js`：台灣與大陸車款目錄，每行一個世代（車系｜代號｜年份｜動力｜長,高,軸距與車身）
 - `data.js`：通病、保養週期、原廠建議、價格、來源
+- `parts.js`：零件庫（部位、總成、零件，與哪種車才有）
 - `updates.json`、`verify.json`：自動更新的內容，不用手動改
 - `look/`：每款車的照片與 3D 模型索引，按品牌分檔
 - `cars.js`：車圖引擎，在背景執行緒畫
