@@ -34,3 +34,15 @@ jobs:
             fi
             grep -q '還剩 0 張' /tmp/cut.log && break
           done
+      - name: 找車漆範圍（換車色用）
+        run: |
+          B="${{ github.event.repository.default_branch }}"
+          for i in $(seq 1 12); do
+            python scripts/paint.py 300 | tee /tmp/paint.log
+            git add cut
+            if ! git diff --cached --quiet; then
+              git commit --quiet -m "車漆範圍 $(TZ=Asia/Taipei date '+%F %H:%M')"
+              for n in 1 2 3 4; do git pull --quiet --rebase origin "$B" && git push --quiet origin "HEAD:$B" && break; sleep 15; done
+            fi
+            grep -q '還剩 0 張' /tmp/paint.log && break
+          done

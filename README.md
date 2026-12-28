@@ -11,6 +11,8 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - 資料核對，每週一次：經濟部能源署「車型耗能證明核發資料」（官方核發過的車型與年份）、維基百科（尺寸）。兩個以上來源對得上，App 會標「已交叉核實」；官方有、目錄沒有的新車款會自動補上。
 - 看車資料：維基共享資源的車頭、側面、車尾、內裝照片，以及 Sketchfab 上可轉動的 3D 模型。品牌、車系、代號、車身、年份都對得上才收；有 Gemini 金鑰時，新收的圖會先看過縮圖，確認是整台原廠車才放。已經下架的 3D 會自動移除。
 - 去背車圖：`scripts/cut.py` 用 ISNet（Apache-2.0）把實車照片去背，放在 `cut/`。原照片來自維基共享資源，去背後沿用原授權，作者與授權列在 `cut/credits.json`。車子被切到或輪廓不確定的就不用，App 會照舊顯示原照片。
+- 照片換車色：`scripts/paint.py` 找出去背照片上哪裡是車漆，放在 `cut/m/`，原本車漆的顏色與明暗記在 `cut/tint.json`。App 照你選的車色在手機上換色，玻璃、輪圈、車燈不動。模型放在 `paint-model` 分支，用 Humans in the Loop「Car Parts and Car Damages」（CC0 公眾領域）訓練。看不準車漆範圍的照片就不換色。
+- 人工挑過的 3D：`scripts/pick3.json`，逐台和實車照比對過；`scripts/skip3.json` 是看過不能用的。
 - 車廠官方照片：只收車廠自己用創用 CC 授權公開的（Land Rover MENA、Toyota Motor Europe、Toyota UK、Ford Asia Pacific 等帳號），透過 Openverse 找，並和實車照比對過才放。
 - 原廠車色：`paint.json` 列出各世代當年的原廠色號與名稱，整理自 PaintScratch 的車系色表，再用 AutomotiveTouchup 的色號核對，同品牌查得到同一個色號才收（Buick、Isuzu 沒有第二來源，只有單一來源；Tesla 以 AutomotiveTouchup 為主）。中文名是翻譯，色碼是螢幕近似值，不是原廠調漆數據。找不到車系時，用同品牌同年代的常見色並在 App 內註明。
 - 油價：`scripts/oil.mjs` 每週一凌晨與每天早上讀取政府資料開放平臺的「中油主產品牌價」，寫進 `oil.json`（含 2021 年以來的歷史牌價）。App 用加油當天的牌價換算金額與公升。
