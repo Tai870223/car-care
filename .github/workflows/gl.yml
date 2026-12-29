@@ -1,0 +1,23 @@
+name: 瀏覽器 3D 測試（一次性）
+on:
+  push:
+    branches: [sheet3d]
+    paths: ['tmp3d/gl.txt']
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri libegl1 mesa-vulkan-drivers >/dev/null 2>&1 || true
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
+          xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" python scripts/gl.py 2>&1 | tee tmp3d/gl.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tmp3d; git commit -q -m "瀏覽器 3D 測試"
+          for n in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin sheet3d && git push -q origin HEAD:sheet3d && break; sleep $((RANDOM % 12 + 3)); done
