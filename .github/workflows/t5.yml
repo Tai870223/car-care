@@ -40,5 +40,5 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" python scripts/t5.py ${{ needs.pre.outputs.n }} ${{ matrix.i }} ${{ needs.pre.outputs.m }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A tmp3d/${{ needs.pre.outputs.n }}; git commit -q -m "3D 實測 ${{ matrix.i }}"
+          git add -A tmp3d/${{ needs.pre.outputs.n }}; git commit -q -m "3D 實測 ${{ matrix.i }}" || exit 0
           for n in 1 2 3 4 5 6 7 8 9 10 11 12; do git pull -q --rebase origin sheet3d && git push -q origin HEAD:sheet3d && break; sleep $((RANDOM % 12 + 3)); done
