@@ -44,6 +44,7 @@ for i,z in enumerate(Q):
     k,bd,(y1,y2)=z['k'],z['bd'],z['y'];seen={}
     def add(t,url,au,lic,th,w,h,src):
         if t in seen or w<800 or not 1.1<w/max(1,h)<2.7 or BAD.search(t):return
+        if z.get('m') and not re.search(z['m'],t,re.I):return
         yr=[int(v) for v in re.findall(r'(?<!\d)(19[89]\d|20[0-3]\d)(?!\d)',t)][:1];s=0
         if yr:s+=1 if y1-1<=yr[0]<=y2+1 else -1.2
         if re.search(r'front|frontansicht|vorne|quarter',t,re.I):s+=1.2

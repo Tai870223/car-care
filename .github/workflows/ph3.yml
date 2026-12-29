@@ -1,0 +1,30 @@
+name: 照片重找二（一次性）
+on:
+  push:
+    branches: [sheet3d]
+    paths: ['tmp3d/ph3.json']
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+          pip install -q onnxruntime numpy opencv-python-headless pillow
+          PH=tmp3d/ph3.json OD=tmp3d/ph3 python scripts/ph2.py ${{ matrix.i }}/10
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp3d/ph3; git commit -q -m "照片重找 ${{ matrix.i }}"
+          for n in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin sheet3d && git push -q origin HEAD:sheet3d && break; sleep $((RANDOM % 12 + 3)); done
