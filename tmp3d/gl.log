@@ -1,0 +1,27 @@
+a 161.0.8219.4 {"webglfalse":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","webgltrue":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","webgl2false":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","webgl2true":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+  C Failed to load resource: the server responded with a status of 404 ()
+b 161.0.8219.4 {"webglfalse":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgltrue":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgl2false":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgl2true":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)"}
+  C Failed to load resource: the server responded with a status of 404 ()
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+c 159.0.8154.58 {"webglfalse":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgltrue":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgl2false":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)","webgl2true":"ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)"}
+  C Failed to load resource: the server responded with a status of 404 ()
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+d 161.0.8219.4 {"webglfalse":"ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)","webgltrue":"ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)","webgl2false":"ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)","webgl2true":"ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 22.1.2 256 bits) (0x00000000)), llvmpipe)"}
+  C Failed to load resource: the server responded with a status of 404 ()
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: accelerometer is not allowed in this document.
+  C The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features
+  C Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+  C [.WebGL-0x1bbc0031b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  C [.WebGL-0x1bbc0031b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  C [.WebGL-0x1bbc0031b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  C [.WebGL-0x1bbc0031b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
