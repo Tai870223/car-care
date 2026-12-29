@@ -1,0 +1,23 @@
+import json,urllib.request,io,time,os
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image,ImageDraw,ImageFont
+Q=json.load(open('tmp3d/c3.json'));os.makedirs('tmp3d/c3',exist_ok=True);F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',12)
+def get(u):
+    for i in range(3):
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'car-care-photo-check/1.0'}),timeout=30).read()
+        except Exception as e:time.sleep(2*(i+1))
+def row(z):
+    i,(k,C)=z;im=Image.new('RGB',(10*192,130),'#fff');d=ImageDraw.Draw(im);d.rectangle((0,0,1920,15),fill='#123');d.text((6,0),f'{i} {k}',font=F,fill='#fff')
+    for j,c in enumerate(C):
+        b=get(c[2]) if c[2] else None
+        if b:
+            try:t=Image.open(io.BytesIO(b)).convert('RGB');t.thumbnail((190,98));im.paste(t,(j*192,16))
+            except Exception as e:print(e)
+        d.text((j*192+2,114),f'{j} {c[1][:27]}',font=F,fill='#b00')
+    return i,im
+with ThreadPoolExecutor(6) as X:R=list(X.map(row,enumerate(Q)))
+for s in range(0,len(R),13):
+    g=R[s:s+13];o=Image.new('RGB',(1920,130*len(g)))
+    for n,(i,im) in enumerate(g):o.paste(im,(0,130*n))
+    o.save(f'tmp3d/c3/{s//13:02d}.jpg',quality=80)
+print(len(R))
