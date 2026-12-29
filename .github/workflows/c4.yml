@@ -1,0 +1,23 @@
+name: 3D 縮圖 c4（一次性）
+on:
+  push:
+    branches: [sheet3d]
+    paths: ['tmp3d/c4*.json']
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+      - run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+          pip install -q pillow
+          for f in tmp3d/c4*.json; do n=$(basename $f .json); [ -d tmp3d/$n ] || python scripts/c4.py $n; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tmp3d; git commit -q -m "3D 縮圖"
+          for n in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin sheet3d && git push -q origin HEAD:sheet3d && break; sleep $((RANDOM % 12 + 3)); done
