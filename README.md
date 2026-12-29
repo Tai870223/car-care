@@ -12,6 +12,7 @@ GitHub 每週一、四早上會執行 `scripts/update.mjs`，App 每次打開都
 - 看車資料：維基共享資源的車頭、側面、車尾、內裝照片，以及 Sketchfab 上可轉動的 3D 模型。品牌、車系、代號、車身、年份都對得上才收；有 Gemini 金鑰時，新收的圖會先看過縮圖，確認是整台原廠車才放。已經下架的 3D 會自動移除。
 - 去背車圖：`scripts/cut.py` 用 ISNet（Apache-2.0）把實車照片去背，放在 `cut/`。原照片來自維基共享資源，去背後沿用原授權，作者與授權列在 `cut/credits.json`。車子被切到或輪廓不確定的就不用，App 會照舊顯示原照片。
 - 照片換車色：`scripts/paint.py` 找出去背照片上哪裡是車漆，放在 `cut/m/`，原本車漆的顏色與明暗記在 `cut/tint.json`。App 照你選的車色在手機上換色，玻璃、輪圈、車燈不動。模型放在 `paint-model` 分支，用 Humans in the Loop「Car Parts and Car Damages」（CC0 公眾領域）訓練。看不準車漆範圍的照片就不換色。
+- 車身：同一代有四門、五門、旅行車、敞篷等好幾種的，列在 `data.js` 的 `DATA.BOD`，照片與 3D 分開存在 `look/`（鍵的後面加 `~w` 這類代碼），選哪一種就只顯示那一種。自動補照片時，檔名要寫明車身才收。
 - 看一下就好：輪胎、煞車皮這類項目到期時只提醒檢查，按「沒問題」就結案，不會多一張單；按「該換了」才會進「該做了」。每一項都能在「調整多久看一次」改成到期直接換。
 - 人工挑過的 3D：`scripts/pick3.json`，逐台和實車照比對過；`scripts/skip3.json` 是看過不能用的。
 - 車廠官方照片：只收車廠自己用創用 CC 授權公開的（Land Rover MENA、Toyota Motor Europe、Toyota UK、Ford Asia Pacific 等帳號），透過 Openverse 找，並和實車照比對過才放。
