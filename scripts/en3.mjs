@@ -1,0 +1,11 @@
+// 一次性：照品牌把 Sketchfab 上的車整批列出來（不是一款一款搜），名字寫得不標準的也找得到
+import fs from 'node:fs';import zlib from 'node:zlib';
+const [i,n]=process.argv[2].split('/').map(Number),Q=JSON.parse(fs.readFileSync('tmp3d/en3.json','utf8')).filter((_,j)=>j%n===i),P={},t0=Date.now(),LIM=100*6e4,sleep=t=>new Promise(r=>setTimeout(r,t));let w=0,stop=0;const log=[];
+const BAD=/\b(wheel|rim|engine|motor block|steering|interior|logo|emblem|badge|key ?fob|key ?chain|tire|tyre|headlight|taillight|bumper|gearbox|turbo|seat|dashboard|cockpit|piston|brake|spoiler|exhaust|train|plane|aircraft|tractor|bike|motorcycle|boat|gun|robot|character)\b/i;
+for(const q of Q){if(stop)break;for(const s of['','-likeCount','-viewCount','-publishedAt']){if(stop)break;let u='https://api.sketchfab.com/v3/search?'+new URLSearchParams({type:'models',count:'24',q,categories:'cars-vehicles',...(s?{sort_by:s}:{})}),pg=0,nw=0,tot=0,dry=0;
+ while(u&&pg<160){if(Date.now()-t0>LIM){stop=1;break}let r;try{r=await fetch(u,{headers:{'user-agent':'car-care-updater/1.0'},signal:AbortSignal.timeout(30000)})}catch(e){if(++w>25){stop=1;break}await sleep(5000);continue}
+  if(r.status===429){const x=Math.min(600,+(r.headers.get('retry-after')||90));console.log('休息',x);await sleep(x*1000);if(++w>25){stop=1;break}continue}if(!r.ok){console.log(q,s,r.status,pg);break}
+  const J=await r.json();let a=0;for(const m of J.results||[]){tot++;if(!P[m.uid]){a++;if((m.faceCount||0)<2500||m.isAgeRestricted||BAD.test(m.name)){P[m.uid]=0;continue}P[m.uid]=[m.name,m.faceCount,m.viewCount,m.likeCount,(m.tags||[]).map(z=>z.name).join(' ').slice(0,120),m.user?.username||'',m.user?.displayName||'',m.license?.label||'',(m.thumbnails?.images||[]).find(z=>z.width===720)?.url||m.thumbnails?.images?.[0]?.url||'',m.archives?.glb?.size||0,(m.description||'').replace(/\s+/g,' ').slice(0,100),(m.publishedAt||'').slice(0,10)]}}
+  nw+=a;dry=a?0:dry+1;u=J.next&&dry<6?J.next:null;pg++;await sleep(1100)}
+ log.push([q,s,pg,tot,nw].join(' '));console.log(q,s,'頁',pg,'看到',tot,'新',nw,'共',Object.keys(P).length)}}
+const K=Object.fromEntries(Object.entries(P).filter(z=>z[1]));fs.mkdirSync('tmp3d/en3',{recursive:true});fs.writeFileSync(`tmp3d/en3/${i}.json.gz`,zlib.gzipSync(JSON.stringify(K)));fs.writeFileSync(`tmp3d/en3/${i}.log`,log.join('\n'));console.log('留下',Object.keys(K).length,stop?'（時間到）':'');
