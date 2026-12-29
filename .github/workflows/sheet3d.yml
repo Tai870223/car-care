@@ -1,16 +1,18 @@
-name: 3D 候選拼圖（一次性）
+name: 照片候選拼圖（一次性）
 on:
   push:
     branches: [sheet3d]
     paths: ['tmp3d/cand.json']
 permissions:
   contents: write
-concurrency:
-  group: sheet3d
 jobs:
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -18,8 +20,8 @@ jobs:
       - run: |
           sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
           pip install -q pillow
-          rm -rf tmp3d/sheets
-          python scripts/sheet3d.py
+          python scripts/bod.py ${{ matrix.i }}/8
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tmp3d; git commit -q -m "拼圖"; git pull -q --rebase origin sheet3d; git push -q origin HEAD:sheet3d
+          git add tmp3d/bod; git commit -q -m "拼圖 ${{ matrix.i }}"
+          for n in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin sheet3d && git push -q origin HEAD:sheet3d && break; sleep $((RANDOM % 12 + 3)); done
