@@ -37,7 +37,7 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 >/dev/null 2>&1 || true
           pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
-          xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" python scripts/t5.py ${{ needs.pre.outputs.n }} ${{ matrix.i }} ${{ needs.pre.outputs.m }}
+          PAR=1 LIM=900 RT=0 xvfb-run -a -s "-screen 0 1280x900x24 +extension GLX" python scripts/t5.py ${{ needs.pre.outputs.n }} ${{ matrix.i }} ${{ needs.pre.outputs.m }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A tmp3d/${{ needs.pre.outputs.n }}; git commit -q -m "3D 實測 ${{ matrix.i }}" || exit 0

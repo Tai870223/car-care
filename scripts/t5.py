@@ -5,7 +5,7 @@ N,I,M=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);OD=f'tmp3d/{N}/';os.makedirs
 JS=open('scripts/t5.js').read().replace('[0,1].map','[0].map').replace('window.__rq=()=>{','window.__rq=()=>{return 0;');U='https://tai870223.github.io/car-care/'
 def fix(r):
     z=r.fetch();b=z.text()
-    for a,c in(('hot?.ready?hot.ready(boot)','window.__e=s=>eval(s);hot?.ready?hot.ready(boot)'),('setTimeout(r,1500)','setTimeout(r,20000)'),('setTimeout(net,25000)','setTimeout(net,90000)'),('{slow:1})),75000)','{slow:1})),260000)')):
+    for a,c in(('hot?.ready?hot.ready(boot)','window.__e=s=>eval(s);hot?.ready?hot.ready(boot)'),('setTimeout(r,1500)','setTimeout(r,20000)'),('performance.now()-t0>6000','performance.now()-t0>90000'),('setTimeout(net,25000)','setTimeout(net,90000)'),('{slow:1})),75000)','{slow:1})),600000)')):
         assert a in b,a;b=b.replace(a,c)
     r.fulfill(response=z,body=b)
 def one(x):
@@ -22,9 +22,9 @@ def one(x):
             if s:open(f'{OD}{u[:8]}_{i}.jpg','wb').write(base64.b64decode(s.split(',')[1]))
         json.dump({u:r},open(f'{OD}r_{u[:8]}.json','w'),ensure_ascii=False);b.close()
 L=json.load(open(f'tmp3d/{N}.json'));L=[x for x in L if not os.path.exists(f'{OD}{x[0][:8]}_2.jpg')][I::M];q=[(x,0) for x in L];run=[];print(len(q))
-T=360
+T=int(os.environ.get('LIM','360'))
 while q or run:
-    while q and len(run)<2:
+    while q and len(run)<int(os.environ.get('PAR','2')):
         x,t=q.pop(0);p=Process(target=one,args=(x,));p.start();run.append((p,x,t,time.time()))
     time.sleep(1)
     for z in run[:]:
@@ -35,4 +35,4 @@ while q or run:
             try:os.killpg(p.pid,signal.SIGKILL)
             except Exception:p.kill()
         p.join(5);run.remove(z);print(x[0][:8],x[1],x[3],'好' if ok else '沒成功',round(el),flush=True)
-        if not ok and t<1:q.append((x,t+1))
+        if not ok and t<int(os.environ.get('RT','1')):q.append((x,t+1))
