@@ -1,6 +1,6 @@
 # 每個模型開一個新的瀏覽器（軟體算圖時，同一頁連開幾個會卡死），一台機器同時兩個
 import json,sys,os,base64,time,signal
-from multiprocessing import Process
+import multiprocessing;Process=multiprocessing.get_context('fork').Process
 N,I,M=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);OD=f'tmp3d/{N}/';os.makedirs(OD,exist_ok=True)
 JS=open('scripts/t5.js').read().replace('[0,1].map','[0].map').replace('window.__rq=()=>{','window.__rq=()=>{return 0;');U='https://tai870223.github.io/car-care/'
 def fix(r):
