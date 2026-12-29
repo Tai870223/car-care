@@ -2,7 +2,7 @@ name: 成對照片（一次性）
 on:
   push:
     branches: [sheet3d]
-    paths: ['tmp3d/pair.json']
+    paths: ['tmp3d/pair.txt']
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        i: [0, 1, 2, 3, 4, 5]
+        i: [3]
     steps:
       - uses: actions/checkout@v7
         with:

@@ -54,7 +54,7 @@ for n,(k,p) in enumerate(Q):
         for z in files(c):
             if not re.search(r'\.jpe?g$',z['title'],re.I):continue
             A[z['title'][5:]]=z
-    me=A.get(t);ar=lambda z:re.sub('<[^>]+>','',((z.get('imageinfo') or [{}])[0].get('extmetadata',{}).get('Artist',{}) or {}).get('value','')).strip()[:60]
+    me=A.get(t);ar=lambda z:re.sub('<[^>]+>','',(((z.get('imageinfo') or [{}])[0].get('extmetadata') or {}).get('Artist') or {}).get('value','')).strip()[:60]
     if not me:
         print(n,k,'自己不在分類裡',cs);continue
     au=ar(me);C=[]
