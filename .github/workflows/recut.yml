@@ -1,0 +1,66 @@
+name: 整批重新去背（一次性）
+on:
+  push:
+    branches: [sheet3d]
+    paths: ['tmp3d/recut.txt']
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: m
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+          path: s
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q onnxruntime numpy opencv-python-headless
+          cp s/scripts/cut_new.py m/scripts/cut.py
+          CUT_PART=${{ matrix.i }}/19 CUT_MIN=300 python m/scripts/cut.py again "$PWD/out"
+          du -sh out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p${{ matrix.i }}
+          path: out
+          retention-days: 3
+  join:
+    needs: part
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: m
+      - uses: actions/checkout@v7
+        with:
+          ref: sheet3d
+          path: s
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v5
+        with:
+          path: got
+      - run: |
+          pip install -q onnxruntime numpy opencv-python-headless
+          cp s/scripts/cut_new.py /tmp/cut.py; cp /tmp/cut.py m/scripts/cut.py; python m/scripts/cut.py merge "$PWD/got"; cd m; git checkout scripts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A cut; git commit -q -m "車圖換用更準的去背"
+          for n in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
