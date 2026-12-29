@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="7e99149fd5" data-d="2026-12-29">
+<meta name="ver" content="f83d2869cd" data-d="2026-12-29">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -940,7 +940,7 @@ function grip(el){let id=null,x0=0,y0=0,xl=0,tl=0,v=0;const st=()=>TN/(el.client
 const tstop=()=>{const b=TB;TB=null;if(!b)return;clearTimeout(b.t);try{b.a?.stop?.()}catch{}b.box.remove()};
 async function tstage(m,P0){if(TB?.u===m[0]&&TB.P)return TB;tstop();const box=document.createElement('div');box.className='tbk';box.setAttribute('aria-hidden','true');box.innerHTML='<iframe title="3D" tabindex="-1" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>';/* 量角度時用小畫布，比較快；要拍的時候再放大到剛好等於要存的大小，兩邊都不必縮放 */
  const D=Math.max(1,devicePixelRatio||1),size=w=>{box.style.width=Math.round(w)+'px';box.style.height=Math.round(w*TR)+'px'};size(Math.max(200,360/D));document.body.prepend(box);const b=TB={u:m[0],box},f=box.firstChild,ok=()=>TB===b;const a=await sk3(f,m[0]);if(!ok())return null;b.a=a;
- let P=await fit3(a,ok,f,1,P0);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1,P0)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.f&&!P0){P.z+=Math.PI;await tgoto(b,P.z)}if(b.det?.g.length)keyed(a,b.det.l,b.det.g);
+ let P=await fit3(a,ok,f,1,P0);if(ok()&&P===undefined){await zz(500);P=await fit3(a,ok,f,1,P0)}if(!ok()||P===0)return null;b.P=P;if(P){const at=g=>()=>tgoto(b,g);b.det=await pfind(a,m[0],m[3],[at(P.z),at(P.z+Math.PI)],ok).catch(()=>null);if(!ok())return null;if(b.det?.f&&!P0&&!P.fr){P.z+=Math.PI;await tgoto(b,P.z)}if(b.det?.g.length)keyed(a,b.det.l,b.det.g);
   /* 等畫布真的變大才開始拍；有些手機的 3D 畫布解析度有上限，就照比例再放大一次 */
   size(TW/D);for(let n=0,up=0;n<18&&ok();n++){await zz(120);const w=await gsize(a);if(w>TW*.93)break;if(n===4){a.$z=[Math.round(box.clientWidth*D),Math.round(box.clientHeight*D)];await grab(a)}if(n>8&&!up&&w>200){up=1;size(Math.min(TW,box.clientWidth*TW/w))}}if(!ok())return null}return b}
 const tgoto=(b,g)=>new Promise(r=>{const t=setTimeout(r,400),P=b.P;b.a.setCameraLookAt([P.T[0]+P.d*Math.cos(P.el)*Math.cos(g),P.T[1]+P.d*Math.cos(P.el)*Math.sin(g),P.T[2]+P.d*Math.sin(P.el)],P.T,0,()=>{clearTimeout(t);r()})}),tfirst='正在準備 3D，第一次約 20 秒',tmoret='接著準備 3D，馬上好';
@@ -1466,13 +1466,13 @@ async function spin(){const c=wc(),n=W3.n3=(W3.n3||0)+1,[uid,name,au,lic,mb]=W3.
  if(!live())return;W3.api=a;await fit3(a,()=>live()&&W3.api===a,f);if(!live())return;const g=await pfind(a,uid,lic,[async()=>{}],()=>live()&&W3.api===a).catch(()=>null);if(!live())return;W3.mat=g?.g.length?g:0;if(W3.mat)wc().paint?tint(a,g.l,g.g,CARS.pal(wc().paint)[1],g.e):tint(a,g.l,g.g,g.o);W3.ok=1;$('vst').querySelector('.v3')?.classList.add('on');say('單指轉動，兩指縮放')}
 /* 起始角度：拿掉作者的背景，轉到前側方，量兩個方向把旋轉中心對準車子，再拉近到剛好佔滿 */
 async function fit3(a,live,f,round,P0){const cb=(n,...x)=>new Promise(r=>{const t=setTimeout(r,1500);try{a[n](...x,(e,v)=>{clearTimeout(t);r(e?undefined:v)})}catch{clearTimeout(t);r()}}),wait=zz,rt=f.clientHeight/Math.max(1,f.clientWidth);
- const see=()=>new Promise(async r=>{const u=await grab(a);if(!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),W=k.width=200,H=k.height=Math.round(200*rt),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let l=W,g=0,p=H,q=0;for(let y=0;y<H;y++)for(let z=0;z<W;z++)if(d[(y*W+z)*4+3]>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y}r(g<=l?null:{s:round&&tsig(d,W,H),w:(g-l)/W,h:(q-p)/H,u:(l+g)/2/W-.5,v:.5-(p+q)/2/H,e:l<=1||g>=W-2||p<=1||q>=H-2})}catch{r()}});
+ const see=()=>new Promise(async r=>{const u=await grab(a);if(!u)return r();try{const i=await im0(u),k=document.createElement('canvas'),W=k.width=200,H=k.height=Math.round(200*rt),x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);const d=x.getImageData(0,0,W,H).data,tp=new Int16Array(W).fill(H);let l=W,g=0,p=H,q=0;for(let y=0;y<H;y++)for(let z=0;z<W;z++)if(d[(y*W+z)*4+3]>235){if(z<l)l=z;if(z>g)g=z;if(y<p)p=y;if(y>q)q=y;if(y<tp[z])tp[z]=y}/* 兩端各有多高（1＝車頂） */const eh=(a,b)=>{let s=0,n=0;for(let z=Math.round(l+(g-l)*a);z<=l+(g-l)*b;z++)if(tp[z]<H){s+=(q-tp[z])/Math.max(1,q-p);n++}return n?s/n:0};r(g<=l?null:{hl:eh(.05,.2),hr:eh(.8,.95),s:round&&tsig(d,W,H),w:(g-l)/W,h:(q-p)/H,u:(l+g)/2/W-.5,v:.5-(p+q)/2/H,e:l<=1||g>=W-2||p<=1||q>=H-2})}catch{r()}});
  await gsize(a);if(!live())return;cb('pause');cb('setPostProcessing',{vignetteEnable:false,grainEnable:false,dofEnable:false,chromaticAberrationEnable:false});await cb('setBackground',{transparent:true});{/* 作者打在地上的影子會被當成車身，車就變得又小又歪。關掉，App 自己畫車底的影子。設定要整組給，只給一項有些模型會當掉 */
   const v=await cb('getEnvironment');if(v?.shadowEnabled)await cb('setEnvironment',{...v,shadowEnabled:false});for(const i of[0,1,2]){const q=await cb('getLight',i);if(q?.enabled&&q.shadowEnabled)cb('setLight',i,{shadowEnabled:false})}}if(!live())return;
  const k=await cb('getCameraLookAt'),f0=await cb('getFov')||45;if(!k||!live())return;let fv=f0*Math.PI/180;const v=[0,1,2].map(i=>k.position[i]-k.target[i]),r=Math.hypot(...v),h=Math.hypot(v[0],v[1]);if(!(r>0)||h/r<.35&&!round)return;
  let z=Math.atan2(v[1],v[0]),d=r*Math.max(1,rt*1.2),T=[...k.target],n=0,pv=null,lg=60;if(round){pv=(await see())?.s;if(!live())return}if(round&&f0>19){cb('setFov',18);d*=Math.tan(fv/2)/Math.tan(Math.PI/20);fv=Math.PI/10}const q=Math.PI/2,o=z-Math.round(z/q)*q,el=.2;if(Math.abs(o)<.35)z+=.62-o;
  const put=(g,t)=>new Promise(ok=>{setTimeout(ok,t*1000+(round?lg:260));a.setCameraLookAt([T[0]+d*Math.cos(el)*Math.cos(g),T[1]+d*Math.cos(el)*Math.sin(g),T[2]+d*Math.sin(el)],T,t)});
- const pose=()=>({T,d,z,el});
+ let fr=0;const pose=()=>({T,d,z,el,fr});
  const move=(g,m,up)=>{const H=2*d*Math.tan(fv/2),x=m.u*H/rt,y=up?m.v*H:0;T=[T[0]-Math.sin(g)*x-Math.sin(el)*Math.cos(g)*y,T[1]+Math.cos(g)*x-Math.sin(el)*Math.sin(g)*y,T[2]+Math.cos(el)*y]};
  /* 規則：每動一次鏡頭都要看到畫面真的變了才動下一次，而且每次都動得夠多，才不會把上一個角度當成這一個 */
  /* 換尺寸的瞬間偶爾會截到壞畫面（車子跑到角落），所以要連續兩張一樣才算數；貼到邊的更可疑，要四張 */
@@ -1489,8 +1489,10 @@ async function fit3(a,live,f,round,P0){const cb=(n,...x)=>new Promise(r=>{const 
   const ring=async()=>{for(let c=0;c<4;c++){const A=[],d0=d;for(let i=1;i<9&&d===d0;i++){const m=await look(z+i%8*q/2);if(!live()||!m||m.e)return;A[i%8]=m}if(d===d0)return A}},fit=(A,W,G)=>{const a=Math.max(...A.map(m=>m.v+m.h/2)),b=Math.max(...A.map(m=>m.h/2-m.v)),w=Math.max(...A.map(m=>Math.abs(m.u)+m.w/2));move(z,{u:0,v:(a-b)/2},1);d*=Math.max(w*2/W,(a+b)/G)};let A=await ring();if(!A)return;
   const w=A.map(m=>m.w),H=A.map(m=>m.h),x=Math.max(...w),y=Math.max(...H);if(x/Math.min(...w)<1.25||x/(y*rt)<1.5||y/Math.min(...H)>1.7)return;fit(A,.74,.66);A=await ring();if(!A)return;fit(A,.9,.82);
   /* 由八個角度的寬度反推車頭方向，起始角度固定在側前方 */
-  let best=1e9,F=0;for(let p=0;p<180;p+=2){const f=p*Math.PI/180;let aa=0,ab=0,bb=0,ay=0,by=0;A.forEach((m,i)=>{const s=Math.abs(Math.sin(z+i*q/2-f)),c=Math.abs(Math.cos(z+i*q/2-f));aa+=s*s;ab+=s*c;bb+=c*c;ay+=s*m.w;by+=c*m.w});const D=aa*bb-ab*ab||1e-9,L=(ay*bb-by*ab)/D,w=(by*aa-ay*ab)/D,e=L>w?A.reduce((t,m,i)=>t+(m.w-L*Math.abs(Math.sin(z+i*q/2-f))-w*Math.abs(Math.cos(z+i*q/2-f)))**2,0):1e9;if(e<best){best=e;F=f}}
-  if(best<.05){const D=((z-F)%Math.PI+Math.PI)%Math.PI,o=D>q?D-Math.PI:D;z+=(o<0?-.86:.86)-o}return pose()}
+  const z1=z;let best=1e9,F=0;for(let p=0;p<180;p+=2){const f=p*Math.PI/180;let aa=0,ab=0,bb=0,ay=0,by=0;A.forEach((m,i)=>{const s=Math.abs(Math.sin(z+i*q/2-f)),c=Math.abs(Math.cos(z+i*q/2-f));aa+=s*s;ab+=s*c;bb+=c*c;ay+=s*m.w;by+=c*m.w});const D=aa*bb-ab*ab||1e-9,L=(ay*bb-by*ab)/D,w=(by*aa-ay*ab)/D,e=L>w?A.reduce((t,m,i)=>t+(m.w-L*Math.abs(Math.sin(z+i*q/2-f))-w*Math.abs(Math.cos(z+i*q/2-f)))**2,0):1e9;if(e<best){best=e;F=f}}
+  if(best<.05){const D=((z-F)%Math.PI+Math.PI)%Math.PI,o=D>q?D-Math.PI:D;z+=(o<0?-.86:.86)-o;
+   /* 哪一頭是車頭：側面看，引擎蓋那頭一定比車尾低。兩側各看一次平均，遠近造成的誤差會抵消 */
+   let t=0,n=0;A.forEach((m,i)=>{const s=Math.sin(F-z1-i*q/2);if(Math.abs(s)>.7){t+=(m.hr-m.hl)*Math.sign(s);n++}});t/=n||1;if(Math.abs(t)>.035){fr=1;if(Math.cos(z-F)*(t>0?-1:1)<0)z+=Math.PI}}return pose()}
  if(m&&!m.e){move(z,m,1);d*=Math.max(.2,Math.min(2,rt>1?Math.max(m.w/.9,m.h/.7):Math.max(m.w/.72,m.h/.55))*1.04)}await put(z,.4)}
 /* 還沒收錄 3D 的車，或收錄的不像：直接在 App 裡找，看縮圖挑一個 */
 const nf3=t=>' '+String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_\-–—/,;:()[\]"'’]+/g,' ').replace(/\s+/g,' ').trim()+' ',hs3=(n,w)=>new RegExp('(?<![a-z0-9])'+nf3(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])').test(n);
