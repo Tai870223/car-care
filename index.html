@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="f83d2869cd" data-d="2026-12-29">
+<meta name="ver" content="5f6d84c101" data-d="2026-12-29">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -665,7 +665,7 @@ const sers=b=>{if(b in SRC2)return SRC2[b];const M=modelsOf(b),G=new Map(),R=SRS
  const o=[...R.map(z=>z[0]),...TYO,'其他'],S=[...G].map(([n,ms])=>({n,ms,ty:!R.some(z=>z[0]===n)})).sort((p,q)=>o.indexOf(p.n)-o.indexOf(q.n));return SRC2[b]=S.length>2?S:null};
 const serOf=(b,m)=>sers(b)?.find(s=>s.ms.includes(m)),serX=(b,s)=>D.CAT[b].filter(x=>s.ms.includes(x.m)).sort((p,q)=>q.y2-p.y2||q.y1-p.y1);
 /* 系列的代表圖：最新、又有去背照片的那一款 */
-const serpic=(b,s)=>{const X0=serX(b,s),f=s.n.split('、')[0],w=x=>(x.m===s.n||x.m===f?0:x.m.startsWith(f)&&x.d?.b!=='mpv'?1:2);for(const x of X0.sort((p,q)=>w(p)-w(q)||q.y2-p.y2||q.y1-p.y1)){const e=LK[vk(b,x.m,x.g)],k=e?.[0]&&cutOf(e[0]);if(k)return cimg(k,e[0],'',1)}const x=serX(b,s)[0];return thumb({brand:b,model:x.m,gen:x.g})};
+const serpic=(b,s)=>{const X0=serX(b,s),f=s.n.split('、')[0],Y=X0[0]?.y2||0,w=x=>(x.y2<Y-4?3:0)+(x.m===s.n||x.m===f?0:x.m.startsWith(f)&&x.d?.b!=='mpv'?1:2);for(const x of X0.sort((p,q)=>w(p)-w(q)||q.y2-p.y2||q.y1-p.y1)){const e=LK[vk(b,x.m,x.g)],k=e?.[0]&&cutOf(e[0]);if(k)return cimg(k,e[0],'',1)}const x=serX(b,s)[0];return thumb({brand:b,model:x.m,gen:x.g})};
 /* 方塊下面的小字：照車身分的列出車名（還在賣的、款數多的排前面），照名字分的寫年份和另外包含誰 */
 const serx=(b,s)=>{const X=serX(b,s),n=m=>X.filter(x=>x.m===m),y=yrs({y1:Math.min(...X.map(x=>x.y1)),y2:Math.max(...X.map(x=>x.y2))});if(s.ty)return s.ms.map(m=>[m,Math.max(...n(m).map(x=>x.y2)),n(m).length]).sort((p,q)=>q[1]-p[1]||q[2]-p[2]).map(z=>z[0].split('／')[0]).filter((m,i,a)=>a.indexOf(m)===i).join('、');
  const f=s.n.replace(/ (休旅|純電|性能|跑車|敞篷跑車|旅行車|轎車|系列)$/,'').split('、'),o=s.ms.filter(m=>!f.some(z=>m.startsWith(z)||m.startsWith(z[0])&&z.length===1));return y+(o.length&&o.length<5&&s.ms.length>o.length?'，含 '+o.map(m=>m.split('／')[0]).join('、'):'')};
@@ -883,13 +883,18 @@ const tfree=S=>{S.rn=(S.rn||0)+1;S.b.forEach(b=>b?.close?.());S.b.fill(null);S.q
 const tkeep=S=>{TS.delete(S.k);TS.set(S.k,S);for(const[k,z]of TS)if(z!==S&&z!==TV?.S&&!z.busy){tfree(z);if(TS.size>3)TS.delete(k)}};
 const TLP=new Map,tbl=f=>f&&[[f[0],'jpeg'],[f[1],'png'],f[2],[f[3],'jpeg']].map(v=>v&&v.length===2&&typeof v[1]==='string'?!v[0]||v[0]instanceof Blob?v[0]:new Blob([v[0]],{type:'image/'+v[1]}):v);
 /* 先只讀眼前這個角度，馬上看得到；其他角度由 S.rest() 接著讀 */
-const tload=(k,x=0)=>{if(TS.get(k)||TLP.get(k))return TS.get(k)||TLP.get(k);const p=(async()=>{await tready(k);if(!TK.has(k))return null;const r=await tq(0,s=>s.get(k));if(!r)return null;const S=nset(k);S.v=r.v||0;S.o=r.o||'';
- if(r.f){S.f=r.f.map(tbl);S.n=TN;S.st='done'}else{const hv=(await tq(0,s=>s.getAllKeys(trg(k)))||[]).map(z=>+z.slice(-2));if(!hv.length)return null;const ds=i=>{const d=Math.abs(tmod(Math.round(x))-i);return Math.min(d,TN-d)},n=hv.reduce((a,b)=>ds(b)<ds(a)?b:a);S.f[n]=tbl(await tq(0,s=>s.get(tkf(k,n))));S.P=r.P;S.tr=r.tr||0;S.n=hv.length;S.st=r.end||S.n===TN?'done':'';
+const tload=(k,x)=>{if(TS.get(k)||TLP.get(k))return TS.get(k)||TLP.get(k);const p=(async()=>{await tready(k);if(!TK.has(k))return null;const r=await tq(0,s=>s.get(k));if(!r)return null;const S=nset(k);S.v=r.v||0;S.o=r.o||'';S.bk=r.bk;if(r.bk&&x==null)x=TN/2;
+ if(r.f){S.f=r.f.map(tbl);S.n=TN;S.st='done'}else{const hv=(await tq(0,s=>s.getAllKeys(trg(k)))||[]).map(z=>+z.slice(-2));if(!hv.length)return null;const ds=i=>{const d=Math.abs(tmod(Math.round(x||0))-i);return Math.min(d,TN-d)},n=hv.reduce((a,b)=>ds(b)<ds(a)?b:a);S.f[n]=tbl(await tq(0,s=>s.get(tkf(k,n))));S.P=r.P;S.tr=r.tr||0;S.n=hv.length;S.st=r.end||S.n===TN?'done':'';
   let q;S.rest=()=>q||=tq(0,s=>s.getAll(trg(k))).then(a=>{a?.forEach((f,i)=>{S.f[hv[i]]||=tbl(f)});S.n=S.f.filter(Boolean).length;if(S.n<(r.end?8:TN))S.st=''})}
  if(!S.f.some(Boolean))return null;if(!TS.get(k))TS.set(k,S);return TS.get(k)})().finally(()=>TLP.delete(k));TLP.set(k,p);return p};
 /* 存成 ArrayBuffer：有些 Safari 不能把 Blob 存進資料庫 */
-const thead=S=>({v:S.v,u:S.u,o:S.o,P:S.P,tr:S.tr||0,end:S.st==='done',t:Date.now()}),tsave=async(S,i)=>{const z=b=>b?b.arrayBuffer():null,f=S.f[i],r=[await z(f[0]),await z(f[1]),f[2],await z(f[3])];if(await tq(1,s=>{s.put(r,tkf(S.k,i));return s.put(thead(S),S.k)}))TK.add(S.k)};
+const thead=S=>({v:S.v,u:S.u,o:S.o,P:S.P,bk:S.bk,tr:S.tr||0,end:S.st==='done',t:Date.now()}),tsave=async(S,i)=>{const z=b=>b?b.arrayBuffer():null,f=S.f[i],r=[await z(f[0]),await z(f[1]),f[2],await z(f[3])];if(await tq(1,s=>{s.put(r,tkf(S.k,i));return s.put(thead(S),S.k)}))TK.add(S.k)};
 const tdrop=k=>{TK.delete(k);return tq(1,s=>{s.delete(trg(k));return s.delete(k)})};
+const tback=V=>{V.x=TN/2;V.x0=false;if(V.c.ghost)return;try{const a=angs();a[tid(V.c)]=TN/2;localStorage.setItem('car-ang',JSON.stringify(a))}catch{}};
+/* 以前存好的 3D 有些是車尾朝前：拿最寬的那兩張側面看哪一頭比較高（車尾），一開始就從車頭那側顯示。每台只算一次 */
+const tface=async S=>{if(S.bk!=null||S.P?.fr||!S.f.every(Boolean))return;try{let n=0,w=0;for(let i=0;i<TN/2;i++){const a=S.f[i][2],b=S.f[i+TN/2][2],v=a[1]-a[0]+b[1]-b[0];if(v>w){w=v;n=i}}
+ const ends=async f=>{const i=await tbmp(f[1]),k=document.createElement('canvas'),W=k.width=120,H=k.height=60,x=k.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,W,H);i.close?.();const d=x.getImageData(0,0,W,H).data,m=f[2],X=v=>(v-m[5])/m[7]*W,Y=v=>(v-m[6])/m[8]*H,l=X(m[0]),g=X(m[1]),p=Y(m[2]),q=Y(m[3]),h=(a,b)=>{let s=0,c=0;for(let z=Math.max(0,Math.round(l+(g-l)*a));z<=Math.min(W-1,l+(g-l)*b);z++)for(let y=0;y<H;y++)if(d[(y*W+z)*4+3]>235){s+=(q-y)/(q-p);c++;break}return c?s/c:0};return h(.05,.2)-h(.8,.95)};
+ const t=await ends(S.f[n])-await ends(S.f[n+TN/2]);S.bk=0;if(Math.abs(t)>.07){const F=n*2*Math.PI/TN-Math.PI/2,c=Math.cos(F)*(t>0?-1:1);S.bk=c<-.2?1:0}await tq(1,s=>s.put(thead(S),S.k))}catch{}};
 /* 八個角度以上就能轉：記下這台車有存，下次打開直接看 3D */
 const tmark=(c,S)=>{try{const u=tuid();if(u[tid(c)]!==S.u){u[tid(c)]=S.u;localStorage.setItem('car-tu',JSON.stringify(u))}}catch{}};
 const ttidy=async S=>{const mine=new Set((await Promise.all(cars.map(looks))).map(e=>e?.m?.[0]).filter(Boolean)),old=[...TK].filter(k=>k!==S.k&&!mine.has(k));for(const k of old.slice(0,Math.max(0,old.length-16)))await tdrop(k)};
@@ -909,11 +914,11 @@ const tshine=()=>{const V=TV,S=V?.S;if(!S||calm()||V.sh)return;V.sh=1;const k=do
 const tsay=(t,p,slow)=>{const V=TV;if(!V)return;const s=V.el.querySelector('.tm'),b=s.lastChild;s.hidden=!t;s.firstChild.textContent=t||'';b.style.transition=slow?`background-size ${slow}s cubic-bezier(.15,.55,.4,1)`:'';b.offsetWidth;b.style.setProperty('--p',p||0)};
 const tseen=()=>{try{return localStorage.getItem('car-turned')}catch{return 1}};
 /* 掛上主畫面的車 */
-async function turn(el){const key=el.dataset.sp;if(el.dataset.on===key&&TV?.el===el)return;const c=tab==='lib'&&L.k?ghost():car();if(!c)return;const old=TV,V=TV={el,c,key,cv:el.querySelector('.tt>canvas'),rg:el.querySelector('.rg'),x:angs()[tid(c)]||0,i:-1,S:old?.el===el?old.S:null};el.dataset.on=key;if(old?.el!==el)grip(el);const E=await looks(c);if(TV!==V)return;const m=E?.m;if(!m)return tfail();V.m=m;
- setTimeout(()=>{if(TV===V&&!el.classList.contains('on')&&!el.querySelector('.tc'))el.classList.remove('has')},1600);let S=await tload(m[0],V.x);if(TV!==V)return;
+async function turn(el){const key=el.dataset.sp;if(el.dataset.on===key&&TV?.el===el)return;const c=tab==='lib'&&L.k?ghost():car();if(!c)return;const old=TV,V=TV={el,c,key,cv:el.querySelector('.tt>canvas'),rg:el.querySelector('.rg'),x:angs()[tid(c)]||0,x0:angs()[tid(c)]==null,i:-1,S:old?.el===el?old.S:null};el.dataset.on=key;if(old?.el!==el)grip(el);const E=await looks(c);if(TV!==V)return;const m=E?.m;if(!m)return tfail();V.m=m;
+ setTimeout(()=>{if(TV===V&&!el.classList.contains('on')&&!el.querySelector('.tc'))el.classList.remove('has')},1600);let S=await tload(m[0],V.x0?null:V.x);if(TV!==V)return;if(S?.bk&&V.x0)tback(V);
  /* 以前認不出車漆、換不了色的：認法改進過了，重拍一次 */
  if(S&&S.n>=8&&!S.o&&S.v!==2&&!/NoDeriv/i.test(m[3]||'')&&navigator.onLine&&!dn3()){await tdrop(S.k);TS.delete(S.k);if(TV!==V)return;S=null}
- if(!S){NO3S.add(m[0]);if(!el.querySelector('.tc'))el.classList.remove('has');S=nset(m[0]);TS.set(S.k,S)}V.S=S;tkeep(S);if(S.n>=8&&!S.o&&tnoh(V))return;if(S.f.some(Boolean))await tcolor(V,S);if(S.rest){await S.rest();if(TV===V)await tcolor(V,S)}if(TV!==V)return;if(S.st==='done'){tsay('');return tcue()}
+ if(!S){NO3S.add(m[0]);if(!el.querySelector('.tc'))el.classList.remove('has');S=nset(m[0]);TS.set(S.k,S)}V.S=S;tkeep(S);if(S.n>=8&&!S.o&&tnoh(V))return;if(S.f.some(Boolean))await tcolor(V,S);if(S.rest){await S.rest();if(TV===V)await tcolor(V,S)}if(TV!==V)return;if(S.st==='done'){tsay('');if(S.bk==null&&!S.P?.fr){await tface(S);if(TV!==V)return;if(S.bk&&V.x0&&V.x===0&&!V.dn){tback(V);await tcolor(V,S)}}return tcue()}
  if(S.n>=8&&dn3())return tsay('');
  if(m[4]>60&&!V.go&&!c.m3)return el.querySelector('.tgo').hidden=false,el.querySelector('.tgo').textContent=`載入 3D（檔案較大，約 ${m[4]} MB）`;
  if(!S.busy)tsay(S.n>=20?'':S.n?tmoret:tfirst,.3+.7*S.n/TN);V.t=setTimeout(()=>TV===V&&tmore(),c.ghost?1400:old?120:500)}

@@ -112,7 +112,8 @@ LS|XF40|2006-2017|LS460:gna:at;LS600h:thv:ecvt@2007-|5060,1475,2970s
 LS|XF50|2017-2026|LS350:tv6:at;LS500:gtb:at;LS500h:thv:ecvt|5235,1450,3125s
 RC|XC10|2014-2025|RC200t:l8t:at@-2017;RC300:l8t:at@2017-;RC300h:thv:ecvt;RC350:l25:at|4700,1395,2730c
 LC|Z100|2017-2026|LC500:gna:at;LC500h:thv:ecvt|4770,1345,2870c
-LM|AH30／AW10|2020-2026|LM300h:thv:ecvt@-2023;LM350h:thv:ecvt@2023-;LM500h:l24:at@2023-|5125,1945,3000M
+LM|AH30|2020-2023|LM300h:thv:ecvt;LM350:tv6:at|5040,1945,3000M
+LM|AW10|2023-2026|LM350h:thv:ecvt;LM500h:l24:at|5125,1955,3000M
 GX|J250|2024-2026|GX550:gtb:at|5005,1920,2850b
 LX|J200|2008-2021|LX570:gna:at;LX450d 柴油:gdi:at@2015-|5065,1910,2850b
 LX|J310|2022-2026|LX600:gtb:at;LX500d 柴油:gdi:at;LX700h:ghv:at@2025-|5100,1885,2850b
@@ -157,7 +158,8 @@ Odyssey|RC|2015-2022|2.4:hna:hcvt|4840,1695,2900M
 Insight|ZE2|2010-2014|1.3 油電:heh:hcvt|4390,1425,2550f
 CR-Z|ZF|2010-2016|1.5 油電:heh:hcvt;1.5 油電 手排:heh:mt|4080,1395,2435c
 ZR-V|RZ|2026-2026|2.0 油電:ghv:ecvt|4570,1620,2655u
-Accord Hybrid|CR／CV|2016-2022|2.0 油電:ghv:ecvt|4893,1450,2830s
+Accord Hybrid|CR|2016-2017|2.0 油電:ghv:ecvt|4870,1465,2775s
+Accord Hybrid|CV|2018-2022|2.0 油電:ghv:ecvt|4893,1450,2830s
 Civic|EK|1996-2000|1.6 自排:gna:at;1.6 手排:gna:mt|4450,1390,2620s
 Civic Type R|EP3|2001-2005|2.0 手排:gna:mt|4135,1430,2570h
 Civic Type R|FD2|2007-2010|2.0 手排:gna:mt|4540,1430,2700s
@@ -331,7 +333,7 @@ Pajero|V80|2007-2019|3.2 柴油:gdi:at;3.8 V6:gna:at|4900,1870,2780u
 Triton|KA4|2006-2014|柴油:gdi:at|5115,1780,3000P
 Triton|KJ|2015-2023|柴油:gdi:at|5305,1795,3000P
 Triton|LC|2024-2026|柴油:gdi:at|5320,1795,3130P
-Lancer iO|CS|2006-2012|1.6:gna:at;1.8:gna:at|4500,1445,2600s
+Lancer iO|CY|2008-2017|1.8:mna:cvt;2.0:mna:cvt|4570,1490,2635s
 Lancer Sportback|CX|2009-2015|2.0:gna:cvt|4585,1515,2635h
 Galant|EA|1997-2005|2.0:gna:at;2.4:gna:at;2.5 V6:gna:at|4660,1420,2635s
 Lancer Evolution|CN9A／CP9A|1996-2001|2.0T 手排:gtb:mt;2.0T 雙離合:gtb:dct|4350,1415,2510s
@@ -478,7 +480,8 @@ Terracan|HP|2001-2007|2.9 柴油:gdi:at|4710,1840,2750u
 H-1／Starex|A1|1998-2007|2.5 柴油 自排:gdi:at;2.5 柴油 手排:gdi:mt|4695,1970,2810V
 Azera／Grandeur|TG|2005-2011|2.7 V6:gna:at;3.3 V6:gna:at|4895,1490,2780s
 Veracruz|EN|2007-2015|3.0 柴油:gdi:at;3.8 V6:gna:at|4840,1750,2805u
-Palisade|LX2／LX3|2019-2026|3.8 V6:gna:at;2.2 柴油:gdi:at;2.5T 油電:ghv:ecvt|4995,1750,2900u
+Palisade|LX2|2019-2025|3.8 V6:gna:at;2.2 柴油:gdi:at|4995,1750,2900u
+Palisade|LX3|2025-2026|3.5 V6:gna:at;2.5T 油電:ghv:ecvt|5060,1805,2970u
 #Kia|kr|起亞
 Morning／Picanto|SA|2004-2011|1.0:hkn:at;1.1:hkn:at|3495,1480,2370h
 Morning／Picanto|TA|2011-2017|1.0:hkn:at;1.2:hkn:at|3595,1480,2385h
@@ -543,11 +546,12 @@ Tourneo Custom|V362|2018-2023|2.0 柴油:fd2:at|4973,1977,2933M
 Tourneo Custom|V710|2024-2026|2.0 柴油:fd2:at|5050,1968,3100M
 Focus Wagon|C346|2013-2018|1.5 EcoBoost:eb15:at;2.0 TDCi:gdi:dq250|4556,1505,2648w
 Focus Wagon／Active|C519|2019-2025|1.5 EcoBoost:eb15:at|4669,1495,2700w
-Festiva|WB|1990-2002|1.3:gna:at|3565,1460,2295h
+Festiva|第一代|1990-2002|1.3:gna:at|3565,1460,2295h
 Liata／Laser|BG|1990-1994|1.6:gna:at;1.8:gna:at|4215,1375,2500s
 Liata／Laser|BH|1995-1999|1.6:gna:at;1.8:gna:at|4335,1420,2605s
 Telstar|GE|1992-1998|2.0:gna:at;2.5 V6:gna:at|4695,1400,2610s
-Mondeo|Mk1／Mk2|1993-2000|2.0:gna:at|4556,1430,2704s
+Mondeo|Mk1|1993-1996|2.0:gna:at|4481,1424,2704s
+Mondeo|Mk2|1996-2000|2.0:gna:at|4556,1424,2704s
 Mondeo Metrostar|Mk3|2001-2007|2.0:gna:at;2.5 V6:gna:at|4731,1429,2754s
 載卡多|—|1986-2007|1.0 手排:gna:mt;2.0 手排:gna:mt|4300,1960,2230V
 Pronto|—|1986-1999|1.0 手排:gna:mt;2.0 手排:gna:mt|3195,1870,1835V
@@ -607,7 +611,8 @@ Avenger|JJ|2024-2026|1.2T:gtb:dct;純電:gev:evg|4084,1534,2561u
 1 系列|F70|2024-2026|120:b38:dct;M135:b48:dct|4361,1459,2670h
 2 系列 Coupe|F22|2014-2021|218i:b38:zf8@2015-;220i:n20:zf8@2014-2016;220i:b48:zf8@2016-;228i:n20:zf8@2014-2016;230i:b48:zf8@2016-;M235i:n55:zf8@2014-2016;M240i:b58:zf8@2016-|4432,1418,2690c
 2 系列 Coupe|G42|2021-2026|218i:b48:zf8;220i:b48:zf8;230i:b48:zf8;M240i:b58:zf8|4537,1390,2741c
-2 系列 Gran Coupe|F44／F74|2019-2026|218i:b38:dct@-2024;220i:b48:dct@-2024;220:b38:dct@2024-;M235i:b48:at@-2024;M235:b48:dct@2024-|4526,1420,2670s
+2 系列 Gran Coupe|F44|2019-2024|218i:b38:dct;220i:b48:dct;M235i:b48:at|4526,1420,2670s
+2 系列 Gran Coupe|F74|2024-2026|220:b38:dct;M235:b48:dct|4546,1435,2670s
 2 系列 Active Tourer|F45|2014-2021|218i:b38:at;220i:b48:at;218d:b47:at|4342,1555,2670M
 2 系列 Active Tourer|U06|2022-2026|218i:b38:dct;220i:b38:dct;223i:b48:dct|4386,1576,2670M
 3 系列|E46|1998-2006|318i:n46:at;320i:m54:at;325i:m54:at;330i:m54:at;323i:gna:at@-2000;328i:gna:at@-2000|4471,1415,2725s
@@ -709,7 +714,8 @@ Cooper|R50／R53|2002-2006|Cooper:gna:cvt;Cooper S 機增:gtb:at|3635,1415,2467h
 Cooper|R56|2006-2014|Cooper S:n18:at;Cooper:gna:at|3723,1407,2467h
 Cooper|F56|2014-2024|One:b38:at;Cooper:b38:at@-2018;Cooper:b38:dct@2018-;Cooper S:b48:at@-2018;Cooper S:b48:dct@2018-;JCW:b48:at;Cooper SE 純電:gev:evg@2020-|3821,1414,2495h
 Cooper|F55|2014-2024|Cooper:b38:at@-2018;Cooper:b38:dct@2018-;Cooper S:b48:at@-2018;Cooper S:b48:dct@2018-|3982,1425,2567h
-Cooper|F65／F66／J01|2024-2026|Cooper C:b38:dct;Cooper S:b48:dct;JCW:b48:dct;Cooper E 純電:gev:evg;Cooper SE 純電:gev:evg|3876,1432,2495h
+Cooper|F65／F66|2024-2026|Cooper C:b38:dct;Cooper S:b48:dct;JCW:b48:dct|3876,1432,2495h
+Cooper 純電|J01|2024-2026|Cooper E 純電:gev:evg;Cooper SE 純電:gev:evg;JCW 純電:gev:evg@2025-|3858,1460,2526h
 Clubman|R55|2008-2014|Cooper S:n18:at;Cooper:gna:at|3961,1426,2547w
 Clubman|F54|2015-2024|Cooper:b38:at;Cooper S:b48:at;JCW:b48:at|4253,1441,2670w
 Countryman|R60|2010-2016|Cooper S:n18:at;Cooper D:n47:at|4097,1561,2595u
@@ -835,7 +841,8 @@ A1|GB|2018-2024|25 TFSI:e211:dq200;30 TFSI:e211:dq200;35 TFSI:e211:dq200;40 TFSI
 A3|8P|2004-2013|1.4 TFSI:e111:dq200;1.8 TFSI:e888:dq250;2.0 TFSI:e888:dq250;2.0 TDI:tdi:dq250|4292,1423,2578h
 A3|8V|2013-2020|1.2 TFSI:e211:dq200@-2016;1.4 TFSI:e211:dq200@-2017;1.8 TFSI:e888:dsgw@-2016;2.0 TFSI:e888:dsgw;30 TFSI:e211:dq200;35 TFSI:e211:dq200;40 TFSI:e888:dsgw|4310,1424,2637h
 A3|8Y|2020-2026|30 TFSI:e211:dq200;35 TFSI:e211:dq200;40 TFSI:e888:dsgw;S3:e888:dsgw|4343,1449,2636h
-A4|B6／B7|2001-2008|1.8T:gtb:cvt;2.0T:gtb:cvt@2005-;2.0:gna:cvt|4586,1427,2648s
+A4|B6|2001-2005|1.8T:gtb:cvt;2.0:gna:cvt|4547,1428,2650s
+A4|B7|2005-2008|1.8T:gtb:cvt;2.0T:gtb:cvt;2.0:gna:cvt|4586,1427,2648s
 A4|B8|2008-2016|1.8 TFSI:e888:cvt;2.0 TFSI:e888:cvt;2.0 TFSI quattro:e888:dsgw;2.0 TDI:tdi:cvt|4701,1427,2808s
 A4|B9|2016-2025|30 TFSI:e888:dsgw;35 TFSI:e888:dsgw;40 TFSI:e888:dsgw;45 TFSI quattro:e888:dsgw;40 TDI:tdi:dsgw|4726,1427,2820s
 A5|8T|2008-2016|1.8 TFSI:e888:cvt;2.0 TFSI:e888:cvt;2.0 TFSI quattro:e888:dsgw|4711,1391,2810f
@@ -876,7 +883,8 @@ A6 Avant|C7|2011-2018|2.0 TFSI:e888:dsgw;3.0 TFSI:e3t:dsgw|4926,1461,2912w
 A6 Avant|C8|2018-2025|2.0 TFSI:e888:dsgw;3.0 TFSI:e3t:dsgw|4939,1467,2924w
 A6 Avant|C9|2025-2026|2.0 TFSI:e888:dsgw;3.0 TFSI:e3t:dsgw|4990,1460,2930w
 Q3 Sportback|F3|2020-2026|1.5 TFSI:e211:dq200;2.0 TFSI:e888:dsgw|4500,1567,2680x
-Q5 Sportback|FY／GU|2021-2026|2.0 TFSI:e888:dsgw|4689,1660,2819x
+Q5 Sportback|FY|2021-2025|2.0 TFSI:e888:dsgw|4689,1660,2819x
+Q5 Sportback|GU|2025-2026|2.0 TFSI:e888:dsgw|4717,1647,2820x
 A2|8Z|2000-2005|1.4 手排:gna:mt|3826,1553,2405h
 A3|8L|1996-2003|1.6:gna:at;1.8:gna:at;1.8T:gtb:at|4150,1423,2513h
 A4|B5|1995-2001|1.8:gna:at;1.8T:gtb:at;2.4 V6:gna:at|4479,1415,2617s
@@ -1065,13 +1073,15 @@ EX60|SPA3|2026-2026|純電:gev:evg|4803,1639,2970u
 #Porsche|eu|保時捷 911
 Macan|95B|2014-2024|Macan:e888:dsgw;Macan S:gtb:dsgw;Macan GTS:gtb:dsgw@2016-;Macan Turbo:gtb:dsgw|4696,1624,2807x
 Macan|純電|2024-2026|Macan:gev:evg;Macan 4:gev:evg;Macan 4S:gev:evg;Macan Turbo:gev:evg|4784,1622,2893x
-Cayenne|955／957|2003-2010|Cayenne 3.2 V6:gna:at@-2007;Cayenne 3.6 V6:gna:at@2007-;Cayenne S:pv8:at;Cayenne GTS:pv8:at@2007-;Cayenne Turbo:pv8:at|4798,1699,2855u
+Cayenne|955|2003-2007|Cayenne 3.2 V6:gna:at;Cayenne S:pv8:at;Cayenne Turbo:pv8:at|4782,1699,2855u
+Cayenne|957|2007-2010|Cayenne 3.6 V6:gna:at;Cayenne S:pv8:at;Cayenne GTS:pv8:at;Cayenne Turbo:pv8:at|4798,1699,2855u
 Cayenne|958|2010-2017|Cayenne:gna:at;Cayenne 柴油:gdi:at;Cayenne S:pv8:at@-2014;Cayenne S V6T:gtb:at@2014-;Cayenne S 油電:ghv:at;Cayenne GTS:pv8:at@2012-;Cayenne Turbo:pv8:at|4855,1705,2895u
 Cayenne|E3|2018-2026|Cayenne:gtb:zf8;Cayenne E-Hybrid 插電:cph:zf8;Cayenne S:gtb:zf8;Cayenne GTS:gtb:zf8@2020-;Cayenne Turbo:gtb:zf8|4918,1696,2895u
 Panamera|970|2009-2016|Panamera:gna:dct;Panamera 4:gna:dct;Panamera S:gna:dct@-2013;Panamera S V6T:gtb:dct@2013-;Panamera 4S:gna:dct@-2013;Panamera 4S V6T:gtb:dct@2013-;Panamera GTS:gna:dct@2012-;Panamera Turbo:gtb:dct|5015,1418,2920f
 Panamera|971|2016-2023|Panamera:gtb:dct;Panamera 4:gtb:dct;Panamera 4S:gtb:dct;Panamera GTS:gtb:dct@2018-;Panamera Turbo:gtb:dct;Panamera 4 E-Hybrid 插電:cph:dct|5049,1423,2950f
 Panamera|976|2024-2026|Panamera:gtb:dct;Panamera 4:gtb:dct;Panamera GTS:gtb:dct@2025-;Panamera 4 E-Hybrid 插電:cph:dct;Panamera Turbo E-Hybrid 插電:cph:dct|5052,1423,2950f
-Boxster／Cayman|986／987／981|1997-2016|Boxster 自排:pfl:at@-2009;Boxster PDK:pfl:dct@2009-;Boxster S 自排:pfl:at@2000-2009;Boxster S PDK:pfl:dct@2009-;Cayman 自排:pfl:at@2006-2009;Cayman PDK:pfl:dct@2009-;Cayman S 自排:pfl:at@2005-2009;Cayman S PDK:pfl:dct@2009-;手排:pfl:mt|4374,1281,2475v
+Boxster|987|2005-2012|Boxster 2.7 自排:pfl:at@-2009;Boxster 2.9 PDK:pfl:dct@2009-;Boxster S 自排:pfl:at@-2009;Boxster S PDK:pfl:dct@2009-;Boxster Spyder PDK:pfl:dct@2010-;手排:pfl:mt|4329,1292,2415v
+Boxster|981|2012-2016|Boxster 2.7:pfl:dct;Boxster S 3.4:pfl:dct;Boxster GTS 3.4:pfl:dct@2014-;手排:pfl:mt|4374,1282,2475v
 718|982|2016-2025|718 2.0T:gtb:dct;718 S 2.5T:gtb:dct;718 GTS 2.5T:gtb:dct@2017-2020;718 GTS 4.0:pfl:dct@2020-;718 GT4 4.0:pfl:dct@2019-|4379,1295,2475c
 911|996|1998-2005|Carrera:pfl:at;Carrera 4:pfl:at;Carrera 4S:pfl:at@2001-;Targa:pfl:at@2001-;手排:pfl:mt|4430,1305,2350c
 911|997|2005-2012|Carrera:pfl:at@-2008;Carrera S:pfl:at@-2008;Carrera 4S:pfl:at@-2008;Carrera PDK:pfl:dct@2008-;Carrera S PDK:pfl:dct@2008-;Carrera 4S PDK:pfl:dct@2008-;Carrera GTS PDK:pfl:dct@2010-;手排:pfl:mt|4427,1310,2350c
@@ -1120,7 +1130,8 @@ Traveller|K0|2018-2026|1.5 BlueHDi:psd:at;2.0 BlueHDi:psd:at|4959,1890,3275M
 607|Z8／Z9|2000-2010|2.2:gna:at;3.0 V6:gna:at|4871,1460,2800s
 807|E|2003-2014|2.0:gna:at;2.2 HDi:psd:at|4727,1752,2823M
 RCZ|T75|2010-2015|1.6T:psa:at|4287,1359,2612c
-Partner|B9／K9|2008-2026|1.6 HDi:psd:mt;1.5 BlueHDi:psd:at|4403,1880,2785V
+Partner|B9|2008-2018|1.6 HDi:psd:mt|4380,1801,2728V
+Partner|K9|2019-2026|1.5 BlueHDi:psd:at|4403,1880,2785V
 Expert|K0|2016-2026|1.6 HDi:psd:mt;1.5 BlueHDi:psd:at|4959,1895,3275V
 #Citroën|eu|雪鐵龍 citroen
 C3|A51|2010-2016|1.6:gna:at;1.2 PureTech:psa:at@2016-|3941,1538,2465h
@@ -1433,7 +1444,8 @@ Tavascan|—|2024-2026|純電:gev:evg|4644,1597,2766x
 9-3|第二代|2002-2011|2.0:gna:at;2.0T:gtb:at;2.8 V6T:gtb:at|4636,1443,2675s
 9-5|第一代|1997-2010|2.0T:gtb:at;2.3T:gtb:at|4836,1454,2703s
 #Rover|eu|路寶 羅孚
-200|R8／R3|1990-1999|1.4 手排:gna:mt;1.6:gna:at;1.8:gna:cvt|3973,1419,2502h
+200|R8|1990-1995|1.4 手排:gna:mt;1.6:gna:at|4220,1400,2550h
+200|R3|1995-1999|1.4 手排:gna:mt;1.6:gna:at;1.8:gna:cvt|3973,1419,2502h
 400|HH-R|1995-1999|1.4 手排:gna:mt;1.6:gna:at;1.8:gna:cvt|4491,1390,2620s
 45|HH-R|1999-2005|1.4 手排:gna:mt;1.6:gna:at;1.8:gna:cvt|4517,1392,2620s
 600|—|1993-1999|2.0:gna:at;2.5 V6:gna:at|4645,1380,2720s
@@ -1589,7 +1601,8 @@ Gen-2|CM|2005-2012|1.6:gna:at|4310,1435,2600h
 Persona|CM6|2008-2014|1.6:gna:at|4477,1438,2600s
 Savvy|BT|2006-2012|1.2:gna:amt|3710,1490,2395h
 #Chery|ot|奇瑞
-Fresh／Apola|台灣引進|2009-2012|1.3 手排:gna:mt;1.3 自排:gna:amt|3700,1564,2390h
+Fresh|A1|2010-2012|1.3 自手排:gna:amt|3700,1564,2390h
+Apola|A3|2010-2012|2.0:gna:at|4352,1467,2550s
 #DFSK|ot|東風小康
 KingCab／Super|商用貨車|2011-2026|1.2 手排:gna:mt;1.5 手排:gna:mt|4170,1930,2760T
 Winmax A380|商用廂車|2016-2026|1.5 手排:gna:mt|4500,1960,3050V
