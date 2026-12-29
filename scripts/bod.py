@@ -15,7 +15,7 @@ def api(**k):
         if j and 'error' not in j:return j
         print('retry',(b or b'')[:120]);time.sleep(12+10*i)
     return {}
-I,N=map(int,sys.argv[1].split('/'));Q=json.load(open('tmp3d/cand.json'))[I::N];SB=sys.argv[2] if len(sys.argv)>2 else '';Q=Q[int(SB[0])::int(SB[2])] if SB else Q;I=f'x{I}' if SB else I;OD=f'tmp3d/bod/{I}';os.makedirs(OD,exist_ok=True);F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',13);OUT=[]
+I,N=map(int,sys.argv[1].split('/'));Q=json.load(open('tmp3d/cand.json'))[I::N];SB=sys.argv[2] if len(sys.argv)>2 else '';Q=Q[int(SB[0])::int(SB[2])] if SB else Q;I=f'y{I}' if SB else I;OD=f'tmp3d/bod/{I}';os.makedirs(OD,exist_ok=True);F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',13);OUT=[]
 BAD=re.compile(r'interior|dashboard|engine|\brear\b|wheel|badge|logo|cockpit|police|taxi|\bheck\b|innen|\bback\b|motor(?!s|show)|boot|trunk|seat(?!\b.*le)|crash|race|racing|rally|tuning|model car|toy|verso|arri[eè]re|kofferraum|polizei|detail|key|roof mechanism',re.I)
 BW={'s':r'sedan|saloon|limousine|stufenheck|berlina|4-?t[üu]rer|four-door','h':r'hatch|sportback|five-door|5-?t[üu]rer|5-door|sport','t':r'three-door|3-?t[üu]rer|3-door','w':r'wagon|estate|touring|avant|kombi|combi|variant|\bsw\b|caravan|turnier|grandtour|sport ?combi|sports ?tourer|break|t-modell|tourer|shooting','c':r'coup','v':r'cabrio|convertible|roadster|spyder|spider|\bcc\b|gtc|500c|595c','f':r'gran coupe|sportback|fastback|hatch','g':r'targa|\brf\b|hardtop|roadster coupe'}
 for i,(k,qs) in enumerate(Q):
