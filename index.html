@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="preload" href="saira-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="garage-700.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="ver" content="5f6d84c101" data-d="2026-12-29">
+<meta name="ver" content="5d03011d91" data-d="2026-12-30">
 <script>try{const s=localStorage,d=document.documentElement,m=s.getItem('car-mode'),v=s.getItem('car-tv');d.dataset.mode=m==='dark'||m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(/^[-\w:#;]+$/.test(v||''))d.style.cssText=v}catch{}</script>
 <style>
 @font-face{font-family:Gauge;font-weight:300;font-display:swap;src:url(saira-300.woff2) format("woff2")}
@@ -301,6 +301,11 @@ nav{inset:0 auto 0 0;width:var(--rail);max-width:none;flex-direction:column;alig
 @media(orientation:landscape) and (max-height:520px) and (min-width:560px){dialog{max-height:100vh;max-height:100dvh;margin:auto;border-radius:0}.who b{font-size:28px}.who b.l{font-size:24px}.spec{font-size:14px;margin-top:0}.hero .bar{padding-top:8px}.slim h1{padding-top:12px}.stage{margin-top:14px}.hello .stage{max-width:300px;margin-inline:auto}.slim .stage{max-width:380px;margin-inline:auto}.look>.cv{max-width:300px}.hello p{margin-bottom:10px}.hello .in>button{display:inline-block;width:auto;margin:0 5px;padding-inline:26px}nav .ic{width:22px;height:22px}.cap{padding:4px}nav button{font-size:13px;gap:0;padding:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ── 個人資訊與設定 ── */
+.meh{display:flex;align-items:center;gap:16px;margin-top:18px}.meh>div{flex:1;min-width:0}.ava{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff24;color:#fff;font:600 15px/1 var(--ttl)}.ava.big{width:64px;height:64px;font-size:28px}.ava.big .ic{width:32px;height:32px}.rd .ava{width:44px;height:44px;background:none;font-size:18px}
+.wide{width:100%;min-height:54px;border-radius:27px}.gerr{color:var(--red);font-size:15px;margin:10px 2px}.gerr:empty{height:2px;margin:6px}.gtw{margin-top:10px}.garb{display:flex;align-items:center;justify-content:space-between}
+.swt{flex:none;width:50px;height:30px;border-radius:15px;background:var(--ln);position:relative;transition:background .2s}.swt::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s var(--ez)}[aria-checked=true] .swt{background:var(--lg)}[aria-checked=true] .swt::after{transform:translateX(20px)}
+
 /* 開啟瞬間：先鋪好座艙的底，太久才出現文字 */
 .boot{height:calc(500px + var(--st));display:grid;place-items:end center;padding-bottom:70px;background:linear-gradient(var(--h0),var(--h2))}.boot p{color:#ffffffd9;opacity:0;animation:bt .3s 1.6s forwards}@keyframes bt{to{opacity:1}}main:has(.boot),main.p-new{padding:0}
 .sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -418,7 +423,7 @@ function calc(c){const u=usage(c),t=day(today()),hot=new Set(issues(c).filter(i=
  if(x.bad)return{...x,l,eta:null,rk:0,rd:null,pc:1,s:0,k:-99,txt:'該'+ckv(x.id)+'了'};
  if(!l)return{...x,s:2,hot:hot.has(x.id),k:x.id===first?-2:hot.has(x.id)?-1:0,txt:x.km?'每 '+nf(x.km)+' km':x.mo?'每 '+x.mo+' 個月':''};
  const lo=l.odo??(l.date?odoOn(u,day(l.date)):null),es=l.odo==null&&lo!=null,rk=x.km&&lo!=null?Math.round(lo+x.km-u.now):null,dd=x.mo&&l.date?addMo(l.date,x.mo):null,rd=dd===null?null:dd-t,pk=rk===null?-1:1-rk/x.km,pd=rd===null?-1:1-rd/Math.max(1,dd-day(l.date)),pc=Math.max(pk,pd);
- let eta=dd;if(rk>0&&u.rate){const e=u.last+Math.ceil(rk/u.rate);eta=eta===null?e:Math.min(eta,e)}const late=pc>=1,soon=(rk!==null&&rk<=Math.min(1500,x.km*.15))||(rd!==null&&rd<=30)||eta!==null&&eta-t<=21;
+ let eta=dd;if(rk>0&&u.rate){const e=u.last+Math.ceil(rk/u.rate);eta=eta===null?e:Math.min(eta,e)}const late=pc>=1,ld=LDS[PF.lead],soon=(rk!==null&&rk<=Math.min(ld[0],x.km*ld[1]))||(rd!==null&&rd<=ld[2])||eta!==null&&eta-t<=ld[3];
  return{...x,l,eta,rk,rd,pc,s:x.ck?late?1:3:late?0:soon?1:3,k:-pc,txt:x.ck&&late?'看一下':pc<0?x.km?'等里程累積':'未設週期':pk>=pd?rk===0?'里程到了':(rk<=0?'超過 ':'剩 ')+(es?'約 '+nf(Math.max(100,Math.round(Math.abs(rk)/100)*100)):nf(Math.abs(rk)))+' km':rd===0?'今天到期':rd<0?'超過 '+(rd<-60?Math.round(-rd/30)+' 個月':-rd+' 天'):rd>60?'剩 '+Math.round(rd/30)+' 個月':'剩 '+rd+' 天'}}).sort((a,b)=>a.s-b.s||a.k-b.k)}
 const iv=x=>[x.km?nf(x.km)+'\u00a0km':'',x.mo?x.mo+'\u00a0個月':''].filter(Boolean).join('／\u200b')||'未設定';
 const links=a=>a.length>3?`<details class="srcs"><summary>資料來源（${a.length}）</summary>${links0(a)}</details>`:links0(a),links0=a=>a.length?`<p class="src">${a.filter(x=>/^https?:\/\//.test(x[1])).map(x=>`<a href="${esc(x[1])}" rel="noopener">${esc(x[0])}</a>`).join('')}</p>`:'';
@@ -518,7 +523,7 @@ const band=(a,i,t,s,cl='')=>`<button class="band" data-a="${a}"><i class="bx ${c
 const nag=c=>{const n=rop(c).length;let o=n?band('mine:rc','al',`${n} 件官方召回待確認`,'報車身號碼給原廠就能確認','s3'):'';
  /* iPhone：只在 Safari 裡開的網站，七天沒打開，存的東西可能會被系統清掉；放到桌面就不會 */
  if(SA&&pho().ios&&!stand())o=band('install','add','先放到手機桌面','只用 Safari 開，七天沒打開紀錄可能會被清掉','s2')+o;
- if(SA){let l='';try{l=localStorage.getItem('car-bk')||''}catch{}if(recs.length>=5&&(!l||day(today())-day(l)>90))o+=band('json','dn',l?'三個月沒有備份了':'還沒有備份過','紀錄只在這支手機，點這裡匯出一份','s2')}return o};
+ if(SA){let l='';try{l=localStorage.getItem('car-bk')||''}catch{}const gn=GA&&!gon()?gpend():0;if(gn>=5||gn&&Date.now()-GA.last>2592e5)o+=band('gsync','cld',`${gn} 筆變更還沒備份到雲端`,'點一下連線並備份','s2');if(!GA&&recs.length>=5&&(!l||day(today())-day(l)>90))o+=band('json','dn',l?'三個月沒有備份了':'還沒有備份過','紀錄只在這支手機，點這裡匯出一份','s2')}return o};
 const pan=(h,cl='')=>h?`<div class="pan ${cl}">${h}</div>`:'';
 const yearKm=(c,u)=>Math.max(0,Math.round(u.now-odAt(u,day(today().slice(0,4)+'-01-01'))));
 /* 舊資料把同引擎的車型寫在一起，請車主點一下是哪一款 */
@@ -604,11 +609,13 @@ ${vsec(c)}
 const old=()=>chk&&day(today())-day(chk)>21;
 let mode='light';try{mode=localStorage.getItem('car-mode')||'light'}catch{}
 let TL=null;const tally=B=>TL||=(()=>{const Z=[0,0,0];if(VF.checked)for(const b of B)for(const x of D.CAT[b])Z[Math.min(2,vf(b,x).n)]++;return Z})();
-function garage(){const B=Object.keys(D.CAT),cnt=f=>B.filter(f).reduce((t,b)=>t+D.CAT[b].length,0),tw=b=>!D.INFO[b]?.cn,Z=tally(B),L3=Object.values(LK).filter(e=>e[1]).length,LP2=Object.values(LK).filter(e=>e[0]).length;return wrap(`<header class="hero slim bay"><div class="in"><h1>車庫</h1>${cars.map(c=>{const l=label(c),on=c.id===car().id,w=viewOf(c);return`<div class="gc" style="${tvar(paintOf(c))}"><button class="gt" data-a="use:${esc(c.id)}" aria-label="${esc(c.name)}${on?'，使用中':'，切換到這台'}"><small>${esc(l.small)}</small><b>${esc(l.big)}</b>${on?'<em>使用中</em>':''}${w==='own'?`<img src="${esc(c.photo)}" alt="">`:w==='photo'?wimg(c,500,'').replace('class="cut ','class="cut gi '):snap(c)||cv(shape(c),paintOf(c),{ref:1})}</button><div class="gb"><span class="n">${nf(usage(c).now)} km${gst(c)}</span><button data-a="look:${esc(c.id)}">車色與照片</button><button data-a="editcar:${esc(c.id)}">編輯</button></div></div>`}).join('')}
-<button class="nwc" data-a="newcar">${ic('plus')}新增車輛</button></div></header>`,`${canInst()?band('install','add','放到手機桌面',pho().ios?'紀錄才不會被 Safari 清掉，也能全螢幕':'像 App 一樣全螢幕開啟'):''}
-<h2>顯示模式</h2><div class="seg">${[['light','淺色'],['dark','深色'],['auto','跟隨手機']].map(([k,t])=>`<button data-a="mode:${k}" aria-pressed="${mode===k}">${t}</button>`).join('')}</div>
+function garage(){return wrap(`<header class="hero slim bay"><div class="in"><div class="garb"><h1>車庫</h1><button class="rd" data-a="me" aria-label="個人資訊，${esc(ustat()[0])}">${ava()}</button></div>${cars.map(c=>{const l=label(c),on=c.id===car().id,w=viewOf(c);return`<div class="gc" style="${tvar(paintOf(c))}"><button class="gt" data-a="use:${esc(c.id)}" aria-label="${esc(c.name)}${on?'，使用中':'，切換到這台'}"><small>${esc(l.small)}</small><b>${esc(l.big)}</b>${on?'<em>使用中</em>':''}${w==='own'?`<img src="${esc(c.photo)}" alt="">`:w==='photo'?wimg(c,500,'').replace('class="cut ','class="cut gi '):snap(c)||cv(shape(c),paintOf(c),{ref:1})}</button><div class="gb"><span class="n">${nf(usage(c).now)} km${gst(c)}</span><button data-a="look:${esc(c.id)}">車色與照片</button><button data-a="editcar:${esc(c.id)}">編輯</button></div></div>`}).join('')}
+<button class="nwc" data-a="newcar">${ic('plus')}新增車輛</button></div></header>`,`${canInst()?band('install','add','放到手機桌面',pho().ios?'紀錄才不會被 Safari 清掉，也能全螢幕':'像 App 一樣全螢幕開啟'):''}<div class="pan bnds">${band('me','usr','個人資訊',SA?GA?esc(GA.e):'目前是遊客，可以綁定 Google 備份':'Claude 帳號')}${band('cfg','cfg','設定','顯示、提醒、備份與版本')}</div>`)}
+function setpage(){const B=Object.keys(D.CAT),cnt=f=>B.filter(f).reduce((t,b)=>t+D.CAT[b].length,0),tw=b=>!D.INFO[b]?.cn,Z=tally(B),L3=Object.values(LK).filter(e=>e[1]).length,LP2=Object.values(LK).filter(e=>e[0]).length;return wrap(`<header class="hero slim"><div class="in">${sbar('<h1 class="nm">設定</h1>')}</div></header>`,`<h2>顯示模式</h2><div class="seg">${[['light','淺色'],['dark','深色'],['auto','跟隨手機']].map(([k,t])=>`<button data-a="mode:${k}" aria-pressed="${mode===k}">${t}</button>`).join('')}</div>
+<h2>開啟時先看</h2>${sgs('pstart','開啟時先看',PF.start,[['home','總覽'],['lib','圖鑑'],['log','紀錄'],['car','車庫']])}
+<h2>提醒</h2><p class="mut sm" style="margin-bottom:10px">保養提早多久列進「快到了」。目前最多提早 ${nf(LDS[PF.lead][0])} 公里或 ${LDS[PF.lead][2]} 天。</p>${sgs('plead','提早多久提醒',PF.lead,[['s','晚一點'],['m','一般'],['l','早一點']])}<div class="pan" style="margin-top:12px">${swr('pop','cal','開啟時跳出提醒','有該安排的事時，每天最多一次')}${SA&&GA?swr('auto','cld','自動備份到 Google','連線後，新的紀錄會自己備份'):''}</div>
 ${Object.keys(cus()).length?`<h2>自訂項目</h2><p class="mut sm" style="margin-bottom:10px">名稱重複時可以併入標準項目，舊紀錄會跟著歸類。</p>${pan(Object.entries(cus()).map(([id,x])=>`<button class="row" data-a="merge:${esc(id)}"><i class="bx">${ic(x.s)}</i><span><b>${esc(x.n)}</b></span><span class="v w">${x.to?'已併入 '+esc(part(x.to).n):'整理'}</span></button>`).join(''))}`:''}
-<h2>備份與搬移</h2><p class="mut sm">${SA?'資料只存在這支手機。換手機或清除瀏覽器資料前，先匯出備份。':'資料存在你的 Claude 帳號。要搬到免登入版，先匯出備份，再到那邊還原。'}</p><div class="chips"><button data-a="json">匯出備份</button><button data-a="imp">還原備份</button><button data-a="csv">匯出 CSV</button></div><p class="sm" id="io" role="status"></p>${SA?band('snaps','cal','自動備份','每天自動留一份在手機裡，誤刪時可以退回去'):''}
+<h2>備份與搬移</h2><p class="mut sm">${SA?GA?'紀錄已綁定 Google 備份。也可以另外匯出一份自己保管。':'資料只存在這支手機。換手機或清除瀏覽器資料前，先匯出備份，或綁定 Google 備份。':'資料存在你的 Claude 帳號。要搬到免登入版，先匯出備份，再到那邊還原。'}</p><div class="chips"><button data-a="json">匯出備份</button><button data-a="imp">還原備份</button><button data-a="csv">匯出 CSV</button></div><p class="sm" id="io" role="status"></p>${SA?band('me','cld','Google 帳號',GA?esc(GA.e):'目前是遊客，還沒綁定')+band('snaps','cal','手機裡的備份','每天自動留一份在手機裡，誤刪時可以退回去'):''}
 <details class="outs"${SA&&chk&&old()?' open':''}><summary>車款資料庫<small>${nf(cnt(()=>1))} 個世代${chk?'，'+esc(chk.slice(5).replace('-','/'))+' 更新':''}</small></summary><div class="db"><p><span>台灣圖鑑</span><b>${B.filter(tw).length} 個品牌、${nf(cnt(tw))} 個世代</b></p><p><span>大陸圖鑑</span><b>${B.filter(b=>!tw(b)).length} 個品牌、${nf(cnt(b=>!tw(b)))} 個世代</b></p>${LP2?`<p><span>實車照片</span><b>${nf(LP2)} 個世代</b></p><p><span>可轉動 3D</span><b>${nf(L3)} 個世代</b></p>`:''}<p><span>官方召回</span><b>${nf(RC.length)} 件</b></p>${VF.checked?`<p><span>已交叉核實</span><b>${nf(Z[2])} 個世代</b></p><p><span>單一來源</span><b>${nf(Z[1])} 個世代</b></p><p><span>待核實</span><b>${nf(Z[0])} 個世代</b></p>`:''}</div>${SA&&chk?`<p class="sm" style="margin-top:10px;color:${old()?'var(--red)':'var(--mut)'}">${old()?`自動更新停在 ${esc(chk)}，請到 GitHub 看原因。`:`每週自動更新，上次 ${esc(chk)}${VF.checked?`，交叉核對 ${esc(VF.checked)}`:''}。`}${REPO?` <a href="https://github.com/${esc(REPO)}/actions" rel="noopener">更新紀錄</a>`:''}</p>`:''}${ups.slice(0,3).map(u=>`<p class="mut sm" style="margin-top:6px">${esc(u.date)}　${esc(u.note)}</p>`).join('')}
 <p class="mut sm" style="margin-top:8px">年份與配置為約略值。車圖依每款車的長、高、軸距與車身形式產生，不是原廠造型的一比一重現；真實外觀請看 3D 或實車照片。</p></details>${verb()}${SA?'':'<div style="margin-top:16px"><claude-share></claude-share></div>'}`)}
 const dk=matchMedia('(prefers-color-scheme:dark)');
@@ -616,9 +623,9 @@ function skin(){const r=document.documentElement,g=tab==='lib'&&L.k&&L.p,c=cars.
 dk.addEventListener?.('change',skin);
 /* 萬一某一頁畫不出來：說清楚、讓人先把紀錄匯出，不要只剩空白 */
 function draw(){try{draw0()}catch(e){setTimeout(()=>{throw e});PK=null;$('view').className='p-new';$('view').innerHTML=`<div class="hero hello"><div class="in"><h1>這一頁打不開</h1><p>紀錄都還在手機裡。先匯出一份，再重新開啟；還是不行的話，退回之前的自動備份。</p><button class="pri" data-a="reload">重新開啟</button><button class="alt" data-a="raw">匯出紀錄</button>${SA?'<button class="alt" data-a="snaps">退回自動備份</button>':''}</div></div>`}}
-function draw0(){skin();document.querySelectorAll('nav [data-a^=tab]').forEach(b=>b.dataset.a==='tab:'+tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- if(!got.cars||!got.records)return;const c=car();$('add').disabled=!c;$('view').className='p-'+(c||tab==='lib'||tab==='car'?tab:'new');
- const h=tab==='lib'?lib():tab==='car'?garage():!c?`<div class="hero hello"><div class="in">${stage({brand:'BMW',model:'5 系列',gen:'F10',eng:'n47',paint:'white',view:'draw'},{st:1})}<h1>先選你的車</h1><p>選好品牌、年份和引擎，就會列出保養項目、通病與維修價格，車圖也會跟著換。</p><button class="pri" data-a="newcar">選擇車款</button>${canInst()&&pho().ios?'<button class="alt" data-a="install">先放到手機桌面（建議）</button>':''}<button class="alt" data-a="tab:lib">先逛車款圖鑑</button>${canInst()&&!pho().ios?'<button class="alt" data-a="install">放到手機桌面</button>':''}${SA?'<button class="lnk" data-a="imp">有備份？從這裡還原</button>':''}</div></div>`:{home,log,mine:doss}[tab](c),k=[tab,L.k,L.b,!!L.q,c?.id].join('|');
+function draw0(){skin();document.querySelectorAll('nav [data-a^=tab]').forEach(b=>b.dataset.a==='tab:'+(tab==='me'||tab==='set'?'car':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(!got.cars||!got.records)return;const c=car();$('add').disabled=!c;$('view').className='p-'+(c||['lib','car','me','set'].includes(tab)?tab:'new');
+ const h=tab==='lib'?lib():tab==='car'?garage():tab==='me'?mepage():tab==='set'?setpage():!c?`<div class="hero hello"><div class="in">${stage({brand:'BMW',model:'5 系列',gen:'F10',eng:'n47',paint:'white',view:'draw'},{st:1})}<h1>先選你的車</h1><p>選好品牌、年份和引擎，就會列出保養項目、通病與維修價格，車圖也會跟著換。</p><button class="pri" data-a="newcar">選擇車款</button>${canInst()&&pho().ios?'<button class="alt" data-a="install">先放到手機桌面（建議）</button>':''}<button class="alt" data-a="tab:lib">先逛車款圖鑑</button>${canInst()&&!pho().ios?'<button class="alt" data-a="install">放到手機桌面</button>':''}${SA?'<button class="lnk" data-a="me">用過愛車庫？從 Google 還原</button><button class="lnk" data-a="imp">有備份檔？從這裡還原</button>':''}</div></div>`:{home,log,mine:doss}[tab](c),k=[tab,L.k,L.b,!!L.q,c?.id].join('|');
  paint2($('view'),h,k===PK);PK=k;hang($('view'));if(tab==='home'&&c){roll();lights()}mini()}
 let PK=null;const LH=new WeakMap();
 /* 同一頁重畫時只換有變的節點，圖片、車圖、捲動位置與輸入中的字都不動 */
@@ -1094,9 +1101,9 @@ const sq=async(w,f)=>{const d=await sdb();return new Promise((r,j)=>{const t=d.t
 const sall=async()=>(await sq(0,s=>s.getAll())).sort((a,b)=>b.t-a.t),scnt=j=>{try{const o=JSON.parse(j);return[Object.keys(o.cars||{}).length,Object.keys(o.records||{}).length]}catch{return[0,0]}};
 async function bksnap(tag=''){if(!SA||!db?.raw)return;clearTimeout(ST2);ST2=0;try{const j=db.raw(),n=scnt(j);if(!n[0])return;const a=await sall(),k=today()+(tag&&tag+Date.now());if(a[0]?.j===j){if(!tag||a[0].k.length>10)return;await sq(1,s=>s.delete(a[0].k));a.shift()}await sq(1,s=>s.put({k,t:Date.now(),j,n}));for(const x of a.filter(x=>x.k!==k).slice(13))await sq(1,s=>s.delete(x.k))}catch{}}
 const snapLater=()=>{clearTimeout(ST2);ST2=setTimeout(bksnap,4000)};document.addEventListener('visibilitychange',()=>{if(document.hidden&&ST2)bksnap()});
-async function heal(){BADF=0;let a;try{a=(await sall())[0]}catch{}if(!a)return warn('手機裡的存檔讀不出來。請到車庫用備份檔還原。');db.load(a.j);toast(`存檔讀不出來，已換回 ${sday(a)} 的自動備份`)}
+async function heal(){BADF=0;let a;try{a=(await sall())[0]}catch{}if(!a)return warn('手機裡的存檔讀不出來。請到設定用備份檔還原。');db.load(a.j);toast(`存檔讀不出來，已換回 ${sday(a)} 的自動備份`)}
 const sday=x=>{const d=new Date(x.t),n=day(today())-day([d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'));return(n===0?'今天':n===1?'昨天':d.getMonth()+1+'/'+d.getDate())+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
-SH.snaps=()=>hd('自動備份','<p class="mut sm">存在這支手機裡，用來救回誤刪的紀錄。換手機還是要用「匯出備份」。</p>')+(SNP.length?pan(SNP.map(x=>`<div class="row"><i class="bx">${ic('cal')}</i><span><b>${sday(x)}</b><small>${x.n[0]} 台車、${x.n[1]} 筆紀錄</small></span>${x.j===db.raw()?'<span class="mut sm nw">就是現在</span>':`<button class="cad" data-a="snapr:${esc(x.k)}">退回</button>`}</div>`).join(''),'flat'):'<div class="none"><p>還沒有自動備份</p><p class="mut sm">存過第一筆資料後就會開始留。</p></div>');
+SH.snaps=()=>hd('手機裡的備份','<p class="mut sm">存在這支手機裡，用來救回誤刪的紀錄。換手機要用 Google 備份或「匯出備份」。</p>')+(SNP.length?pan(SNP.map(x=>`<div class="row"><i class="bx">${ic('cal')}</i><span><b>${sday(x)}</b><small>${x.n[0]} 台車、${x.n[1]} 筆紀錄</small></span>${x.j===db.raw()?'<span class="mut sm nw">就是現在</span>':`<button class="cad" data-a="snapr:${esc(x.k)}">退回</button>`}</div>`).join(''),'flat'):'<div class="none"><p>還沒有自動備份</p><p class="mut sm">存過第一筆資料後就會開始留。</p></div>');
 /* ── 版本 ── */
 const VM=document.querySelector('meta[name=ver]'),verb=()=>SA&&VM?`<button class="verb" data-a="upd"><span>版本 ${esc((VM.dataset.d||'').replace(/^\d+-0?/,'').replace(/-0?/,'/'))}</span><b>${NV?'有新版，點這裡更新':'檢查更新'}</b></button>`:'';
 Object.assign(A,{
@@ -1535,7 +1542,7 @@ $('ask').addEventListener('click',e=>{if(e.target===$('ask'))$('ask').close()});
 {let p=null;const d=$('dlg');d.addEventListener('touchstart',e=>{const h=e.target.closest('.hd');p=e.touches.length===1&&(h||d.scrollTop<=0&&!e.target.closest('.scr,.sw,.rail,input,textarea'))&&d.scrollTop<=0?{y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now(),d:0,on:!!h}:null},{passive:true});
 d.addEventListener('touchmove',e=>{if(!p)return;const y=e.touches[0].clientY-p.y,x=Math.abs(e.touches[0].clientX-p.x);if(!p.d&&(y<6||x>y)){if(y<-4||x>12)p=null;return}p.d=Math.max(0,y-6);if(e.cancelable)e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${p.d}px)`},{passive:false});
 const end=()=>{if(!p)return;const{d:m,t}=p;p=null;if(!m)return;d.style.transition='transform .2s cubic-bezier(.2,.8,.3,1)';if(m>130||m>50&&m/(Date.now()-t)>.55){if(dirty&&['rec','prt','car','base','iv'].includes(V?.t)){d.style.transform='';return quit()}d.style.transform='translateY(100%)';setTimeout(()=>{close();d.style.transition=''},170)}else{d.style.transform='';setTimeout(()=>d.style.transition='',210)}};d.addEventListener('touchend',end);d.addEventListener('touchcancel',end)}
-function pop(force){const c=car(),t=today();if(!c||$('dlg').open||!calc(c).some(x=>x.s<2)&&!dhot(c).length)return;const sig=c.id+':'+[...dhot(c).map(x=>x.id+x.s),...calc(c).filter(x=>x.s<2).map(x=>x.id+x.s)].sort().join();try{if(!force){if(localStorage.getItem('car-pop')===t)return;const o=JSON.parse(localStorage.getItem('car-pop2')||'{}');if(o.s===sig&&day(t)-o.d<7)return}localStorage.setItem('car-pop',t);localStorage.setItem('car-pop2',JSON.stringify({s:sig,d:day(t)}))}catch{}show({t:'pop'})}
+function pop(force){const c=car(),t=today();if(!c||!force&&!PF.pop||$('dlg').open||!calc(c).some(x=>x.s<2)&&!dhot(c).length)return;const sig=c.id+':'+[...dhot(c).map(x=>x.id+x.s),...calc(c).filter(x=>x.s<2).map(x=>x.id+x.s)].sort().join();try{if(!force){if(localStorage.getItem('car-pop')===t)return;const o=JSON.parse(localStorage.getItem('car-pop2')||'{}');if(o.s===sig&&day(t)-o.d<7)return}localStorage.setItem('car-pop',t);localStorage.setItem('car-pop2',JSON.stringify({s:sig,d:day(t)}))}catch{}show({t:'pop'})}
 /* 自己的照片：縮小後存在這支手機 */
 $('phfile').onchange=e=>{const f=e.target.files[0],id=W3?.id;e.target.value='';if(!f||!id)return;const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);er('這張照片讀不到，請換一張。')};im.onload=async()=>{const k=Math.min(1,(SA?1100:640)/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>(SA?42e4:12e4)&&q>.35)d=c.toDataURL('image/jpeg',q-=.12);if(await patch(x=>{x.photo=d;x.view='own'},id)&&$('vwr').open)seeDraw('own')};im.src=u};
 document.querySelectorAll('nav [data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.i)));
@@ -1544,11 +1551,116 @@ let NV=0;addEventListener('newver',()=>{NV=1;if(document.hidden&&!busyUI())retur
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(NV&&!busyUI())location.reload();return}wake()});setInterval(()=>{if(!document.hidden)wake()},6e4);
 /* App 開著過夜：日期、提醒、資料都要跟著更新 */
 function wake(){if(SA&&db?.sync)db.sync();if(DAY===today())return;DAY=today();NOW=+DAY.slice(0,4);if(!got.cars||!got.records)return;if(busyUI())return soft();draw();pop();PULL?.()}
+/* ── 個人化設定：只存在這支手機 ── */
+Object.assign(IC,{usr:'<circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.7-3.9 3.7-6 7.4-6s6.7 2.1 7.4 6"/>',cfg:'<path d="M4 7h9M17.4 7H20M4 17h2.6M11 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.8" cy="17" r="2.2"/>',cld:'<path d="M7.2 18.6a4.2 4.2 0 0 1-.5-8.4 5.6 5.6 0 0 1 10.8 1.1 3.7 3.7 0 0 1-.6 7.3z"/><path d="M12 16.2v-4.6M10 13.4l2-2 2 2"/>',out:'<path d="M10 4.5H5v15h5M14.5 8l4 4-4 4M18.2 12H9.4"/>'});
+const PFD={nick:'',start:'home',lead:'m',pop:1,auto:1};let PF={...PFD};
+try{const o=ox(JSON.parse(localStorage.getItem('car-pf')||'{}'));PF={nick:sx(o.nick,20),start:['home','lib','log','car'].includes(o.start)?o.start:'home',lead:['s','m','l'].includes(o.lead)?o.lead:'m',pop:o.pop===0?0:1,auto:o.auto===0?0:1}}catch{}
+const pfs=o=>{PF={...PF,...o};try{localStorage.setItem('car-pf',JSON.stringify(PF))}catch{toast('手機空間不夠，設定沒有存成功')}const y=scrollY;draw();scrollTo(0,y)};
+/* 提早多久算「快到了」：公里、佔週期比例、到期前幾天、推算日前幾天 */
+const LDS={s:[700,.1,14,10],m:[1500,.15,30,21],l:[3000,.3,60,45]};
+if(SA&&!/^[?&]go=/.test(location.search))tab=PF.start;
+
+/* ── Google 帳號與雲端備份 ──
+   只用 drive.file 權限：看得到的只有這個 App 自己建立的檔案。登入憑證只放在記憶體，關掉 App 就沒了 */
+const GID='1016917820788-dlql1mj2ku5gsme8ssoacbol7b47i81c.apps.googleusercontent.com',GSC='https://www.googleapis.com/auth/drive.file',GAPI='https://www.googleapis.com/';
+let GA=null,GT=null,GC=null,GL=null,GW=null,GB='',GE='',GTM=0;
+try{const o=JSON.parse(localStorage.getItem('car-g')||'null');if(o&&typeof o.e==='string'&&o.e)GA={e:sx(o.e),n:sx(o.n,60),last:+o.last||0,...(typeof o.nk==='string'?{nk:sx(o.nk,20)}:{})}}catch{}
+const gon=()=>!!GT&&GT.x>Date.now(),gsave=()=>{try{GA?localStorage.setItem('car-g',JSON.stringify(GA)):localStorage.removeItem('car-g')}catch{}},gd=()=>{if(['me','home','car','set'].includes(tab)&&!$('dlg').open)draw()};
+class GX extends Error{constructor(m,k=''){super(m);this.k=k}}
+const gload=()=>GL||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onerror=()=>{GL=null;s.remove();no(new GX('連不上 Google，請確認網路'))};s.onload=()=>{try{GC=google.accounts.oauth2.initTokenClient({client_id:GID,scope:GSC,callback:r=>GW?.end(r),error_callback:e=>GW?.end({error:e.type})});ok()}catch{GL=null;no(new GX('Google 登入元件載入失敗'))}};document.head.append(s)});
+const GEM={popup_failed_to_open:'登入視窗打不開，請允許彈出視窗',popup_closed:'登入視窗關掉了，沒有完成',access_denied:'你沒有同意授權，所以沒有連接'};
+/* 一定要在手指點下去的當下開視窗，所以元件要先載好 */
+const gtok=(prompt,hint)=>new Promise((ok,no)=>{GW?.end({error:'again'});const w=GW={end(r){if(GW!==w)return;clearTimeout(w.t);GW=null;if(r.error)return no(new GX(GEM[r.error]||'Google 登入沒有完成（'+sx(r.error,60)+'）',r.error==='again'?'again':''));if(!String(r.scope||'').split(' ').includes(GSC))return no(new GX('沒有勾選雲端硬碟權限，無法備份。請再登入一次並勾選'));ok({t:r.access_token,x:Date.now()+(+r.expires_in||0)*1e3-6e4})}};w.t=setTimeout(()=>w.end({error:'等了兩分鐘沒有回應'}),12e4);try{GC.requestAccessToken({prompt,...(hint?{login_hint:hint}:{})})}catch{w.end({error:'popup_failed_to_open'})}});
+async function gapi(u,o={}){if(!gon())throw new GX('要重新連接 Google','auth');let r;try{r=await fetch(GAPI+u,{...o,headers:{authorization:'Bearer '+GT.t,...o.headers},signal:AbortSignal.timeout?.(9e4)})}catch{throw new GX('連不上 Google，請確認網路')}
+ if(r.ok)return r;const j=await r.json().catch(()=>null),w=j?.error?.errors?.[0]?.reason||'';if(r.status===401){GT=null;throw new GX('要重新連接 Google','auth')}throw new GX(w==='storageQuotaExceeded'?'你的 Google 雲端硬碟空間滿了':r.status===429||/rateLimit/i.test(w)||r.status>=500?'Google 現在比較忙，晚點再試':`雲端硬碟沒有回應（${r.status}）`)}
+const glist=async k=>{const a=[];let p='';do{const j=await(await gapi('drive/v3/files?'+new URLSearchParams({q:`appProperties has { key='cc' and value='${k}' } and trashed=false`,orderBy:'createdTime',pageSize:'1000',fields:'nextPageToken,files(id,headRevisionId,appProperties)',...(p?{pageToken:p}:{})}))).json();a.push(...(j.files||[]));p=j.nextPageToken}while(p);return a};
+const gput=async(id,meta,body,type)=>{const B='cc'+uid()+uid();return(await gapi(`upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart&fields=id,headRevisionId`,{method:id?'PATCH':'POST',headers:{'content-type':'multipart/related; boundary='+B},body:new Blob([`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${B}\r\nContent-Type: ${type}\r\n\r\n`,body,`\r\n--${B}--`])})).json()};
+/* 每筆資料的指紋：鍵的順序不同也算一樣 */
+const stab=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stab).join()+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stab(v[k])).join()+'}':JSON.stringify(v)??'null',hsh=v=>{const s=stab(v);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(36)+(a>>>0).toString(36)};
+const gflat=s=>{const m=new Map(),j=ox(JSON.parse(s));for(const[c,k]of[['cars','c'],['records','r']])for(const[id,d]of Object.entries(ox(j[c])))if(/^[\w-]{1,60}$/.test(id))m.set(k+'/'+id,d);const p=ox(ox(ox(j.settings).parts).list);if(Object.keys(p).length)m.set('s/parts',{list:p});return m};
+const gbase=()=>{try{const o=JSON.parse(localStorage.getItem('car-gm')||'null');if(o&&GA&&o.e===GA.e)return new Map(Object.entries(ox(o.h)))}catch{}return new Map()};
+/* 還沒備份的有幾筆 */
+let GP={};const gpend=()=>{if(!GA||!db?.raw)return 0;const r=db.raw();let b='';try{b=localStorage.getItem('car-gm')||''}catch{}if(GP.r===r&&GP.b===b&&GP.e===GA.e&&GP.k===PF.nick+'|'+GA.nk)return GP.n;let n=0;try{const L=gflat(r),B=gbase();for(const[k,v]of L)if(B.get(k)!==hsh(v))n++;if(L.size)for(const k of B.keys())if(!L.has(k))n++}catch{}if(PF.nick!==(GA.nk||''))n++;GP={r,b,e:GA.e,k:PF.nick+'|'+GA.nk,n};return n};
+/* 雲端檔和「匯出備份」同一種格式，自己下載下來也能還原 */
+const gread=t=>{let j;try{j=JSON.parse(t)}catch{}const ok=x=>x&&typeof x==='object'&&/^[\w-]{1,60}$/.test(x.id)&&x.id!=='__proto__',s=ox(j?.sync);if(!j||!Array.isArray(j.cars)||!Array.isArray(j.records)||!s.v)throw new GX('雲端的備份檔讀不懂，為了安全沒有動它');if(s.v>1)throw new GX('雲端的備份是比較新的版本，請先更新愛車庫');
+ const m=new Map(),put=(k,a)=>{for(const x of a){if(!ok(x))throw new GX('雲端的備份檔有壞掉的資料，為了安全沒有動它');const{id,...d}=x;m.set(k+'/'+id,d)}};put('c',j.cars);put('r',j.records);const p=ox(j.parts);if(Object.keys(p).length)m.set('s/parts',{list:p});return{m,del:new Map(Object.entries(ox(s.del))),nick:sx(s.nick,20)}};
+const gwrite=(m,del,nick)=>{const a=k=>[...m].filter(([x])=>x.startsWith(k)).map(([x,d])=>({...d,id:x.slice(2)}));return JSON.stringify({v:3,cars:a('c/'),records:a('r/'),parts:m.get('s/parts')?.list||{},sync:{v:1,at:new Date().toISOString(),del:Object.fromEntries(del),nick}})};
+/* 逐筆合併：B 是上次兩邊一致時的指紋。雲端少了一筆不代表刪除，要有刪除記號才算 */
+function gmerge(L,C,B,del0){const M=new Map(),del=new Map(del0);if(![...L.keys()].some(k=>k.startsWith('c/')))B=new Map();
+ const two=(k,l,c)=>k==='s/parts'?{list:{...c.list,...l.list}}:k.startsWith('c/')&&String(c.odoDate)>String(l.odoDate)?c:l;
+ for(const k of new Set([...L.keys(),...C.keys()])){const l=L.get(k),c=C.get(k),b=B.get(k),hl=l&&hsh(l),hc=c&&hsh(c);
+  if(l&&c)M.set(k,hl===hc?l:b&&b===hl?c:b&&b===hc?l:two(k,l,c));
+  else if(l){if(del.has(k)&&b&&b===hl)continue;M.set(k,l)}
+  else if(b&&b===hc)del.set(k,today());else M.set(k,c)}
+ for(const k of M.keys())del.delete(k);return{M,del}}
+const gdiff=(a,b)=>{let n=0;for(const[k,v]of a)if(!b.has(k)||hsh(b.get(k))!==hsh(v))n++;for(const k of b.keys())if(!a.has(k))n++;return n};
+const gnum=m=>{let c=0,r=0;for(const k of m.keys())k[0]==='c'?c++:k[0]==='r'&&r++;return[c,r]},gtxt=m=>{const[c,r]=gnum(m);return`${c} 台車、${r} 筆紀錄`};
+const yes=(t,m,ok,no)=>new Promise(r=>{ask(t,m,ok,()=>r(true),no);$('ask').addEventListener('close',()=>setTimeout(()=>r(false),50),{once:true})});
+const gsay=m=>{GB=m;gd()};
+async function gsync(quiet){if(GB||!GA||!db?.raw)return;GE='';clearTimeout(GTM);const who=GA.e,same=()=>{if(GA?.e!==who)throw new GX('','again')};gsay('正在看雲端的備份…');
+ try{let agreed=false,got2=0;
+  for(let n=0;;n++){if(n>3)throw new GX('另一支手機也正在備份，晚點再試');
+   const F0=await glist('data'),C=new Map(),del=new Map();let nick='';for(const f of F0){const o=gread(await(await gapi(`drive/v3/files/${f.id}?alt=media`)).text());for(const[k,v]of o.m)if(!C.has(k))C.set(k,v);for(const[k,v]of o.del)del.set(k,v);nick||=o.nick}
+   for(const k of C.keys())del.delete(k);same();
+   const L0=gflat(db.raw()),B0=gbase(),has=gnum(L0)[0]>0;
+   if(!agreed&&C.size&&(!has||!B0.size)&&gdiff(L0,C)){if(quiet){GE='雲端的備份和手機不一樣，請按「立即備份」確認';return}GB='等你確認…';gd();
+    if(!await yes(has?'和雲端的備份合併？':'從雲端還原？',has?`雲端有 ${gtxt(C)}，這支手機有 ${gtxt(L0)}。合併後兩邊都會有全部的紀錄，不會整份蓋掉。`:`雲端有 ${gtxt(C)}，會放進這支手機。`,has?'合併':'還原','先不要')){GE='還沒有備份，紀錄都沒有動';return}agreed=true}
+   same();await bksnap('b');
+   /* 從這裡到寫進手機都不等待，使用者剛存的紀錄不會被漏掉 */
+   const raw=db.raw(),L=gflat(raw),{M,del:D2}=gmerge(L,C,gbase(),del),mine=gdiff(M,L);
+   if(mine){const j=ox(JSON.parse(raw));j.cars={};j.records={};for(const[k,d]of M)if(k[0]==='c')j.cars[k.slice(2)]=d;else if(k[0]==='r')j.records[k.slice(2)]=d;const p=M.get('s/parts');j.settings={...ox(j.settings),...(p?{parts:{...ox(ox(j.settings).parts),...p}}:{})};try{db.load(JSON.stringify(j))}catch{throw new GX('手機的儲存空間不夠，雲端的紀錄放不進來')}got2+=mine}
+   if(nick!==PF.nick&&(GA.nk===undefined?!PF.nick:PF.nick===GA.nk)&&F0.length)pfs({nick});const nk=PF.nick;
+   /* 照片一張只傳一次；先傳照片再傳紀錄 */
+   const ids=[...new Set([...M].filter(([k])=>k[0]==='r').flatMap(([,d])=>Array.isArray(d.ph)?d.ph:[]))].filter(i=>/^[\w-]{1,60}$/.test(i));
+   if(ids.length){const P=new Map((await glist('photo')).map(f=>[f.appProperties?.pid,f.id]));let i=0;for(const id of ids){i++;same();const r=await pq(0,s=>s.get(id)).catch(()=>null);if(r?.b&&!P.has(id)){gsay(`正在備份照片 ${i}／${ids.length}`);await gput('',{name:'愛車庫照片 '+id+'.jpg',mimeType:'image/jpeg',appProperties:{cc:'photo',pid:id}},new Blob([r.b]),'image/jpeg')}
+     else if(!r?.b&&P.has(id)){gsay(`正在下載照片 ${i}／${ids.length}`);const b=await(await gapi(`drive/v3/files/${P.get(id)}?alt=media`)).arrayBuffer();try{await pq(1,s=>s.put({id,b,t:Date.now()}))}catch{throw new GX('手機空間不夠，照片沒有全部下載')}got2++}}}
+   same();const up=gdiff(M,C)||D2.size!==del.size||nick!==nk||F0.length!==1;
+   if(up&&(M.size||F0.length)){gsay('正在備份到雲端…');if(F0[0]){const h=await(await gapi(`drive/v3/files/${F0[0].id}?fields=headRevisionId`)).json();if(h.headRevisionId!==F0[0].headRevisionId)continue}
+    await gput(F0[0]?.id||'',{name:'愛車庫備份.json',mimeType:'application/json',appProperties:{cc:'data'}},gwrite(M,D2,nk),'application/json');
+    /* 兩支手機同時第一次備份會各建一份：內容已經併進第一份，多的移到垃圾桶 */
+    for(const f of F0.slice(1))await gapi('drive/v3/files/'+f.id,{method:'PATCH',headers:{'content-type':'application/json'},body:'{"trashed":true}'})}
+   same();localStorage.setItem('car-gm',JSON.stringify({e:who,h:Object.fromEntries([...M].map(([k,v])=>[k,hsh(v)]))}));GA.last=Date.now();if(M.size||F0.length)GA.nk=nk;gsave();try{localStorage.setItem('car-bk',today())}catch{}
+   if(!quiet)toast(!M.size?'已連接，新增車輛後就會開始備份':got2?'已備份，也把雲端的紀錄放進來了':'已備份到雲端');return}
+ }catch(e){if(e.k!=='again'){GE=e instanceof GX?e.message:'備份沒有完成，請再試一次';if(!quiet)toast(GE)}}finally{GB='';gd();if(gon()&&gpend()&&!GE)gauto()}}
+/* 存了新紀錄，而且這次開啟後連接過 Google，就在背景備份 */
+const gauto=()=>{clearTimeout(GTM);if(GA&&PF.auto&&gon())GTM=setTimeout(()=>GB?gauto():gpend()&&gsync(1),12e3)};
+async function gcon(pick){if(GB&&!GW)return;GE='';if(!GC){gsay('正在載入 Google 登入…');try{await gload()}catch(e){GE=e.message}GB='';if(!GE&&!navigator.userActivation?.isActive)GE='準備好了，請再按一次';if(GE)return gd()}
+ GB='等你在 Google 視窗登入…';gd();let ok=0;
+ try{const t=await gtok(pick?'select_account':'',pick?'':GA?.e);GT=t;const u=(await(await gapi('drive/v3/about?fields=user(displayName,emailAddress)')).json()).user;if(!u?.emailAddress){GT=null;throw new GX('讀不到帳號，請再試一次')}
+  if(GA&&GA.e!==u.emailAddress&&!await yes('換成這個帳號？',`${esc(u.emailAddress)}<br>之後會備份到這個帳號，手機裡現有的紀錄也會放進去。原本帳號 ${esc(GA.e)} 的備份會留著。`,'換帳號','不要換')){GT=null;GE='沒有換帳號，仍然是原本的帳號'}
+  else{GA={e:u.emailAddress,n:sx(u.displayName,60),last:GA?.e===u.emailAddress?GA.last:0,...(GA?.e===u.emailAddress&&GA.nk!==undefined?{nk:GA.nk}:{})};gsave();ok=1}
+ }catch(e){if(e.k==='again')return;GE=e instanceof GX?e.message:'登入沒有完成，請再試一次'}
+ GB='';if(ok)await gsync();else gd()}
+
+/* ── 個人資訊 ── */
+const uname=()=>PF.nick||GA?.n||(SA?'遊客':'我'),ava=(c='')=>`<span class="ava ${c}" aria-hidden="true">${PF.nick||GA?.n?esc([...uname()][0].toUpperCase()):ic('usr')}</span>`;
+const gago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':m<43200?Math.floor(m/1440)+' 天前':new Date(t).toLocaleDateString('zh-TW')};
+const ustat=()=>!SA?['Claude 帳號','n2']:GA?['已綁定 Google','n2']:['遊客身分',''];
+const sbar=t=>`<div class="bar"><button class="back" data-a="up">${ic('bk')}返回</button></div>`+t;
+function mepage(){const n=gpend(),on=gon(),[s,k]=ustat(),ph=new Set(recs.flatMap(r=>r.ph||[])).size,cost=recs.reduce((t,r)=>t+(+r.cost||0),0);if(SA&&!GC&&navigator.onLine)gload().catch(()=>{});
+ return`<header class="hero slim"><div class="in">${sbar(`<div class="meh">${ava('big')}<div><h1 class="nm">${esc(uname())}</h1><p class="sub">${GA?esc(GA.e):SA?'沒有登入，資料只在這支手機':'資料存在你的 Claude 帳號'}</p></div></div>`)}</div></header><div class="sheet"><div class="in">
+<h2 class="sp">帳號<span class="vt ${k}">${s}</span></h2>
+${!SA?'<div class="pan pad"><p>你正在 Claude 裡使用愛車庫，紀錄跟著 Claude 帳號走，不需要另外綁定。</p></div>':GA?`<div class="pan"><div class="row"><i class="bx">${ic('usr')}</i><span><b>${esc(GA.n||'Google 帳號')}</b><small>${esc(GA.e)}</small></span></div><div class="row"><i class="bx">${ic('cld')}</i><span><b>${GB?esc(GB):n?`${n} 筆變更還沒備份`:GA.last?'紀錄都備份好了':'還沒有備份'}</b><small>${GA.last?'上次備份：'+gago(GA.last):'還沒有備份過'}${GB?'':on?'　已連線':'　要備份時點一下連線'}</small></span></div></div>
+<p class="gerr" role="status">${esc(GE)}</p><button class="pri wide" data-a="gsync" ${GB&&!GW?'disabled':''}>${GW?'重新開啟 Google 登入':'立即備份'}</button>
+<div class="two gtw"><button data-a="gswitch" ${GB?'disabled':''}>切換帳號</button><button data-a="gout" ${GB&&!GW?'disabled':''}>登出</button></div>`:`<div class="pan pad"><p><b>你現在是遊客。</b>所有功能都能用，但紀錄只在這支手機，手機壞掉或遺失就找不回來。</p><p class="mut sm" style="margin-top:8px">綁定 Google 後，紀錄和照片會備份到你自己的雲端硬碟。愛車庫只看得到自己建立的檔案，看不到你其他的檔案。</p></div>
+<p class="gerr" role="status">${esc(GB||GE)}</p><button class="pri wide" data-a="gbind" ${GB&&!GW?'disabled':''}>${GW?'重新開啟 Google 登入':'綁定 Google 帳號'}</button><p class="mut sm" style="margin-top:10px">換新手機時，在這裡綁定同一個帳號就能還原。</p>`}
+<h2>個人資料</h2>${pan(`<button class="row" data-a="nick"><i class="bx">${ic('ed')}</i><span><b>暱稱</b></span><span class="v w">${esc(PF.nick||'還沒設定')}</span>${ic('ch')}</button><button class="row" data-a="cfg"><i class="bx">${ic('cfg')}</i><span><b>設定</b><small>顯示、提醒、備份與版本</small></span>${ic('ch')}</button>`)}
+<h2>我的紀錄</h2><div class="pan"><div class="fig"><div><b><i>${cars.length}</i> 台</b><span>車輛</span></div><div><b><i>${nf(recs.length)}</i> 筆</b><span>紀錄${ph?`、${ph} 張照片`:''}</span></div><div><b><i>${nf(cost)}</i> 元</b><span>累計花費</span></div></div></div>${SA?'<a href="privacy.html" style="display:block;text-align:center;margin-top:12px;padding:12px;font-size:15px;color:var(--mut)">隱私權政策</a>':''}</div></div>`}
+/* ── 設定 ── */
+const sgs=(a,l,v,O)=>`<div class="seg" role="group" aria-label="${l}">${O.map(([k,t])=>`<button data-a="${a}:${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`;
+const swr=(k,i,t,s)=>`<button class="row" role="switch" aria-checked="${!!PF[k]}" data-a="pfb:${k}"><i class="bx">${ic(i)}</i><span><b>${t}</b><small>${s}</small></span><i class="swt"></i></button>`;
+Object.assign(SH,{nick(){return hd('暱稱','<p class="mut sm">顯示在個人資訊頁。綁定 Google 時會一起備份。</p>')+`<label class="f">怎麼稱呼你<input id="pNick" maxlength="20" autocomplete="nickname" enterkeyhint="done" placeholder="${esc(GA?.n||'例如：阿泰')}" value="${esc(PF.nick)}"></label><div class="foot"><button class="pri" data-a="nicks">儲存</button></div>`}});
+Object.assign(A,{me(){go(()=>tab='me')},cfg(){go(()=>tab='set')},nick(){show({t:'nick'})},nicks(){const v=$('pNick').value.trim();close();pfs({nick:v});gauto()},
+pfb(k){pfs({[k]:PF[k]?0:1});if(k==='auto')gauto()},pstart(k){pfs({start:k})},plead(k){pfs({lead:k})},
+gbind(){gcon(1)},gswitch(){gcon(1)},gsync(){gon()?gsync():gcon(0)},
+gout(){const n=gpend();ask('登出 Google？',`這支手機的紀錄和雲端的備份都會留著，只是不再備份到雲端。${n?`<br><b>還有 ${n} 筆變更沒有備份。</b>`:''}`,'登出',()=>{GW?.end({error:'again'});GT=GA=null;GB=GE='';clearTimeout(GTM);gsave();try{localStorage.removeItem('car-gm')}catch{}draw();toast('已登出，現在是遊客身分')})}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GA)gd()});
+if(SA&&GA)setTimeout(()=>{if(navigator.onLine)gload().catch(()=>{})},4000);
 /* ── 啟動 ── */
 const hot=window.claude?.hot;hot?.snapshot(()=>JSON.parse(JSON.stringify({tab,cur,V,F,K,L})));
 /* 免登入版：資料存在這支手機 */
 function local(){const LS='car-care-v1',f={};let m={},raw=null;const read=()=>{const s=localStorage.getItem(LS)||'{}';if(s===raw)return m;try{const j=JSON.parse(s);if(!j||typeof j!=='object')throw 0;m=j;raw=s}catch{try{localStorage.setItem(LS+'-bad',s)}catch{}BADF=1}return m};read();
- const emit=c=>queueMicrotask(()=>f[c]?.({docs:Object.entries(m[c]||{}).map(([id,d])=>({id,data:()=>structuredClone(d)}))})),keep=n=>{const s=JSON.stringify(n);localStorage.setItem(LS,s);m=n;raw=s;snapLater()},all=()=>Object.keys(f).forEach(emit),sync=()=>{const o=raw;read();if(raw!==o)all()};
+ const emit=c=>queueMicrotask(()=>f[c]?.({docs:Object.entries(m[c]||{}).map(([id,d])=>({id,data:()=>structuredClone(d)}))})),keep=n=>{const s=JSON.stringify(n);localStorage.setItem(LS,s);m=n;raw=s;snapLater();gauto()},all=()=>Object.keys(f).forEach(emit),sync=()=>{const o=raw;read();if(raw!==o)all()};
  addEventListener('storage',e=>{if(e.key===LS||e.key===null)sync()});
  return{sync,raw:()=>localStorage.getItem(LS)||'{}',load(s){JSON.parse(s);localStorage.setItem(LS,s);read();all()},collection:c=>({onSnapshot(cb){f[c]=cb;emit(c)}}),doc:p=>{const[c,i]=p.split('/');return{async set(d){const n=structuredClone(read());(n[c]||={})[i]=d;keep(n);emit(c)},async delete(){const n=structuredClone(read());if(n[c])delete n[c][i];keep(n);emit(c)}}}}}
 /* 定期更新：把更新檔疊在內建資料庫上 */
